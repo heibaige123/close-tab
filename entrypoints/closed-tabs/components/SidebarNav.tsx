@@ -4,7 +4,6 @@ import { VIEW_ICONS, VIEW_MESSAGES, VIEW_ORDER, type ViewMode } from '../constan
 
 interface SidebarNavProps {
   view: ViewMode;
-  count: number;
   onChange: (view: ViewMode) => void;
 }
 
@@ -21,7 +20,7 @@ function ViewIcon({ name, active }: { name: ViewMode; active: boolean }) {
   );
 }
 
-export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
+export function SidebarNav({ view, onChange }: SidebarNavProps) {
   const { t } = useI18n();
 
   return (
@@ -46,10 +45,6 @@ export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
             </button>
           );
         })}
-        <div className="counter-card">
-          <span className="text-label">{t(VIEW_MESSAGES[view].label)}</span>
-          <div className="mt-1 font-semibold text-metric text-ink text-base">{count}</div>
-        </div>
         <button
           type="button"
           className="nav-item nav-item-settings"

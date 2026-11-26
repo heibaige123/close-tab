@@ -65,7 +65,7 @@
     "wxt": "^0.20.18"
   },
   "simple-git-hooks": {
-    "pre-commit": "pnpm exec lint-staged",
+    "pre-commit": "pnpm exec lint-staged && pnpm compile",
     "commit-msg": "pnpm exec commitlint --edit \"$1\"",
     "pre-push": "pnpm test"
   },

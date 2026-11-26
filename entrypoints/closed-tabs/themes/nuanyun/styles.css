@@ -276,20 +276,6 @@
   color: var(--forest);
 }
 
-[data-theme="nuanyun"] .counter-card {
-  background: var(--island-fill-nested);
-  border: 1px dashed var(--island-border);
-  border-radius: var(--island-radius-sm);
-  box-shadow: var(--island-ring);
-  color: var(--ink-faint);
-}
-
-[data-theme="nuanyun"] .counter-card .text-metric {
-  font-weight: 800;
-  font-size: 1.375rem;
-  color: var(--accent);
-}
-
 [data-theme="nuanyun"] .theme-option {
   border-radius: var(--island-radius-sm);
   border: 1px solid transparent;
@@ -323,7 +309,6 @@
 [data-theme="nuanyun"] .badge,
 [data-theme="nuanyun"] .theme-option,
 [data-theme="nuanyun"] .session-tab-count-num,
-[data-theme="nuanyun"] .counter-card .text-metric,
 [data-theme="nuanyun"] .theme-footer-tip {
   font-family: var(--font-rounded);
 }

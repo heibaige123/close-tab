@@ -249,14 +249,6 @@
     transform: translateY(-1px);
   }
 
-  .counter-card {
-    @apply mt-auto px-2 py-2.5 border text-[11px] text-center;
-    border-radius: var(--radius-card);
-    background: color-mix(in srgb, var(--panel-strong), transparent 18%);
-    border-color: color-mix(in srgb, var(--line-soft), transparent 25%);
-    color: var(--ink-soft);
-  }
-
   .card-shell {
     @apply p-4 md:p-5 border transition duration-200;
     border-radius: var(--radius-card);
@@ -291,10 +283,6 @@
     border-radius: var(--radius-pill);
     background: color-mix(in srgb, var(--panel-strong), var(--accent) 8%);
     color: var(--ink-faint);
-  }
-
-  .empty-action {
-    margin-top: 0.85rem;
   }
 
   .empty-shell {
@@ -566,116 +554,6 @@
     transform: scale(0.97);
   }
 
-  /* ── 搜索与筛选 ── */
-  .history-toolbar {
-    position: sticky;
-    top: calc(var(--body-pad-top) + 0.25rem);
-    z-index: 5;
-    margin-bottom: 1rem;
-    padding: 0.6rem 0.65rem;
-    border: 1px solid color-mix(in srgb, var(--line-soft), transparent 25%);
-    border-radius: var(--radius-card);
-    /* 主题的 --panel-strong 是半透明岛屿填充，吸顶时需要更实的底 */
-    background: rgb(253 250 244 / 0.93);
-    backdrop-filter: blur(14px) saturate(1.06);
-    box-shadow: 0 6px 18px rgb(var(--shadow-tint) / 0.06);
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    .history-toolbar {
-      background: rgb(253 250 244 / 0.98);
-      backdrop-filter: none;
-    }
-  }
-
-  .session-search {
-    @apply flex flex-col gap-2;
-  }
-
-  .search-field {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  .search-input {
-    width: 100%;
-    min-height: 2rem;
-    padding: 0.35rem 2rem 0.35rem 0.7rem;
-    border: 1px solid var(--line-soft);
-    border-radius: var(--radius-btn);
-    background: var(--panel-strong);
-    color: var(--ink-strong);
-    font-size: 0.85rem;
-  }
-
-  .search-input::placeholder {
-    color: var(--ink-faint);
-  }
-
-  .search-input:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--accent-ring);
-  }
-
-  .search-clear {
-    position: absolute;
-    right: 0.25rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.6rem;
-    height: 1.6rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink-faint);
-    font-size: 1rem;
-    cursor: pointer;
-  }
-
-  .domain-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    min-width: 0;
-  }
-
-  .chip {
-    min-height: 1.6rem;
-    max-width: 12rem;
-    padding: 0.12rem 0.6rem;
-    border: 1px solid var(--line-soft);
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--panel-strong), transparent 22%);
-    color: var(--ink-soft);
-    font-size: 0.72rem;
-    line-height: 1.6;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    cursor: pointer;
-    transition:
-      background 160ms ease,
-      color 160ms ease,
-      border-color 160ms ease;
-  }
-
-  .chip:hover {
-    color: var(--ink-strong);
-    border-color: var(--line-strong);
-  }
-
-  .chip[data-active="true"] {
-    background: var(--accent-soft);
-    border-color: color-mix(in srgb, var(--accent), transparent 55%);
-    color: var(--accent);
-    font-weight: 600;
-  }
-
   /* ── 日期分组 ── */
   .day-groups {
     @apply space-y-5;
@@ -708,9 +586,7 @@
     align-items: center;
     justify-content: flex-end;
     gap: 0.6rem;
-    margin-top: 0.6rem;
-    padding-top: 0.6rem;
-    border-top: 1px dashed color-mix(in srgb, var(--line-soft), transparent 30%);
+    margin-bottom: 0.85rem;
   }
 
   .merge-count {
@@ -789,6 +665,8 @@
 
   /* ── 侧栏设置入口 ── */
   .nav-item-settings {
+    /* 侧栏只剩三个入口后，设置固定贴底 */
+    margin-top: auto;
     height: 3.25rem;
   }
 
