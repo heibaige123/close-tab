@@ -6,8 +6,6 @@ import {
   getFavoriteTabs,
   getHistorySessions,
   MAX_HISTORY_SESSIONS,
-  mergeSessions,
-  removeFavoriteTab,
   replaceAllHistory,
   toggleFavoriteTab,
   updateHistorySessionTabs,
@@ -28,9 +26,6 @@ interface UseSessionsDataReturn {
   clearAllSessions: () => Promise<void>;
   /** 切换单个网址的收藏状态（历史页每一行） */
   toggleTabFavorite: (tab: ClosedTab) => Promise<void>;
-  /** 在收藏页取消收藏 */
-  unfavorite: (url: string) => Promise<void>;
-  mergeSelected: (ids: number[]) => Promise<number | undefined>;
 
   /** 当前历史表的快照（撤销用） */
   takeSnapshot: () => HistorySession[];
@@ -143,35 +138,6 @@ export function useSessionsData(): UseSessionsDataReturn {
     [loadFavorites],
   );
 
-  // 取消收藏
-  const unfavorite = useCallback(
-    async (url: string) => {
-      try {
-        await removeFavoriteTab(url);
-        await loadFavorites();
-      } catch (error) {
-        console.error('Failed to remove favorite tab:', error);
-      }
-    },
-    [loadFavorites],
-  );
-
-  // 合并选中的会话
-  const mergeSelected = useCallback(
-    async (ids: number[]) => {
-      if (ids.length < 2) return undefined;
-      try {
-        const merged = await mergeSessions(ids);
-        if (merged) await reloadAll();
-        return merged?.id;
-      } catch (error) {
-        console.error('Failed to merge sessions:', error);
-        return undefined;
-      }
-    },
-    [reloadAll],
-  );
-
   const takeSnapshot = useCallback(() => [...historyList], [historyList]);
 
   const restoreSnapshot = useCallback(
@@ -197,8 +163,6 @@ export function useSessionsData(): UseSessionsDataReturn {
     deleteTab,
     clearAllSessions,
     toggleTabFavorite,
-    unfavorite,
-    mergeSelected,
     takeSnapshot,
     restoreSnapshot,
   };

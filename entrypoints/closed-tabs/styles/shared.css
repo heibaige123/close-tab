@@ -296,10 +296,7 @@
   }
 
   .btn-primary,
-  .btn-danger,
-  .btn-secondary,
-  .btn-ghost,
-  .btn-ghostDanger {
+  .btn-danger {
     @apply relative inline-flex items-center justify-center gap-1.5 px-2.5 py-1 border font-medium text-sm;
     min-height: 2rem;
     border-radius: var(--radius-btn);
@@ -311,26 +308,13 @@
       color 200ms ease;
   }
 
-  .btn-primary:focus-visible,
-  .btn-danger:focus-visible,
-  .btn-secondary:focus-visible,
-  .btn-ghost:focus-visible,
-  .btn-ghostDanger:focus-visible {
+  .btn-primary:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px var(--accent-ring);
   }
 
-  .btn-ghost:focus-visible,
-  .btn-ghostDanger:focus-visible {
-    box-shadow: 0 0 0 2px var(--line-strong);
-  }
-
   .btn-danger:focus-visible {
     box-shadow: 0 0 0 2px var(--danger-ring);
-  }
-
-  .btn-secondary:focus-visible {
-    box-shadow: 0 0 0 2px var(--line-strong);
   }
 
   .btn-primary {
@@ -392,52 +376,6 @@
     transform: translateY(-1px);
   }
 
-  .btn-secondary {
-    background: var(--panel-strong);
-    border-color: var(--line-strong);
-    color: var(--ink-soft);
-  }
-
-  .btn-secondary:hover {
-    background: color-mix(in srgb, var(--panel-strong), var(--bg-1) 28%);
-    color: var(--ink-strong);
-  }
-
-  .btn-secondary:active {
-    transform: scale(0.98);
-  }
-
-  .btn-ghost {
-    border-color: transparent;
-    background: transparent;
-    color: var(--ink-soft);
-  }
-
-  .btn-ghost:hover {
-    background: color-mix(in srgb, var(--panel-strong), var(--bg-1) 24%);
-    color: var(--ink-strong);
-  }
-
-  .btn-ghost:active {
-    transform: scale(0.98);
-  }
-
-  .btn-ghostDanger {
-    border-color: transparent;
-    background: transparent;
-    color: var(--ink-soft);
-  }
-
-  .btn-ghostDanger:hover {
-    background: var(--danger-soft);
-    border-color: color-mix(in srgb, var(--danger), transparent 74%);
-    color: var(--danger-ink);
-  }
-
-  .btn-ghostDanger:active {
-    transform: scale(0.98);
-  }
-
   /* 每个标签页行尾的收藏星标 */
   .tab-star,
   .tab-icon-action {
@@ -476,26 +414,6 @@
 
   .tab-star-active:hover {
     color: var(--accent-ink);
-  }
-
-  /* 收藏列表 */
-  .favorite-list {
-    @apply space-y-1;
-  }
-
-  .favorite-list > li + li {
-    border-top: 1px dashed color-mix(in srgb, var(--line-soft), transparent 35%);
-    padding-top: 0.125rem;
-  }
-
-  .favorite-list .tab-row {
-    padding: 0.3rem 0.5rem;
-  }
-
-  .favorite-time {
-    @apply flex-none text-xs;
-    color: var(--ink-faint);
-    font-variant-numeric: tabular-nums;
   }
 
   .badge {
@@ -581,19 +499,6 @@
     color: var(--ink-faint);
   }
 
-  .merge-bar {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.6rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .merge-count {
-    font-size: 0.75rem;
-    color: var(--ink-soft);
-  }
-
   /* ── 会话头部 ── */
   .session-head {
     @apply flex flex-wrap items-center gap-2 mb-2.5 pb-2.5;
@@ -617,13 +522,6 @@
     white-space: nowrap;
   }
 
-  .session-check {
-    flex: none;
-    width: 1rem;
-    height: 1rem;
-    accent-color: var(--accent);
-  }
-
   .session-time {
     flex: none;
     font-family: var(--font-metric);
@@ -644,9 +542,65 @@
     margin-left: auto;
   }
 
-  .card-shell[data-selected="true"] {
-    border-color: color-mix(in srgb, var(--accent), transparent 35%);
+  /* 会话操作按钮：三个按钮同一套尺寸/圆角/字号，只有颜色区分语义 */
+  .session-btn {
+    @apply inline-flex items-center justify-center gap-1.5 border font-medium;
+    height: 2rem;
+    padding: 0 0.7rem;
+    border-radius: var(--radius-btn);
+    border-color: var(--line-soft);
+    background: var(--panel-strong);
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .session-btn:hover {
+    border-color: var(--line-strong);
+    background: color-mix(in srgb, var(--panel-strong), var(--bg-1) 24%);
+    color: var(--ink-strong);
+  }
+
+  .session-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--line-strong);
+  }
+
+  .session-btn:active {
+    transform: scale(0.98);
+  }
+
+  .session-btn-accent {
+    border-color: color-mix(in srgb, var(--accent), transparent 60%);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .session-btn-accent:hover {
+    border-color: color-mix(in srgb, var(--accent), transparent 45%);
+    background: color-mix(in srgb, var(--accent-soft), var(--accent) 14%);
+    color: var(--accent-ink);
+  }
+
+  .session-btn-accent:focus-visible {
     box-shadow: 0 0 0 2px var(--accent-ring);
+  }
+
+  .session-btn-danger {
+    color: var(--danger-ink);
+  }
+
+  .session-btn-danger:hover {
+    border-color: color-mix(in srgb, var(--danger), transparent 68%);
+    background: var(--danger-soft);
+    color: var(--danger-ink);
+  }
+
+  .session-btn-danger:focus-visible {
+    box-shadow: 0 0 0 2px var(--danger-ring);
   }
 
   /* ── favicon ── */

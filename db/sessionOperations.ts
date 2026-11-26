@@ -93,33 +93,6 @@ export async function updateHistorySessionTabs(
 }
 
 /**
- * 合并多个会话：标签页取并集（按 URL 去重），时间取最新
- * @returns 合并后的新会话
- */
-export async function mergeSessions(ids: number[]): Promise<HistorySession | undefined> {
-  if (ids.length < 2) return undefined;
-
-  const target = historyDb.sessions;
-  const sessions = (await target.bulkGet(ids)).filter(
-    (session): session is HistorySession => session !== undefined,
-  );
-  if (sessions.length < 2) return undefined;
-
-  const merged: HistorySession = {
-    tabs: dedupeTabsByNormalizedUrl(sessions.flatMap((session) => session.tabs)),
-    closedAt: Math.max(...sessions.map((session) => session.closedAt)),
-  };
-
-  let newId: number | undefined;
-  await target.db.transaction('rw', target, async () => {
-    await target.bulkDelete(sessions.map((session) => session.id).filter((id) => id !== undefined));
-    newId = await target.add(merged);
-  });
-
-  return newId === undefined ? undefined : { ...merged, id: newId };
-}
-
-/**
  * 用给定快照整体覆盖历史表（撤销「删除/清空/合并」时用）
  */
 export async function replaceAllHistory(history: HistorySession[]): Promise<void> {

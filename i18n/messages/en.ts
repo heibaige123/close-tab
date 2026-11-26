@@ -44,13 +44,9 @@ export const en = {
   'history.badge': '{count} sessions',
   'history.badgeOne': '1 session',
   'history.clearAll': 'Clear history',
-  'history.select': 'Select',
-  'history.cancel': 'Cancel',
-  'history.mergeSelected': 'Merge {count}',
   'history.deletedSession': 'Session deleted',
   'history.deletedTab': 'Tab deleted',
   'history.clearedAll': 'All sessions cleared',
-  'history.merged': 'Merged {count} sessions',
   'history.undo': 'Undo',
 
   'session.restoreAll': 'Restore all',
@@ -58,7 +54,6 @@ export const en = {
   'session.deleteSession': 'Delete session',
   'session.tabCount': '{count} tabs',
   'session.tabCountOne': '1 tab',
-  'session.select': 'Select session',
 
   'tab.remove': 'Remove',
   'favorite.add': 'Save this tab',

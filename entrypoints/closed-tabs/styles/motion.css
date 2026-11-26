@@ -26,7 +26,7 @@
   .card-shell,
   .btn-primary,
   .btn-danger,
-  .btn-secondary,
+  .session-btn,
   .tab-star,
   .tab-icon-action,
   .tab-delete {
@@ -37,6 +37,7 @@
   .card-shell:hover,
   .btn-primary:hover,
   .btn-danger:hover,
+  .session-btn:hover,
   .tab-row:hover {
     transform: none;
     animation: none;

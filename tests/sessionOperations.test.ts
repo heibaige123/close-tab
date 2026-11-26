@@ -8,7 +8,6 @@ import {
   deleteAllHistorySessions,
   getHistorySessions,
   historyDb,
-  mergeSessions,
   pruneHistorySessions,
   replaceAllHistory,
   type HistorySession,
@@ -65,27 +64,6 @@ describe('pruneHistorySessions', () => {
     await pruneHistorySessions(2);
     const sessions = await getHistorySessions(10);
     expect(sessions.map((item) => item.closedAt)).toEqual([5, 4]);
-  });
-});
-
-describe('mergeSessions', () => {
-  it('标签页取并集、时间取最新、原会话被删除', async () => {
-    const first = await historyDb.sessions.add(session(10, ['https://a.com']));
-    const second = await historyDb.sessions.add(session(20, ['https://b.com', 'https://a.com']));
-
-    const merged = await mergeSessions([first, second]);
-
-    expect(merged?.tabs.map((tab) => tab.url)).toEqual(['https://a.com', 'https://b.com']);
-    expect(merged?.closedAt).toBe(20);
-
-    const sessions = await historyDb.sessions.toArray();
-    expect(sessions).toHaveLength(1);
-    expect(sessions[0].id).toBe(merged?.id);
-  });
-
-  it('少于两个会话时不合并', async () => {
-    const only = await historyDb.sessions.add(session(1, ['https://a.com']));
-    expect(await mergeSessions([only])).toBeUndefined();
   });
 });
 

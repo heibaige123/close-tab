@@ -302,7 +302,7 @@
 [data-theme="nuanyun"] h3,
 [data-theme="nuanyun"] .btn-primary,
 [data-theme="nuanyun"] .btn-danger,
-[data-theme="nuanyun"] .btn-secondary,
+[data-theme="nuanyun"] .session-btn,
 [data-theme="nuanyun"] .tab-delete,
 [data-theme="nuanyun"] .nav-item,
 [data-theme="nuanyun"] .nav-item .text-label,
@@ -436,10 +436,7 @@
 }
 
 [data-theme="nuanyun"] .btn-primary,
-[data-theme="nuanyun"] .btn-danger,
-[data-theme="nuanyun"] .btn-secondary,
-[data-theme="nuanyun"] .btn-ghost,
-[data-theme="nuanyun"] .btn-ghostDanger {
+[data-theme="nuanyun"] .btn-danger {
   @apply px-4 py-1.5 font-semibold text-sm;
   border: 1px solid transparent;
   border-radius: var(--island-radius-md);
@@ -492,51 +489,46 @@
   box-shadow: var(--island-ring);
 }
 
-[data-theme="nuanyun"] .btn-ghost {
-  border-color: transparent;
-  background: transparent;
-  color: var(--ink-soft);
-  box-shadow: none;
-}
-
-[data-theme="nuanyun"] .btn-ghost:hover {
-  background: var(--island-fill-raised);
-  border-color: var(--island-border);
-  color: var(--ink-strong);
-  transform: none;
-  box-shadow: var(--island-ring);
-}
-
-[data-theme="nuanyun"] .btn-ghostDanger {
-  border-color: transparent;
-  background: transparent;
-  color: var(--ink-soft);
-  box-shadow: none;
-}
-
-[data-theme="nuanyun"] .btn-ghostDanger:hover {
-  background: var(--danger-soft);
-  border-color: color-mix(in srgb, var(--danger), transparent 60%);
-  color: var(--danger-ink);
-  transform: none;
-  box-shadow: var(--island-ring);
-}
-
 [data-theme="nuanyun"] .btn-danger:active {
   transform: scale(0.98);
 }
 
-[data-theme="nuanyun"] .btn-secondary {
+/* 会话操作按钮：岛屿底 + 描边，三者尺寸一致 */
+[data-theme="nuanyun"] .session-btn {
+  border: 1px solid var(--island-border);
+  border-radius: var(--island-radius-md);
   background: var(--island-fill-nested);
-  border-color: var(--island-border);
   color: var(--ink-soft);
   box-shadow: var(--island-ring);
 }
 
-[data-theme="nuanyun"] .btn-secondary:hover {
+[data-theme="nuanyun"] .session-btn:hover {
   background: var(--island-fill-raised);
   border-color: var(--island-border-strong);
   color: var(--ink-strong);
+  box-shadow: var(--island-ring);
+}
+
+[data-theme="nuanyun"] .session-btn-accent {
+  border-color: var(--nav-active-border);
+  background: var(--nav-active-bg);
+  color: var(--accent-ink);
+}
+
+[data-theme="nuanyun"] .session-btn-accent:hover {
+  background: color-mix(in srgb, var(--nav-active-bg), var(--accent) 10%);
+  border-color: color-mix(in srgb, var(--accent), transparent 40%);
+  color: var(--accent-ink);
+}
+
+[data-theme="nuanyun"] .session-btn-danger {
+  color: var(--danger-ink);
+}
+
+[data-theme="nuanyun"] .session-btn-danger:hover {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger), transparent 55%);
+  color: var(--danger-ink);
 }
 
 [data-theme="nuanyun"] .badge {

@@ -46,13 +46,9 @@ export const zh: Record<MessageKey, string> = {
   'history.badge': '共 {count} 组',
   'history.badgeOne': '共 1 组',
   'history.clearAll': '清空历史',
-  'history.select': '选择',
-  'history.cancel': '取消',
-  'history.mergeSelected': '合并 {count} 个',
   'history.deletedSession': '已删除会话',
   'history.deletedTab': '已删除标签页',
   'history.clearedAll': '已清空全部记录',
-  'history.merged': '已合并 {count} 个会话',
   'history.undo': '撤销',
 
   'session.restoreAll': '全部还原',
@@ -60,7 +56,6 @@ export const zh: Record<MessageKey, string> = {
   'session.deleteSession': '一键删除',
   'session.tabCount': '共 {count} 个标签页',
   'session.tabCountOne': '共 1 个标签页',
-  'session.select': '选择会话',
 
   'tab.remove': '删除',
   'favorite.add': '收藏这个标签页',

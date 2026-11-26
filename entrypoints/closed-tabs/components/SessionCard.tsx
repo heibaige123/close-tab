@@ -4,7 +4,6 @@ import { favoriteKey, type ClosedTab, type HistorySession } from '@/db';
 import { useI18n } from '@/i18n/useI18n';
 import { groupTabsByDomain } from '@/utils/tabUtils';
 import { formatTime } from '../utils/formatTime';
-import { Button } from './Button';
 import { ClosedTabItem } from './ClosedTabItem';
 
 type SessionCardProps = {
@@ -15,9 +14,6 @@ type SessionCardProps = {
   /** 已收藏网址的归一化 key 集合 */
   favoriteKeys: Set<string>;
   showActions?: boolean;
-  selectable?: boolean;
-  selected?: boolean;
-  onToggleSelect?: (sessionId: number | undefined) => void;
 };
 
 // 同一会话内可能出现重复 URL，因此 key 需要带上索引
@@ -32,9 +28,6 @@ export const SessionCard = memo(function SessionCard({
   onToggleTabFavorite,
   favoriteKeys,
   showActions = true,
-  selectable = false,
-  selected = false,
-  onToggleSelect,
 }: SessionCardProps) {
   const { t } = useI18n();
   const groupedTabs = groupTabsByDomain(session.tabs);
@@ -62,18 +55,8 @@ export const SessionCard = memo(function SessionCard({
   }, [onDeleteSession, session.id]);
 
   return (
-    <section className="card-shell" data-selected={selected}>
+    <section className="card-shell">
       <div className="session-head">
-        {selectable ? (
-          <input
-            type="checkbox"
-            className="session-check"
-            checked={selected}
-            aria-label={t('session.select')}
-            onChange={() => onToggleSelect?.(session.id)}
-          />
-        ) : null}
-
         <div className="session-head-main">
           <p className="session-name">{tabCount}</p>
         </div>
@@ -84,19 +67,23 @@ export const SessionCard = memo(function SessionCard({
       </div>
 
       <div className="session-actions">
-        <Button variant="primary" onClick={handleOpenAll}>
+        <button type="button" className="session-btn session-btn-accent" onClick={handleOpenAll}>
           <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
           {t('session.restoreAll')}
-        </Button>
-        <Button variant="ghost" onClick={handleOpenInNewWindow}>
+        </button>
+        <button type="button" className="session-btn" onClick={handleOpenInNewWindow}>
           <ExternalLink size={14} strokeWidth={1.8} aria-hidden="true" />
           {t('session.restoreInNewWindow')}
-        </Button>
+        </button>
         {showActions && (
-          <Button variant="ghostDanger" className="session-delete" onClick={handleRemoveSession}>
+          <button
+            type="button"
+            className="session-btn session-btn-danger session-delete"
+            onClick={handleRemoveSession}
+          >
             <Trash2 size={14} strokeWidth={1.8} aria-hidden="true" />
             {t('session.deleteSession')}
-          </Button>
+          </button>
         )}
       </div>
 

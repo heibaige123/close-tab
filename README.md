@@ -39,14 +39,13 @@ Settings page (`chrome://extensions` → Details → Extension options, or the �
 
 - Sessions are grouped by day and headed by their tab count and close time; each one can be restored, opened in a **new window**, or deleted.
 - Every tab row has its own ★ — save just that link instead of the whole session.
-- `Select` turns on checkboxes so several sessions can be merged into one.
 - Deleting a session, a single tab, a merge, or `Clear history` shows an **Undo** toast for a few seconds.
 
 **Favorites page** (sidebar ★):
 
-- One row per saved link, grouped by the day you saved it.
+- One flat list of saved links; every row looks like a tab row on the History page (favicon, title, URL) and opens in a new tab.
 - Saved links are independent from history: pruning or clearing sessions keeps them, and starring a link never removes it from the session.
-- Click the ★ again to unsave.
+- Unsave from the History page: clicking a filled ★ again removes that link from Favorites.
 
 ## Settings
 

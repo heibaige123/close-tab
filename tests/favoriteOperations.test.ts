@@ -1,12 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import {
-  addFavoriteTab,
-  getFavoriteTabs,
-  historyDb,
-  removeFavoriteTab,
-  toggleFavoriteTab,
-} from '@/db';
+import { addFavoriteTab, getFavoriteTabs, historyDb, toggleFavoriteTab } from '@/db';
 
 beforeEach(async () => {
   fakeBrowser.reset();
@@ -43,7 +37,7 @@ describe('favorite tab operations', () => {
 
   it('取消收藏时按归一化 URL 匹配', async () => {
     await addFavoriteTab({ url: 'https://c.com/x', title: 'C' });
-    await removeFavoriteTab('https://c.com/x/#top');
+    expect(await toggleFavoriteTab({ url: 'https://c.com/x/#top', title: 'C' })).toBe(false);
     expect(await historyDb.favoriteTabs.count()).toBe(0);
   });
 

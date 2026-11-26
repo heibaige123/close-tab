@@ -18,7 +18,6 @@ export {
   deleteHistorySession,
   deleteAllHistorySessions,
   updateHistorySessionTabs,
-  mergeSessions,
   pruneHistorySessions,
   replaceAllHistory,
   type AddHistorySessionOptions,
@@ -27,6 +26,5 @@ export {
   addFavoriteTab,
   favoriteKey,
   getFavoriteTabs,
-  removeFavoriteTab,
   toggleFavoriteTab,
 } from './favoriteOperations';
