@@ -518,13 +518,6 @@
     color: var(--ink-soft);
   }
 
-  .domain-count {
-    @apply px-1.5 py-0.5 text-xs;
-    border-radius: calc(var(--radius-btn) - 0.125rem);
-    background: color-mix(in srgb, var(--panel-strong), var(--bg-1) 22%);
-    color: var(--ink-faint);
-  }
-
   .tab-row {
     @apply flex items-start gap-2.5 pr-2 min-w-0 transition;
     border-radius: calc(var(--radius-btn) + 0.125rem);

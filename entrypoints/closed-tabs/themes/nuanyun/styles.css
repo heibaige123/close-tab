@@ -324,7 +324,6 @@
 [data-theme="nuanyun"] .theme-option,
 [data-theme="nuanyun"] .session-tab-count-num,
 [data-theme="nuanyun"] .counter-card .text-metric,
-[data-theme="nuanyun"] .domain-count,
 [data-theme="nuanyun"] .theme-footer-tip {
   font-family: var(--font-rounded);
 }
@@ -559,15 +558,6 @@
   background: var(--nav-active-bg);
   border: 1px solid var(--nav-active-border);
   color: var(--ink-strong);
-  font-weight: 600;
-  border-radius: var(--island-radius-sm);
-  box-shadow: var(--island-ring);
-}
-
-[data-theme="nuanyun"] .domain-count {
-  background: var(--island-fill-nested);
-  border: 1px solid rgb(168 200 220 / 0.55);
-  color: #3f6b7d;
   font-weight: 600;
   border-radius: var(--island-radius-sm);
   box-shadow: var(--island-ring);

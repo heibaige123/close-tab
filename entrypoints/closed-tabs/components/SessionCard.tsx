@@ -105,7 +105,6 @@ export const SessionCard = memo(function SessionCard({
           <li key={group.domain} className="group-shell">
             <div className="flex items-center gap-1.5 mb-1.5 text-ink-muted text-sm">
               <span className="font-semibold text-label text-ink break-all">{group.domain}</span>
-              <span className="text-metric domain-count">{group.items.length}</span>
             </div>
 
             <ul className="space-y-1.5 pl-3.5 border-l border-line">
