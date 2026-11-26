@@ -114,6 +114,25 @@ pnpm check          # lint + format:check + compile
 - Formatting: `.oxfmtrc.json` (printWidth 100, single quotes, trailing commas `all`, LF).
 - Install the `oxc.oxc-vscode` VS Code extension for format-on-save (already configured in `.vscode/`).
 
+## Git hooks
+
+[simple-git-hooks](https://github.com/toplenboren/simple-git-hooks) installs the hooks on `pnpm install`; run `pnpm exec simple-git-hooks` to reinstall them by hand.
+
+| Hook         | Runs          | What it enforces                                                    |
+| ------------ | ------------- | ------------------------------------------------------------------- |
+| `pre-commit` | `lint-staged` | `oxlint --fix` + `oxfmt` on staged files, then re-stages the result |
+| `commit-msg` | `commitlint`  | Conventional Commit headers (see below)                             |
+| `pre-push`   | `pnpm test`   | Unit tests must be green before anything leaves the repo            |
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) — `type(scope): subject`, with types limited to `feat`, `fix`, `refactor`, `perf`, `style`, `test`, `docs`, `build`, `ci`, `chore`, `revert`. Rules live in `commitlint.config.js`; the subject may be English or Chinese and up to 90 characters.
+
+```bash
+git commit -m "feat(favorites): 支持只收藏单个网址"
+git commit -m "fix(db): keep saved links when history is cleared"
+```
+
+Set `SKIP_SIMPLE_GIT_HOOKS=1` to bypass the hooks for one command.
+
 ## CI
 
 `.github/workflows/ci.yml` runs `pnpm check`, `pnpm test`, `pnpm build` and `pnpm zip` on every push and pull request, and uploads the packaged extension as an artifact.

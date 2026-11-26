@@ -38,7 +38,8 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "check": "oxlint && oxfmt --check && tsc --noEmit",
-    "postinstall": "wxt prepare"
+    "postinstall": "wxt prepare",
+    "prepare": "simple-git-hooks"
   },
   "dependencies": {
     "dexie": "^4.3.0",
@@ -47,17 +48,35 @@
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
     "@tailwindcss/vite": "^4.2.0",
     "@types/react": "^19.2.13",
     "@types/react-dom": "^19.2.3",
     "@wxt-dev/module-react": "^1.1.5",
     "fake-indexeddb": "^6.2.8",
+    "lint-staged": "^17.6.2",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
+    "simple-git-hooks": "^2.14.0",
     "tailwindcss": "^4.2.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.1",
     "wxt": "^0.20.18"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged",
+    "commit-msg": "pnpm exec commitlint --edit \"$1\"",
+    "pre-push": "pnpm test"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "oxlint --fix",
+      "oxfmt"
+    ],
+    "*.{json,jsonc,css,md,html}": [
+      "oxfmt"
+    ]
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"

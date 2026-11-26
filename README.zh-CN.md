@@ -114,6 +114,25 @@ pnpm check          # lint + format:check + compile
 - 格式配置：`.oxfmtrc.json`（printWidth 100、单引号、尾逗号 all、LF）。
 - VS Code 装 `oxc.oxc-vscode`，保存即格式化（已在 `.vscode/` 里配好）。
 
+## Git 钩子
+
+[simple-git-hooks](https://github.com/toplenboren/simple-git-hooks) 会在 `pnpm install` 时装好钩子；需要手动重装时跑 `pnpm exec simple-git-hooks`。
+
+| 钩子         | 执行内容      | 作用                                                          |
+| ------------ | ------------- | ------------------------------------------------------------- |
+| `pre-commit` | `lint-staged` | 对暂存文件跑 `oxlint --fix` + `oxfmt`，并把结果重新加入暂存区 |
+| `commit-msg` | `commitlint`  | 校验提交信息符合下方规范                                      |
+| `pre-push`   | `pnpm test`   | 单测不通过就推不出去                                          |
+
+提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/)：`type(scope): 描述`，类型限定为 `feat`、`fix`、`refactor`、`perf`、`style`、`test`、`docs`、`build`、`ci`、`chore`、`revert`。规则在 `commitlint.config.js`，主题可用中文或英文，最长 90 字符。
+
+```bash
+git commit -m "feat(favorites): 支持只收藏单个网址"
+git commit -m "fix(db): 清空历史时保留收藏的网址"
+```
+
+单次绕过钩子：`SKIP_SIMPLE_GIT_HOOKS=1`。
+
 ## CI
 
 `.github/workflows/ci.yml` 在每次 push / PR 跑 `pnpm check`、`pnpm test`、`pnpm build`、`pnpm zip`，并把打包好的扩展作为 artifact 上传。
