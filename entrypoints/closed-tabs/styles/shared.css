@@ -551,8 +551,9 @@
   }
 
   .tab-delete {
-    @apply flex-none inline-flex items-center justify-center px-2 border border-transparent text-xs transition;
-    min-height: 1.6rem;
+    @apply flex-none inline-flex items-center justify-center border border-transparent transition;
+    width: 1.65rem;
+    height: 1.65rem;
     border-radius: calc(var(--radius-btn) - 0.125rem);
     color: var(--ink-faint);
   }

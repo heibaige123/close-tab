@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Star } from 'lucide-react';
+import { Star, Trash2 } from 'lucide-react';
 import type { ClosedTab } from '@/db';
 import { useI18n } from '@/i18n/useI18n';
 import { TabFavicon } from './TabFavicon';
@@ -67,8 +67,14 @@ export const ClosedTabItem = memo(function ClosedTabItem({
           </button>
         )}
         {onDelete && (
-          <button type="button" onClick={onDelete} className="tab-delete">
-            {t('tab.remove')}
+          <button
+            type="button"
+            onClick={onDelete}
+            className="tab-delete"
+            aria-label={t('tab.remove')}
+            title={t('tab.remove')}
+          >
+            <Trash2 size={14} strokeWidth={1.8} aria-hidden="true" />
           </button>
         )}
       </div>

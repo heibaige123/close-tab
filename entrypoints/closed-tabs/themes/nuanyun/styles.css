@@ -437,17 +437,18 @@
 }
 
 [data-theme="nuanyun"] .tab-delete {
-  border: 1px solid var(--island-border);
-  border-radius: var(--island-radius-sm);
-  color: var(--danger-ink);
-  font-weight: 600;
-  background: var(--island-fill-nested);
-  box-shadow: var(--island-ring);
+  border: 1px solid transparent;
+  border-radius: calc(var(--radius-btn) - 0.125rem);
+  color: var(--ink-faint);
+  background: transparent;
+  box-shadow: none;
 }
 
 [data-theme="nuanyun"] .tab-delete:hover {
   background: var(--danger-soft);
-  border-color: rgb(208 128 112 / 0.42);
+  border-color: rgb(208 128 112 / 0.32);
+  color: var(--danger-ink);
+  box-shadow: var(--island-ring);
 }
 
 [data-theme="nuanyun"] .btn-primary,
