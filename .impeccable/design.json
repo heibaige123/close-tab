@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T14:25:06Z",
+  "title": "Design System: Closed tabs",
+  "extensions": {
+    "colorMeta": {
+      "malt-gold": {
+        "role": "primary",
+        "displayName": "麦芽金",
+        "canonical": "#e8a830",
+        "tonalRamp": [
+          "oklch(20.0% 0.0808 78.1)",
+          "oklch(33.0% 0.1175 78.1)",
+          "oklch(44.0% 0.1396 78.1)",
+          "oklch(55.0% 0.1543 78.1)",
+          "oklch(66.0% 0.1469 78.1)",
+          "oklch(78.0% 0.1249 78.1)",
+          "oklch(88.0% 0.0808 78.1)",
+          "oklch(95.0% 0.0411 78.1)"
+        ]
+      },
+      "malt-gold-hover": {
+        "role": "primary",
+        "displayName": "深麦芽",
+        "canonical": "#d09020",
+        "tonalRamp": [
+          "oklch(20.0% 0.0764 75.0)",
+          "oklch(33.0% 0.1111 75.0)",
+          "oklch(44.0% 0.132 75.0)",
+          "oklch(55.0% 0.1459 75.0)",
+          "oklch(66.0% 0.1389 75.0)",
+          "oklch(78.0% 0.1181 75.0)",
+          "oklch(88.0% 0.0764 75.0)",
+          "oklch(95.0% 0.0389 75.0)"
+        ]
+      },
+      "malt-gold-ink": {
+        "role": "primary",
+        "displayName": "麦芽墨",
+        "canonical": "#8a5f14",
+        "tonalRamp": [
+          "oklch(20.0% 0.0559 75.4)",
+          "oklch(33.0% 0.0813 75.4)",
+          "oklch(44.0% 0.0965 75.4)",
+          "oklch(55.0% 0.1067 75.4)",
+          "oklch(66.0% 0.1016 75.4)",
+          "oklch(78.0% 0.0864 75.4)",
+          "oklch(88.0% 0.0559 75.4)",
+          "oklch(95.0% 0.0285 75.4)"
+        ]
+      },
+      "moss-green": {
+        "role": "secondary",
+        "displayName": "苔痕绿",
+        "canonical": "#68a078",
+        "tonalRamp": [
+          "oklch(20.0% 0.0462 152.6)",
+          "oklch(33.0% 0.0672 152.6)",
+          "oklch(44.0% 0.0798 152.6)",
+          "oklch(55.0% 0.0882 152.6)",
+          "oklch(66.0% 0.084 152.6)",
+          "oklch(78.0% 0.0714 152.6)",
+          "oklch(88.0% 0.0462 152.6)",
+          "oklch(95.0% 0.0235 152.6)"
+        ]
+      },
+      "moss-green-ink": {
+        "role": "secondary",
+        "displayName": "苔痕墨",
+        "canonical": "#3f6b4f",
+        "tonalRamp": [
+          "oklch(20.0% 0.0368 155.1)",
+          "oklch(33.0% 0.0535 155.1)",
+          "oklch(44.0% 0.0635 155.1)",
+          "oklch(55.0% 0.0702 155.1)",
+          "oklch(66.0% 0.0668 155.1)",
+          "oklch(78.0% 0.0568 155.1)",
+          "oklch(88.0% 0.0368 155.1)",
+          "oklch(95.0% 0.0187 155.1)"
+        ]
+      },
+      "warm-clay": {
+        "role": "tertiary",
+        "displayName": "炉床陶土",
+        "canonical": "#d08070",
+        "tonalRamp": [
+          "oklch(20.0% 0.0565 32.0)",
+          "oklch(33.0% 0.0822 32.0)",
+          "oklch(44.0% 0.0977 32.0)",
+          "oklch(55.0% 0.1079 32.0)",
+          "oklch(66.0% 0.1028 32.0)",
+          "oklch(78.0% 0.0874 32.0)",
+          "oklch(88.0% 0.0565 32.0)",
+          "oklch(95.0% 0.0288 32.0)"
+        ]
+      },
+      "warm-clay-ink": {
+        "role": "tertiary",
+        "displayName": "陶土墨",
+        "canonical": "#a8493a",
+        "tonalRamp": [
+          "oklch(20.0% 0.0707 30.9)",
+          "oklch(33.0% 0.1029 30.9)",
+          "oklch(44.0% 0.1222 30.9)",
+          "oklch(55.0% 0.1351 30.9)",
+          "oklch(66.0% 0.1286 30.9)",
+          "oklch(78.0% 0.1093 30.9)",
+          "oklch(88.0% 0.0707 30.9)",
+          "oklch(95.0% 0.036 30.9)"
+        ]
+      },
+      "camphor-ink-strong": {
+        "role": "neutral",
+        "displayName": "樟木墨·浓",
+        "canonical": "#4a4038",
+        "tonalRamp": [
+          "oklch(20.0% 0.0106 60.8)",
+          "oklch(33.0% 0.0154 60.8)",
+          "oklch(44.0% 0.0182 60.8)",
+          "oklch(55.0% 0.0202 60.8)",
+          "oklch(66.0% 0.0192 60.8)",
+          "oklch(78.0% 0.0163 60.8)",
+          "oklch(88.0% 0.0106 60.8)",
+          "oklch(95.0% 0.0054 60.8)"
+        ]
+      },
+      "camphor-ink-soft": {
+        "role": "neutral",
+        "displayName": "樟木墨·中",
+        "canonical": "#6f6255",
+        "tonalRamp": [
+          "oklch(20.0% 0.0143 67.2)",
+          "oklch(33.0% 0.0208 67.2)",
+          "oklch(44.0% 0.0248 67.2)",
+          "oklch(55.0% 0.0274 67.2)",
+          "oklch(66.0% 0.0261 67.2)",
+          "oklch(78.0% 0.0221 67.2)",
+          "oklch(88.0% 0.0143 67.2)",
+          "oklch(95.0% 0.0073 67.2)"
+        ]
+      },
+      "camphor-ink-faint": {
+        "role": "neutral",
+        "displayName": "樟木墨·淡",
+        "canonical": "#7c6f61",
+        "tonalRamp": [
+          "oklch(20.0% 0.0147 69.3)",
+          "oklch(33.0% 0.0213 69.3)",
+          "oklch(44.0% 0.0253 69.3)",
+          "oklch(55.0% 0.028 69.3)",
+          "oklch(66.0% 0.0267 69.3)",
+          "oklch(78.0% 0.0227 69.3)",
+          "oklch(88.0% 0.0147 69.3)",
+          "oklch(95.0% 0.0075 69.3)"
+        ]
+      },
+      "paper-cream": {
+        "role": "neutral",
+        "displayName": "陈纸白",
+        "canonical": "#fbf8f2",
+        "tonalRamp": [
+          "oklch(20.0% 0.0066 84.6)",
+          "oklch(33.0% 0.0096 84.6)",
+          "oklch(44.0% 0.0098 84.6)",
+          "oklch(55.0% 0.0098 84.6)",
+          "oklch(66.0% 0.0098 84.6)",
+          "oklch(78.0% 0.0098 84.6)",
+          "oklch(88.0% 0.0066 84.6)",
+          "oklch(95.0% 0.0034 84.6)"
+        ]
+      },
+      "afternoon-sky": {
+        "role": "neutral",
+        "displayName": "午后青",
+        "canonical": "#e8f0f8",
+        "tonalRamp": [
+          "oklch(20.0% 0.0076 248.0)",
+          "oklch(33.0% 0.011 248.0)",
+          "oklch(44.0% 0.0131 248.0)",
+          "oklch(55.0% 0.0145 248.0)",
+          "oklch(66.0% 0.0138 248.0)",
+          "oklch(78.0% 0.0117 248.0)",
+          "oklch(88.0% 0.0076 248.0)",
+          "oklch(95.0% 0.0039 248.0)"
+        ]
+      },
+      "sky-top": {
+        "role": "neutral",
+        "displayName": "天空顶",
+        "canonical": "#e4f2fa",
+        "tonalRamp": [
+          "oklch(20.0% 0.0101 232.5)",
+          "oklch(33.0% 0.0147 232.5)",
+          "oklch(44.0% 0.0175 232.5)",
+          "oklch(55.0% 0.0193 232.5)",
+          "oklch(66.0% 0.0184 232.5)",
+          "oklch(78.0% 0.0156 232.5)",
+          "oklch(88.0% 0.0101 232.5)",
+          "oklch(95.0% 0.0051 232.5)"
+        ]
+      },
+      "sky-warm": {
+        "role": "neutral",
+        "displayName": "天空暖",
+        "canonical": "#fbf6ee",
+        "tonalRamp": [
+          "oklch(20.0% 0.0066 79.8)",
+          "oklch(33.0% 0.0096 79.8)",
+          "oklch(44.0% 0.0114 79.8)",
+          "oklch(55.0% 0.0126 79.8)",
+          "oklch(66.0% 0.012 79.8)",
+          "oklch(78.0% 0.0102 79.8)",
+          "oklch(88.0% 0.0066 79.8)",
+          "oklch(95.0% 0.0034 79.8)"
+        ]
+      },
+      "nav-fav-active-border": {
+        "role": "secondary",
+        "displayName": "收藏激活描边",
+        "canonical": "rgb(120 168 136 / 0.32)",
+        "tonalRamp": [
+          "oklch(20.0% 0.0462 152.6)",
+          "oklch(33.0% 0.0672 152.6)",
+          "oklch(44.0% 0.0798 152.6)",
+          "oklch(55.0% 0.0882 152.6)",
+          "oklch(66.0% 0.084 152.6)",
+          "oklch(78.0% 0.0714 152.6)",
+          "oklch(88.0% 0.0462 152.6)",
+          "oklch(95.0% 0.0235 152.6)"
+        ]
+      },
+      "scene-sun": {
+        "role": "neutral",
+        "displayName": "午后日照",
+        "canonical": "rgb(255 248 224 / 0.55)",
+        "tonalRamp": [
+          "oklch(20.0% 0.0066 79.8)",
+          "oklch(33.0% 0.0096 79.8)",
+          "oklch(44.0% 0.0114 79.8)",
+          "oklch(55.0% 0.0126 79.8)",
+          "oklch(66.0% 0.012 79.8)",
+          "oklch(78.0% 0.0102 79.8)",
+          "oklch(88.0% 0.0066 79.8)",
+          "oklch(95.0% 0.0034 79.8)"
+        ]
+      },
+      "scene-sun-soft": {
+        "role": "neutral",
+        "displayName": "午后日照·弱",
+        "canonical": "rgb(255 248 224 / 0.42)",
+        "tonalRamp": [
+          "oklch(20.0% 0.0066 79.8)",
+          "oklch(33.0% 0.0096 79.8)",
+          "oklch(44.0% 0.0114 79.8)",
+          "oklch(55.0% 0.0126 79.8)",
+          "oklch(66.0% 0.012 79.8)",
+          "oklch(78.0% 0.0102 79.8)",
+          "oklch(88.0% 0.0066 79.8)",
+          "oklch(95.0% 0.0034 79.8)"
+        ]
+      },
+      "scene-grass": {
+        "role": "neutral",
+        "displayName": "草坡光",
+        "canonical": "rgb(216 238 200 / 0.28)",
+        "tonalRamp": [
+          "oklch(20.0% 0.0462 152.6)",
+          "oklch(33.0% 0.0672 152.6)",
+          "oklch(44.0% 0.0798 152.6)",
+          "oklch(55.0% 0.0882 152.6)",
+          "oklch(66.0% 0.084 152.6)",
+          "oklch(78.0% 0.0714 152.6)",
+          "oklch(88.0% 0.0462 152.6)",
+          "oklch(95.0% 0.0235 152.6)"
+        ]
+      },
+      "scene-grass-soft": {
+        "role": "neutral",
+        "displayName": "草坡光·弱",
+        "canonical": "rgb(216 238 200 / 0.18)",
+        "tonalRamp": [
+          "oklch(20.0% 0.0462 152.6)",
+          "oklch(33.0% 0.0672 152.6)",
+          "oklch(44.0% 0.0798 152.6)",
+          "oklch(55.0% 0.0882 152.6)",
+          "oklch(66.0% 0.084 152.6)",
+          "oklch(78.0% 0.0714 152.6)",
+          "oklch(88.0% 0.0462 152.6)",
+          "oklch(95.0% 0.0235 152.6)"
+        ]
+      },
+      "scene-cloud-dot": {
+        "role": "neutral",
+        "displayName": "云点",
+        "canonical": "rgb(255 255 255 / 0.28)",
+        "tonalRamp": [
+          "oklch(20.0% 0.0066 84.6)",
+          "oklch(33.0% 0.0096 84.6)",
+          "oklch(44.0% 0.0098 84.6)",
+          "oklch(55.0% 0.0098 84.6)",
+          "oklch(66.0% 0.0098 84.6)",
+          "oklch(78.0% 0.0098 84.6)",
+          "oklch(88.0% 0.0066 84.6)",
+          "oklch(95.0% 0.0034 84.6)"
+        ]
+      },
+      "ink-on-accent": {
+        "role": "primary",
+        "displayName": "麦芽底上的墨",
+        "canonical": "#33291a",
+        "tonalRamp": [
+          "oklch(20.0% 0.0106 60.8)",
+          "oklch(33.0% 0.0154 60.8)",
+          "oklch(44.0% 0.0182 60.8)",
+          "oklch(55.0% 0.0202 60.8)",
+          "oklch(66.0% 0.0192 60.8)",
+          "oklch(78.0% 0.0163 60.8)",
+          "oklch(88.0% 0.0106 60.8)",
+          "oklch(95.0% 0.0054 60.8)"
+        ]
+      },
+      "ink-on-accent-hover": {
+        "role": "primary",
+        "displayName": "麦芽底上的墨·hover",
+        "canonical": "#2b2216",
+        "tonalRamp": [
+          "oklch(20.0% 0.0106 60.8)",
+          "oklch(33.0% 0.0154 60.8)",
+          "oklch(44.0% 0.0182 60.8)",
+          "oklch(55.0% 0.0202 60.8)",
+          "oklch(66.0% 0.0192 60.8)",
+          "oklch(78.0% 0.0163 60.8)",
+          "oklch(88.0% 0.0106 60.8)",
+          "oklch(95.0% 0.0054 60.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "页面主标题；圆头大字加 +0.03em 字距（主题层翻转了基础层的负字距）。"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "会话卡片的 N tabs、弹窗标题、设置页小节标题。"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "标签标题；0.9375rem 是密排上限，不再加大。"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "所有按钮文字、行标签。"
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "提示、时间戳、页脚寄语。"
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "会话标签数，tabular-nums 等宽。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-thickness",
+        "value": "4px 5px 0 rgb(90 78 68 / 0.03)",
+        "purpose": "岛屿与卡片静止态：零模糊的硬偏移，表示纸的厚度。"
+      },
+      {
+        "name": "paper-thickness-hover",
+        "value": "5px 6px 0 rgb(90 78 68 / 0.04)",
+        "purpose": "卡片 hover：偏移 +1px，而不是加大模糊。"
+      },
+      {
+        "name": "inner-light",
+        "value": "0 0 0 1px rgb(255 255 255 / 0.35) inset",
+        "purpose": "所有半透明面板的第一层；缺它边缘会糊进风景。"
+      },
+      {
+        "name": "nav-inner-lining",
+        "value": "inset 0 0 0 1px rgb(255 255 255 / 0.45)",
+        "purpose": "侧栏激活态，与 nav-active-fill 配合。"
+      },
+      {
+        "name": "toast-float",
+        "value": "0 10px 24px rgb(90 78 68 / 0.16)",
+        "purpose": "唯一允许的大模糊外阴影，只给撤销提示。"
+      },
+      {
+        "name": "base-diffuse",
+        "value": "0 1px 2px rgb(90 78 68 / 0.04), 0 10px 22px rgb(90 78 68 / 0.06)",
+        "purpose": "无主题时的兜底卡片阴影；主题生效后不用。"
+      },
+      {
+        "name": "focus-amber",
+        "value": "0 0 0 2px rgb(232 168 48 / 0.22)",
+        "purpose": "麦芽语义的焦点环。"
+      },
+      {
+        "name": "focus-clay",
+        "value": "0 0 0 2px rgb(208 128 112 / 0.2)",
+        "purpose": "删除语义的焦点环。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "enter-up",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "主内容区入场：opacity 0→1 + translateY(10px)→0。"
+      },
+      {
+        "name": "nuanyun-enter",
+        "value": "520ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "岛屿入场，附带 rotate(-0.4deg)→0 的轻微摆正；卡片版 480ms。"
+      },
+      {
+        "name": "card-stagger",
+        "value": "60ms / 120ms / 180ms",
+        "purpose": "前三个卡片的入场延迟，形成依次落下。"
+      },
+      {
+        "name": "state-transition",
+        "value": "160–200ms ease",
+        "purpose": "hover/focus 的颜色、底色、描边过渡；不改 transform。"
+      },
+      {
+        "name": "cloud-drift",
+        "value": "14s / 16s ease-in-out infinite alternate",
+        "purpose": "两朵云的横向漂移（12px / -4px）。"
+      },
+      {
+        "name": "ambient-pulse",
+        "value": "10s ease-in-out infinite alternate",
+        "purpose": "环境光的呼吸（opacity 0.8→1）。"
+      },
+      {
+        "name": "toast-in",
+        "value": "240ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "撤销提示入场：translateY(8px)→0。"
+      },
+      {
+        "name": "press-scale",
+        "value": "0.98 (0.94 for 1.65rem icon buttons)",
+        "purpose": ":active 时唯一的缩放。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "唯一布局断点：侧栏出现、内边距变大、主标题进入 clamp。"
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "只放宽 max-width，不改结构。"
+      },
+      {
+        "name": "popup",
+        "value": "320px",
+        "purpose": "弹窗写死宽度，min-height 288px 防止挂载前塌陷。"
+      },
+      {
+        "name": "options",
+        "value": "44rem",
+        "purpose": "设置页单列最大宽度。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "唯一的主行动（Restore all / Collect now / Save）。上下渐变 + 麦芽环，文字是深褐不是白。",
+      "html": "<button class=\"ds-btn-primary\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5l7 7-7 7\"/></svg>Restore all</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;min-height:2rem;padding:.375rem 1rem;border:1px solid color-mix(in srgb,#e8a830,black 14%);border-radius:2rem;background:linear-gradient(180deg,color-mix(in srgb,#e8a830,white 10%),#e8a830);color:#33291a;font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 2px 8px rgba(232,168,48,.22);transition:background 200ms ease,border-color 200ms ease,box-shadow 200ms ease}.ds-btn-primary:hover{background:linear-gradient(180deg,color-mix(in srgb,#e8a830,white 22%),color-mix(in srgb,#e8a830,white 6%));border-color:color-mix(in srgb,#e8a830,black 22%);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 4px 12px rgba(232,168,48,.22)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(232,168,48,.22)}.ds-btn-primary:active{transform:scale(.98)}.ds-icon{width:14px;height:14px;flex:none;transform:translateY(1px)}"
+    },
+    {
+      "name": "Session Button",
+      "kind": "button",
+      "refersTo": "session-btn",
+      "description": "纸岛底 + 旧砂描边 + 内光；三个同尺寸，只有颜色区分语义（默认 / 强调 / 删除）。",
+      "html": "<div class=\"ds-btn-row\"><button class=\"ds-btn-session\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg>New window</button><button class=\"ds-btn-session ds-btn-session--accent\">Restore all</button><button class=\"ds-btn-session ds-btn-session--danger\">Delete session</button></div>",
+      "css": ".ds-btn-row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}.ds-btn-session{display:inline-flex;align-items:center;justify-content:center;gap:.375rem;height:2rem;padding:0 .7rem;border:1px solid rgba(212,180,140,.22);border-radius:14px 8px 14px 8px;background:rgba(255,252,248,.45);color:#6f6255;font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset;transition:background 160ms ease,border-color 160ms ease,color 160ms ease}.ds-btn-session:hover{background:rgba(255,252,248,.62);border-color:rgba(212,180,140,.35);color:#4a4038}.ds-btn-session:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(196,160,120,.52)}.ds-btn-session:active{transform:scale(.98)}.ds-btn-session--accent{border-color:rgba(212,180,140,.42);background:rgba(240,224,168,.32);color:#8a5f14}.ds-btn-session--accent:hover{background:color-mix(in srgb,rgba(240,224,168,.32),#e8a830 10%);border-color:color-mix(in srgb,#e8a830,transparent 40%);color:#8a5f14}.ds-btn-session--danger{color:#a8493a}.ds-btn-session--danger:hover{border-color:color-mix(in srgb,#d08070,transparent 55%);background:rgba(208,128,112,.12);color:#a8493a}.ds-icon{width:14px;height:14px;flex:none;transform:translateY(1px)}"
+    },
+    {
+      "name": "Island Card",
+      "kind": "card",
+      "refersTo": "island-card",
+      "description": "第二层纸：四角同值 1.35rem，叠在错边的岛屿上；hover 只让描边深一档，背景与阴影不变。",
+      "html": "<section class=\"ds-card\"><div class=\"ds-card-head\"><p class=\"ds-card-title\">4 tabs</p><time class=\"ds-card-time\">2026-11-26 21:42:34</time></div><div class=\"ds-card-body\">Card body lives on the second paper layer.</div></section>",
+      "css": ".ds-card{background:rgba(255,252,248,.45);border:1px solid rgba(212,180,140,.22);border-radius:1.35rem;padding:1rem 1.25rem;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,4px 5px 0 rgba(90,78,68,.03);font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif;transition:border-color 200ms ease}.ds-card:hover{border-color:rgba(212,180,140,.35)}.ds-card-head{display:flex;align-items:baseline;gap:.4rem;padding-bottom:.625rem;margin-bottom:.625rem;border-bottom:1px solid rgba(212,180,140,.38)}.ds-card-title{margin:0;flex:1;font-size:.98rem;font-weight:600;color:#4a4038}.ds-card-time{font-size:.72rem;color:#7c6f61;font-variant-numeric:tabular-nums}.ds-card-body{font-size:.9375rem;line-height:1.6;color:#4a4038}"
+    },
+    {
+      "name": "Tab Row",
+      "kind": "custom",
+      "refersTo": "tab-star-active",
+      "description": "签名组件：favicon + 标题 + 竖线 + URL + 星标/垃圾桶。hover 让 URL 变苔痕绿，是全系统唯一的文字变色。",
+      "html": "<div class=\"ds-tab-row\"><span class=\"ds-tab-fav\"></span><span class=\"ds-tab-title\">IndexedDB API - MDN Web Docs</span><span class=\"ds-tab-sep\">|</span><span class=\"ds-tab-url\">https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API</span><button class=\"ds-tab-star ds-tab-star--active\" aria-label=\"Remove from favorites\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z\"/></svg></button><button class=\"ds-tab-star\" aria-label=\"Remove\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/></svg></button></div>",
+      "css": ".ds-tab-row{display:flex;align-items:center;gap:.625rem;min-width:0;padding:.4rem .5rem;border-radius:1.875rem;font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif;transition:background 200ms ease}.ds-tab-row:hover{background:rgba(168,212,176,.34)}.ds-tab-fav{flex:none;width:1rem;height:1rem;border-radius:.2rem;background:linear-gradient(140deg,#4a4038,#7c6f61)}.ds-tab-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9375rem;line-height:1.6;color:#4a4038;transition:color 300ms ease}.ds-tab-sep{flex:none;color:#7c6f61;font-size:.82rem}.ds-tab-url{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;color:#7c6f61;transition:color 300ms ease}.ds-tab-row:hover .ds-tab-url{color:#68a078}.ds-tab-row:hover .ds-tab-title{color:#4a4038}.ds-tab-star{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.65rem;height:1.65rem;padding:0;border:1px solid transparent;border-radius:1.875rem;background:none;color:#7c6f61;cursor:pointer;transition:background 200ms ease,border-color 200ms ease,color 200ms ease}.ds-tab-star svg{width:14px;height:14px}.ds-tab-star:hover{background:rgba(120,168,136,.14);border-color:color-mix(in srgb,#4a7a5c,transparent 76%);color:#3f6b4f}.ds-tab-star:focus-visible{outline:none;box-shadow:0 0 0 2px color-mix(in srgb,#4a7a5c,transparent 68%)}.ds-tab-star:active{transform:scale(.94)}.ds-tab-star--active{background:rgba(240,224,168,.32);border-color:rgba(212,180,140,.42);color:#8a5f14}"
+    },
+    {
+      "name": "Sidebar Nav (fixed + active)",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "固定胶囊侧栏的三个纵向入口；激活是块状换底 + 内衬，并取消 hover 位移。",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-item--active\" href=\"#\"><span class=\"ds-nav-icon\">☰</span><span class=\"ds-nav-label\">History</span></a><a class=\"ds-nav-item\" href=\"#\"><span class=\"ds-nav-icon\">★</span><span class=\"ds-nav-label\">Favorites</span></a><a class=\"ds-nav-item ds-nav-item--bottom\" href=\"#\"><span class=\"ds-nav-icon\">⚙</span><span class=\"ds-nav-label\">Settings</span></a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:6rem;padding:.625rem;min-height:18rem;border:1px solid rgba(212,180,140,.22); border-radius:18px 10px 18px 10px; background:rgba(255,252,248,.38); backdrop-filter:blur(16px) saturate(1.04); box-shadow:0 0 0 1px rgba(255,255,255,.35) inset, 4px 5px 0 rgba(90,78,68,.03);font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif}.ds-nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;width:4.25rem;height:4.25rem;border:1px solid transparent;border-radius:14px 8px 14px 8px;color:#6f6255;text-decoration:none;transition:background 200ms ease,border-color 200ms ease,color 200ms ease}.ds-nav-label{font-size:.6875rem;font-weight:600;letter-spacing:.06em}.ds-nav-icon{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:9999px;background:rgba(255,252,248,.55);color:#6f6255;font-size:.9rem;transition:background 200ms ease,color 200ms ease}.ds-nav-item:hover .ds-nav-icon{background:rgba(255,252,248,.82);color:#4a4038}.ds-nav-item:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(232,168,48,.22)}.ds-nav-item--active{background:rgba(240,224,168,.32);border-color:rgba(212,180,140,.42);color:#4a4038;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}.ds-nav-item--active .ds-nav-icon{background:rgba(255,252,248,.72);color:#d09020}.ds-nav-item--bottom{margin-top:auto;height:3.25rem}"
+    },
+    {
+      "name": "Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "会话数/收藏数的小徽标：麦芽软底 + 旧砂描边 + 错边圆角。",
+      "html": "<span class=\"ds-badge\">2 sessions</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;padding:.25rem .75rem;border:1px solid rgba(212,180,140,.42);border-radius:12px 7px 12px 7px;background:rgba(240,224,168,.32);color:#4a4038;font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif;font-size:.75rem;font-weight:600;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}"
+    },
+    {
+      "name": "Switch",
+      "kind": "input",
+      "refersTo": "session-btn",
+      "description": "2.5rem × 1.4rem 胶囊开关；关闭态是淡墨掺白，打开态换麦芽。popup 与 options 各有一份同样式的实现。",
+      "html": "<button class=\"ds-switch\" data-on=\"false\" role=\"switch\" aria-checked=\"false\" aria-label=\"Collect pinned tabs\"><span class=\"ds-switch-knob\"></span></button>",
+      "css": ".ds-switch{position:relative;flex:none;width:2.5rem;height:1.4rem;padding:0;border:1px solid rgba(196,160,120,.52);border-radius:9999px;background:color-mix(in srgb,#7c6f61,white 52%);cursor:pointer;transition:background 180ms ease,border-color 180ms ease}.ds-switch[data-on=\"true\"]{background:color-mix(in srgb,#e8a830,white 8%);border-color:color-mix(in srgb,#e8a830,transparent 40%)}.ds-switch:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(232,168,48,.22)}.ds-switch-knob{position:absolute;top:50%;left:.14rem;width:1rem;height:1rem;border-radius:9999px;background:#fffdf8;box-shadow:0 1px 3px rgba(90,78,68,.24);transform:translateY(-50%);transition:left 180ms cubic-bezier(.22,1,.36,1)}.ds-switch[data-on=\"true\"] .ds-switch-knob{left:calc(100% - 1.14rem)}"
+    },
+    {
+      "name": "Undo Toast",
+      "kind": "custom",
+      "refersTo": "island-card",
+      "description": "右下角撤销提示：全系统唯一允许大模糊外阴影的元素。",
+      "html": "<div class=\"ds-toast\"><span>Session deleted</span><button class=\"ds-toast-action\">Undo</button><button class=\"ds-toast-close\" aria-label=\"Dismiss\">×</button></div>",
+      "css": ".ds-toast{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem .75rem;border:1px solid rgba(212,180,140,.38);border-radius:1.35rem;background:rgba(255,250,245,.86);backdrop-filter:blur(16px) saturate(1.04);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 10px 24px rgba(90,78,68,.16);font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif;font-size:.8rem;color:#4a4038}.ds-toast-action{min-height:1.6rem;padding:0 .2rem;border:0;background:none;color:#8a5f14;font:inherit;font-weight:600;cursor:pointer}.ds-toast-action:hover{text-decoration:underline}.ds-toast-close{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border:0;border-radius:9999px;background:none;color:#7c6f61;font:inherit;cursor:pointer}.ds-toast-close:hover{background:rgba(255,252,248,.42);color:#4a4038}"
+    },
+    {
+      "name": "Filter Bar",
+      "kind": "input",
+      "refersTo": "island-card",
+      "description": "粘在顶部的一行筛选：放大镜 + 无边框输入 + 命中计数 + 清除叉；焦点环画在整条上。",
+      "html": "<div class=\"ds-filter\"><svg class=\"ds-filter-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input class=\"ds-filter-input\" value=\"react\" aria-label=\"Filter\"/><span class=\"ds-filter-summary\">4 of 12 sessions</span><button class=\"ds-filter-clear\" aria-label=\"Clear filter\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button></div>",
+      "css": ".ds-filter{display:flex;align-items:center;gap:.5rem;height:2.25rem;padding:0 .6rem;border:1px solid rgba(212,180,140,.38);border-radius:2rem;background:color-mix(in srgb,#fbf8f2,transparent 12%);backdrop-filter:blur(12px) saturate(1.04);font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif;transition:border-color 160ms ease,box-shadow 160ms ease}.ds-filter:focus-within{border-color:rgba(196,160,120,.52);box-shadow:0 0 0 2px rgba(232,168,48,.22)}.ds-filter-icon{flex:none;width:14px;height:14px;color:#7c6f61}.ds-filter-input{flex:1;min-width:0;height:100%;border:0;background:none;color:#4a4038;font:inherit;font-size:.82rem;outline:none}.ds-filter-input::placeholder{color:#7c6f61}.ds-filter-summary{flex:none;font-size:.72rem;color:#7c6f61;font-variant-numeric:tabular-nums}.ds-filter-clear{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;padding:0;border:1px solid transparent;border-radius:9999px;background:none;color:#7c6f61;cursor:pointer}.ds-filter-clear svg{width:14px;height:14px}.ds-filter-clear:hover{background:rgba(255,252,248,.42);color:#4a4038}.ds-filter-clear:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(232,168,48,.22)}"
+    },
+    {
+      "name": "Quiet Danger + Confirm",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "页头的清空：平时安静无底色，点一次变成「确认 + 取消」，5 秒无操作自动收回，不弹窗。",
+      "html": "<div class=\"ds-quiet-row\"><button class=\"ds-btn-quiet-danger\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/></svg>Clear history</button><span class=\"ds-confirm-row\"><button class=\"ds-btn-danger\">Clear all sessions?</button><button class=\"ds-btn-cancel\">Cancel</button></span></div>",
+      "css": ".ds-quiet-row{display:inline-flex;align-items:center;gap:.5rem;font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif}.ds-btn-quiet-danger{display:inline-flex;align-items:center;gap:.375rem;height:2rem;padding:0 .6rem;border:1px solid transparent;border-radius:2rem;background:none;color:#7c6f61;font:inherit;font-size:.8rem;font-weight:500;cursor:pointer;transition:background 160ms ease,border-color 160ms ease,color 160ms ease}.ds-btn-quiet-danger svg{width:14px;height:14px}.ds-btn-quiet-danger:hover{border-color:color-mix(in srgb,#d08070,transparent 72%);background:rgba(208,128,112,.12);color:#a8493a}.ds-btn-quiet-danger:focus-visible{outline:none;box-shadow:0 0 0 2px rgba(208,128,112,.2)}.ds-confirm-row{display:inline-flex;align-items:center;gap:.35rem}.ds-btn-danger{height:2rem;padding:0 .75rem;border:1px solid color-mix(in srgb,#d08070,transparent 45%);border-radius:2rem;background:rgba(208,128,112,.12);color:#a8493a;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}.ds-btn-danger:hover{background:color-mix(in srgb,rgba(208,128,112,.12),#d08070 12%);border-color:color-mix(in srgb,#d08070,transparent 28%)}.ds-btn-cancel{height:2rem;padding:0 .6rem;border:1px solid rgba(212,180,140,.38);border-radius:2rem;background:rgba(255,250,245,.86);color:#6f6255;font:inherit;font-size:.8rem;font-weight:500;cursor:pointer}.ds-btn-cancel:hover{border-color:rgba(196,160,120,.52);color:#4a4038}"
+    },
+    {
+      "name": "Loading Skeleton",
+      "kind": "card",
+      "refersTo": "island-card",
+      "description": "读取中占住结构：只有描边的卡片 + 四条呼吸的胶囊条，绝不显示空态。",
+      "html": "<section class=\"ds-skeleton\"><span class=\"ds-skeleton-bar ds-skeleton-bar--head\"></span><span class=\"ds-skeleton-bar ds-skeleton-bar--row\"></span><span class=\"ds-skeleton-bar ds-skeleton-bar--row\"></span><span class=\"ds-skeleton-bar ds-skeleton-bar--row ds-skeleton-bar--short\"></span></section>",
+      "css": ".ds-skeleton{display:flex;flex-direction:column;gap:.7rem;padding:1rem 1.25rem;border:1px solid rgba(212,180,140,.22);border-radius:1.35rem;background:rgba(255,252,248,.45);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,4px 5px 0 rgba(90,78,68,.03)}.ds-skeleton-bar{height:.75rem;border-radius:9999px;background:color-mix(in srgb,#7c6f61,transparent 86%);animation:ds-skeleton-breathe 1.6s ease-in-out infinite alternate}.ds-skeleton-bar--head{width:6rem;height:.9rem}.ds-skeleton-bar--row{width:72%}.ds-skeleton-bar--short{width:44%}@keyframes ds-skeleton-breathe{from{opacity:.55}to{opacity:1}}@media (prefers-reduced-motion: reduce){.ds-skeleton-bar{animation:none;opacity:.7}}"
+    },
+    {
+      "name": "Error Shell",
+      "kind": "custom",
+      "refersTo": "island-card",
+      "description": "读取失败：实线陶土描边 + 陶土掺底 + 重试按钮。与虚线的空态刻意不同。",
+      "html": "<section class=\"ds-error\"><span class=\"ds-error-icon\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 2 20h20L12 3z\"/><path d=\"M12 9v5\"/><path d=\"M12 17h.01\"/></svg></span><p class=\"ds-error-title\">Could not read your saved tabs</p><p class=\"ds-error-body\">They are still on this device. Trying again usually fixes it.</p><button class=\"ds-error-action\">Try again</button></section>",
+      "css": ".ds-error{display:block;padding:3rem 1.5rem;border:1px solid color-mix(in srgb,#d08070,transparent 68%);border-radius:14px 8px 14px 8px;background:color-mix(in srgb,rgba(255,252,248,.38),rgba(208,128,112,.12) 45%);text-align:center;font-family:'Zen Maru Gothic','Noto Sans SC',sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,4px 5px 0 rgba(90,78,68,.03)}.ds-error-icon{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;margin-bottom:.6rem;border-radius:9999px;background:rgba(208,128,112,.12);color:#a8493a}.ds-error-icon svg{width:22px;height:22px}.ds-error-title{margin:0;font-size:.875rem;font-weight:600;color:#6f6255}.ds-error-body{margin:.375rem 0 0;font-size:.75rem;color:#7c6f61}.ds-error-action{margin-top:.75rem;height:2rem;padding:0 .7rem;border:1px solid rgba(212,180,140,.38);border-radius:2rem;background:rgba(255,250,245,.86);color:#6f6255;font:inherit;font-size:.8rem;font-weight:500;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.35) inset}.ds-error-action:hover{border-color:rgba(196,160,120,.52);color:#4a4038}"
+    }
+  ],
+  "narrative": {
+    "northStar": "樟树下的候车站",
+    "overview": "这是一个把标签页当长椅用的界面。人不整理、不归档、不命名，只是把手里这一摞东西放下就走；回来时靠天色（今天 / 昨天 / 更早）认出它们。世界观落在两层材质上：底是风景（天空到草地的竖向渐变、远山剪影、两朵缓慢漂移的云），上是纸岛（半透明暖白面板 + 1px 暖砂描边 + 1px 白色内光 + 微到几乎看不见的硬偏移阴影）。风景永远从纸岛的边缘和缝隙里透出来。字体只有一种声音：圆头日文字（Zen Maru Gothic），数字靠 tabular-nums 而不是换字体。",
+    "keyCharacteristics": [
+      "暖白纸岛浮在固定的乡野风景上，风景从半透明处透出",
+      "单一圆头字族，小字号密排，数字等宽",
+      "一个强色（麦芽金）只做面，文字用它的深琥珀影",
+      "阴影是纸的厚度（硬偏移、极低透明度），不是光",
+      "大面板圆角统一、小岛屿四角错开",
+      "长列表靠粘性筛选条与日期头导航",
+      "读取中给骨架，绝不先喊「什么都没有」"
+    ],
+    "rules": [
+      {
+        "name": "The Amber Ink Rule",
+        "body": "#e8a830 在陈纸白上只有 1.97:1，禁止用作文字或图标色。凡是要被读的琥珀，一律换成 #8a5f14（--accent-ink）。",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Cold-Gray Rule",
+        "body": "中性色一律带褐，阴影 tint 固定 90 78 68。不出现纯灰、不出现带蓝紫的暗面。",
+        "section": "colors"
+      },
+      {
+        "name": "The One Strong Color Rule",
+        "body": "页面里唯一的强色是麦芽金；绿色只属于收藏/正向，陶土只属于删除。第四种色相只允许出现在 favicon 里。",
+        "section": "colors"
+      },
+      {
+        "name": "The Low-Saturation Rule",
+        "body": "不做高饱和满色块、霓虹描边、彩色光晕阴影。",
+        "section": "colors"
+      },
+      {
+        "name": "The Rounded Monoculture Rule",
+        "body": "不引入第二个字族表达层级；需要强调数字时用 tabular-nums。",
+        "section": "typography"
+      },
+      {
+        "name": "The Dense Type Rule",
+        "body": "正文 0.82–0.94rem、辅助 0.70–0.78rem、行高 1.45–1.6。整体抬字号属于产品决策。",
+        "section": "typography"
+      },
+      {
+        "name": "The No Shouting Rule",
+        "body": "全大写只出现在字距极小的 11px 导航标签上，靠字距而非粗体取胜。",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Thickness Rule",
+        "body": "静止与 hover 的阴影都是 0 模糊半径的偏移，透明度 ≤ 0.05。要表达更高就加 1px 偏移。",
+        "section": "elevation"
+      },
+      {
+        "name": "The Inner Ring Rule",
+        "body": "任何半透明面板必须同时带 1px 内光 + 1px 描边。",
+        "section": "elevation"
+      },
+      {
+        "name": "The Toast Exception",
+        "body": "除撤销提示外，任何元素都不使用大模糊外阴影。",
+        "section": "elevation"
+      },
+      {
+        "name": "The Wobble Corner Rule",
+        "body": "只有浮在风景上的大面板使用交替圆角；卡片以下四角同值。",
+        "section": "shapes"
+      },
+      {
+        "name": "The Small-Box Is Pill Rule",
+        "body": "1.65rem 见方的图标按钮也用 calc(2rem - 0.125rem) 圆角，视觉上与胶囊同族。",
+        "section": "shapes"
+      },
+      {
+        "name": "The One Control, Two Pages Rule",
+        "body": "开关与分段控件已在 popup 与 options 各复制一份；第三次需要时先进 shared.css。",
+        "section": "components"
+      },
+      {
+        "name": "The Icon Alignment Rule",
+        "body": "图标与文字并排时统一 transform: translateY(1px)；图标一律 lucide 线性描边 strokeWidth 1.8。",
+        "section": "components"
+      },
+      {
+        "name": "The Sticky Navigation Rule",
+        "body": "长列表顶部的筛选条与日期头必须真的粘住：position: sticky + 祖先保持 overflow: visible。",
+        "section": "elevation"
+      },
+      {
+        "name": "The Scenery Token Rule",
+        "body": "风景里的任何颜色都必须走 --scene-* 或已有语义 token，不在 background 里写字面值。",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do 用 #8a5f14 承载任何琥珀色的文字或图标；#e8a830 只做填充。",
+      "Do 让每张半透明纸都带 1px 内光 + 1px 旧砂描边，并用 backdrop-filter: blur(16px) 把风景变成毛面。",
+      "Do 用交替圆角标记浮在风景上的大面板，卡片以下四角同值。",
+      "Do 保持小字密排：正文 0.82–0.94rem、提示 0.70–0.78rem、行高 1.45–1.6；数字用 tabular-nums。",
+      "Do 用 0 模糊半径、透明度 ≤ 0.05 的硬偏移阴影表达纸的厚度。",
+      "Do 让 hover 只改颜色、底色与边框，transform 留给 :active 与入场。",
+      "Do 为新增动效补 prefers-reduced-motion 分支，为新增面板补 prefers-reduced-transparency 分支。",
+      "Do 新文案同时进 i18n/messages/en.ts 与 zh.ts。",
+      "Do 让长列表顶部的导航（筛选条、日期头）真粘住，并把祖先的 overflow 保持 visible。",
+      "Do 读取中用骨架占位，把「还没读到」与「真的没有」当成两个屏。",
+      "Do 把破坏性操作做成两次点击（确认 + 取消），不用弹窗。"
+    ],
+    "donts": [
+      "Don't 用纯灰或带蓝紫的暗面；阴影 tint 固定 90 78 68。",
+      "Don't 做高饱和满色块、霓虹描边或彩色光晕阴影。",
+      "Don't 把麦芽金当文字色（1.97:1），也不要靠调亮主色绕过——加深它。",
+      "Don't 用黑色阴影或大模糊外阴影（Toast 是唯一例外）。",
+      "Don't 在卡片或按钮上再用交替圆角；错边只属于岛屿层。",
+      "Don't 在 hover 时 translateY 或放大。",
+      "Don't 为同一控件复制第三份 CSS；不引入第二个字族、emoji 图标或彩色插画图标。",
+      "Don't 整体抬字号来表达更可读；密度是这个产品的功能。",
+      "Don't 把加载、空、错误三种状态画成同一个壳：虚线是「还没有」，实线 + 陶土是「读不出来」。",
+      "Don't 在风景的 background 里直接写字面色值。"
+    ]
+  }
+}
