@@ -92,12 +92,6 @@ body {
     flex: none;
   }
 
-  .options-value {
-    font-size: 0.78rem;
-    color: var(--ink-soft);
-    font-variant-numeric: tabular-nums;
-  }
-
   .options-links {
     display: flex;
     gap: 0.75rem;

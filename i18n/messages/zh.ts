@@ -97,8 +97,6 @@ export const zh: Record<MessageKey, string> = {
   'options.sectionLanguage': '语言',
   'options.sectionAbout': '关于',
   'options.version': '版本 {version}',
-  'options.shortcut': '快捷键',
-  'options.shortcutNone': '未设置',
   'options.sourceCode': '源码',
   'options.reportIssue': '反馈问题',
   'options.saved': '已保存',

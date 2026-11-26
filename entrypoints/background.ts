@@ -84,12 +84,6 @@ export default defineBackground(() => {
     return;
   });
 
-  // ── 快捷键：一键收纳 ──
-  browser.commands.onCommand.addListener((command) => {
-    if (command !== 'collect-tabs') return;
-    void collectTabs({});
-  });
-
   // ── 右键菜单 ──
   browser.runtime.onInstalled.addListener(() => {
     void setupContextMenus();

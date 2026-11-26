@@ -21,7 +21,6 @@ export default function App() {
   const [ready, setReady] = useState(false);
   const [blockedText, setBlockedText] = useState('');
   const [saved, setSaved] = useState(false);
-  const [shortcut, setShortcut] = useState<string | null>(null);
 
   useEffect(() => {
     const load = async () => {
@@ -31,15 +30,6 @@ export default function App() {
       setReady(true);
     };
     void load();
-  }, []);
-
-  useEffect(() => {
-    const loadShortcut = async () => {
-      const commands = await browser.commands.getAll();
-      const match = commands.find((command) => command.name === 'collect-tabs');
-      setShortcut(match?.shortcut || null);
-    };
-    void loadShortcut();
   }, []);
 
   useEffect(() => {
@@ -172,9 +162,6 @@ export default function App() {
               />
               <span className="options-unit">{t('options.days')}</span>
             </div>
-          </Row>
-          <Row title={t('options.shortcut')}>
-            <span className="options-value">{shortcut ?? t('options.shortcutNone')}</span>
           </Row>
         </section>
 

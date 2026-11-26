@@ -29,7 +29,7 @@ Settings page (`chrome://extensions` → Details → Extension options, or the �
 - **Language** — English or 中文, remembered across sessions.
 - **Merge duplicates / Settings / History** — quick entries in the footer.
 
-**Right-click** the page or the toolbar icon for `Collect this tab`, `Collect this window`, and `Merge duplicate tabs`. **Alt+Shift+X** collects without opening any menu (rebindable in `chrome://extensions/shortcuts`).
+**Right-click** the page or the toolbar icon for `Collect this tab`, `Collect this window`, and `Merge duplicate tabs`.
 
 **History page**:
 

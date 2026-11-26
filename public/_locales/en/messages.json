@@ -14,8 +14,5 @@
   },
   "menuMergeDuplicates": {
     "message": "Merge duplicate tabs"
-  },
-  "commandCollect": {
-    "message": "Collect tabs into history"
   }
 }

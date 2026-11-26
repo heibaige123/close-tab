@@ -95,8 +95,6 @@ export const en = {
   'options.sectionLanguage': 'Language',
   'options.sectionAbout': 'About',
   'options.version': 'Version {version}',
-  'options.shortcut': 'Keyboard shortcut',
-  'options.shortcutNone': 'Not set',
   'options.sourceCode': 'Source code',
   'options.reportIssue': 'Report an issue',
   'options.saved': 'Saved',

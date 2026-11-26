@@ -14,8 +14,5 @@
   },
   "menuMergeDuplicates": {
     "message": "合并重复标签页"
-  },
-  "commandCollect": {
-    "message": "收纳标签页到历史"
   }
 }
