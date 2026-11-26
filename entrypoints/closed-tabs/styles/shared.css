@@ -266,13 +266,6 @@
       0 14px 26px rgb(var(--shadow-tint) / 0.09);
   }
 
-  .group-shell {
-    @apply px-3 py-2.5 border;
-    border-radius: calc(var(--radius-card) - 0.125rem);
-    background: var(--panel-muted);
-    border-color: var(--line-soft);
-  }
-
   .empty-icon {
     display: inline-flex;
     align-items: center;

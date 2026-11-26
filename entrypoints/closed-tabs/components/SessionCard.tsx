@@ -2,7 +2,6 @@ import { memo, useCallback } from 'react';
 import { ArrowRight, ExternalLink, Trash2 } from 'lucide-react';
 import { favoriteKey, type ClosedTab, type HistorySession } from '@/db';
 import { useI18n } from '@/i18n/useI18n';
-import { groupTabsByDomain } from '@/utils/tabUtils';
 import { formatTime } from '../utils/formatTime';
 import { ClosedTabItem } from './ClosedTabItem';
 
@@ -30,7 +29,6 @@ export const SessionCard = memo(function SessionCard({
   showActions = true,
 }: SessionCardProps) {
   const { t } = useI18n();
-  const groupedTabs = groupTabsByDomain(session.tabs);
 
   const tabCount =
     session.tabs.length === 1
@@ -87,25 +85,15 @@ export const SessionCard = memo(function SessionCard({
         )}
       </div>
 
-      <ul className="space-y-3">
-        {groupedTabs.map((group) => (
-          <li key={group.domain} className="group-shell">
-            <div className="flex items-center gap-1.5 mb-1.5 text-ink-muted text-sm">
-              <span className="font-semibold text-label text-ink break-all">{group.domain}</span>
-            </div>
-
-            <ul className="space-y-1.5 pl-3.5 border-l border-line">
-              {group.items.map((tab, index) => (
-                <ClosedTabItem
-                  key={`${tab.url}-${index}`}
-                  tab={tab}
-                  isFavorite={favoriteKeys.has(favoriteKey(tab.url))}
-                  onToggleFavorite={() => onToggleTabFavorite(tab)}
-                  onDelete={showActions ? () => onDeleteTab(session.id, tab.url) : undefined}
-                />
-              ))}
-            </ul>
-          </li>
+      <ul className="space-y-1.5">
+        {session.tabs.map((tab, index) => (
+          <ClosedTabItem
+            key={`${tab.url}-${index}`}
+            tab={tab}
+            isFavorite={favoriteKeys.has(favoriteKey(tab.url))}
+            onToggleFavorite={() => onToggleTabFavorite(tab)}
+            onDelete={showActions ? () => onDeleteTab(session.id, tab.url) : undefined}
+          />
         ))}
       </ul>
     </section>
