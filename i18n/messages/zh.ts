@@ -6,6 +6,7 @@ import type { MessageKey } from './en';
 export const zh: Record<MessageKey, string> = {
   'common.dismiss': '关闭',
   'common.cancel': '取消',
+  'common.notifications': '通知',
 
   'app.name': '已关闭的标签页',
 

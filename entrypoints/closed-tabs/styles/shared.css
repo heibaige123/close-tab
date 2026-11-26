@@ -248,6 +248,14 @@
       0 10px 22px rgb(var(--shadow-tint) / 0.06);
   }
 
+  /* 长列表：离屏会话卡跳过布局与绘制，滚回来时才计算。
+     contain-intrinsic-size 必须给，否则离屏卡片塌成 0 高、滚动条会跳；
+     `auto` 让浏览器记住真实高度，第二次经过就不再估。 */
+  .card-shell {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 320px;
+  }
+
   .card-shell:hover {
     transform: translateY(-1px);
     box-shadow:
@@ -840,12 +848,20 @@
   }
 
   /* ── 撤销提示 ── */
-  .toast {
-    animation: toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* 提示区固定定位；条本身留在流内，方便以后叠多条 */
+  .toast-region {
     position: fixed;
     right: 1.25rem;
     bottom: 1.25rem;
     z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .toast {
+    animation: toast-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
     display: flex;
     align-items: center;
     gap: 0.6rem;

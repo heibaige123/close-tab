@@ -92,7 +92,10 @@ export default function App() {
 
   const openPage = useCallback((url?: string) => {
     if (url) {
-      browser.tabs.create({ url }).then(() => window.close());
+      void (async () => {
+        await browser.tabs.create({ url });
+        window.close();
+      })();
       return;
     }
     void browser.runtime.openOptionsPage();

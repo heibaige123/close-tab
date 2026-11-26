@@ -4,6 +4,7 @@
 export const en = {
   'common.dismiss': 'Dismiss',
   'common.cancel': 'Cancel',
+  'common.notifications': 'Notifications',
 
   'app.name': 'Closed tabs',
 

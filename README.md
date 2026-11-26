@@ -33,7 +33,7 @@ Settings page (`chrome://extensions` → Details → Extension options, or the �
 - **Language** — English or 中文, remembered across sessions.
 - **Merge duplicates / Settings / History** — quick entries in the footer.
 
-**Right-click** the page or the toolbar icon for `Collect this tab`, `Collect this window`, and `Merge duplicate tabs`.
+**Right-click** the page or the toolbar icon for `Collect this tab`, `Collect this window`, and `Merge duplicate tabs`. The toolbar icon then shows how many tabs were handled for about 30 seconds — context-menu actions never happen silently.
 
 **History page**:
 
@@ -73,7 +73,7 @@ Stored in `browser.storage.sync` (with a `storage.local` mirror, so settings fol
 - `tabs` — read, open, and close tabs
 - `contextMenus` — the right-click actions
 - `alarms` — the daily idle-tab job
-- `favicon` — site icons in the history list (`_favicon`)
+- `favicon` — site icons in the history list (`_favicon`, Chromium only; the Firefox build does not request it and falls back to a plain dot)
 
 ## Internationalization
 

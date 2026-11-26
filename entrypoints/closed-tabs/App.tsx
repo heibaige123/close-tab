@@ -40,7 +40,7 @@ export default function App() {
     unfavorite,
     clearAllFavorites,
   } = useSessionsData();
-  const { pending, scheduleUndo, notify, undo, dismiss } = useUndo();
+  const { pending, scheduleUndo, notify, undo, dismiss, pause, resume } = useUndo();
 
   const [view, setView] = useState<ViewMode>('history');
   const [query, setQuery] = useState('');
@@ -270,8 +270,11 @@ export default function App() {
           message={pending.message}
           actionLabel={pending.run ? t('history.undo') : undefined}
           dismissLabel={t('common.dismiss')}
+          regionLabel={t('common.notifications')}
           onAction={pending.run ? () => void undo() : undefined}
           onDismiss={dismiss}
+          onFocusEnter={pause}
+          onFocusLeave={resume}
         />
       ) : null}
     </div>
