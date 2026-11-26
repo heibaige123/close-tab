@@ -37,9 +37,13 @@ Settings page (`chrome://extensions` → Details → Extension options, or the �
 
 **History page**:
 
-- Sessions are grouped by day and headed by their tab count and close time; each one can be restored, opened in a **new window**, or deleted.
+- Sessions are grouped by day, each card headed by its tab count and close time; every session can be restored, opened in a **new window**, or deleted (the delete icon appears on hover or keyboard focus).
+- The page **follows the data live**: collecting from the popup updates an already-open history tab by itself.
+- Once there are three or more items, a **filter bar** sticks to the top and matches titles, URLs, and domains. Filtering keeps whole sessions — `Restore all` always restores the full session. Day headers stick too, so you always know where you are.
 - Every tab row has its own ★ — save just that link instead of the whole session.
-- Deleting a session, a single tab, a merge, or `Clear history` shows an **Undo** toast for a few seconds.
+- Deleting a session, a single tab, or unstarring a link shows an **Undo** toast for a few seconds; undo puts back only that one item.
+- `Clear history` and `Clear favorites` take a second click to confirm, then show the same Undo toast.
+- While loading you see skeleton cards, never a premature "no sessions yet"; if the read fails you get an error with a retry.
 
 **Favorites page** (sidebar ★):
 

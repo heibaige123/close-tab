@@ -6,7 +6,7 @@ import {
   type ExtensionMessage,
   type MergeDuplicatesMessage,
 } from '@/utils/messages';
-import { getSettings, SETTINGS_STORAGE_KEY } from '@/utils/settings';
+import { getSettings, watchSettings } from '@/utils/settings';
 import { collectIdleTabs, collectTabs, mergeDuplicateTabs } from '@/utils/tabCollection';
 
 const IDLE_ALARM = 'collect-idle-tabs';
@@ -119,12 +119,8 @@ export default defineBackground(() => {
   });
 
   // ── 设置变化：同步定时任务、按需裁剪历史 ──
-  browser.storage.onChanged.addListener((changes, areaName) => {
-    if (areaName !== 'local' && areaName !== 'sync') return;
-    if (!(SETTINGS_STORAGE_KEY in changes)) return;
-
+  watchSettings(({ keepSessions }) => {
     void (async () => {
-      const { keepSessions } = await getSettings();
       await pruneHistorySessions(keepSessions);
       await syncIdleAlarm();
     })();

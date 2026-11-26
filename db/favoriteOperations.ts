@@ -64,14 +64,27 @@ export async function clearFavoriteTabs(): Promise<void> {
 }
 
 /**
- * 用给定快照整体覆盖收藏表（撤销删除时用）
- * @param favorites 收藏快照
+ * 读取单条收藏（撤销「取消收藏」前先抓现场）
  */
-export async function replaceAllFavorites(favorites: FavoriteTab[]): Promise<void> {
-  await historyDb.transaction('rw', historyDb.favoriteTabs, async () => {
-    await historyDb.favoriteTabs.clear();
-    if (favorites.length) await historyDb.favoriteTabs.bulkPut(favorites);
-  });
+export async function getFavoriteTab(url: string): Promise<FavoriteTab | undefined> {
+  const key = favoriteKey(url);
+  if (!key) return undefined;
+  return historyDb.favoriteTabs.get(key);
+}
+
+/**
+ * 把一条收藏原样写回（保留原 favoritedAt，不重置排序）
+ */
+export async function restoreFavoriteTab(favorite: FavoriteTab): Promise<void> {
+  await historyDb.favoriteTabs.put(favorite);
+}
+
+/**
+ * 把一批收藏原样写回（逆转「清空收藏」）
+ */
+export async function restoreFavoriteTabs(favorites: FavoriteTab[]): Promise<void> {
+  if (!favorites.length) return;
+  await historyDb.favoriteTabs.bulkPut(favorites);
 }
 
 /**

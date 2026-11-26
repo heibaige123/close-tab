@@ -5,9 +5,9 @@ import type { MessageKey } from './en';
  */
 export const zh: Record<MessageKey, string> = {
   'common.dismiss': '关闭',
+  'common.cancel': '取消',
 
   'app.name': '已关闭的标签页',
-  'app.description': '把打开的标签页记进历史后关闭，随时还原。',
 
   'popup.subtitle': '把打开的标签页记进历史，再一次性关掉。',
   'popup.pinnedLabel': '收纳固定页面',
@@ -32,7 +32,7 @@ export const zh: Record<MessageKey, string> = {
   'nav.settings': '设置',
   'view.history.label': '历史',
   'view.history.title': '已关闭的标签页',
-  'view.history.subtitle': '按会话分组，支持全部还原与逐条管理。',
+  'view.history.subtitle': '按会话分组；整组还原，或逐个标签页处理。',
   'view.history.emptyTitle': '暂无记录',
   'view.history.emptyDescription': '点击扩展图标后，当前标签页会出现在这里。',
   'view.favorites.label': '收藏',
@@ -41,29 +41,44 @@ export const zh: Record<MessageKey, string> = {
   'view.favorites.emptyTitle': '还没有收藏的网址',
   'view.favorites.emptyDescription': '在历史页点标签页右侧的星标，就能单独存下这一条。',
   'favorites.badge': '{count} 个网址',
+  'favorites.badgeOne': '1 个网址',
+  'favorites.unit': '个网址',
   'favorites.clearAll': '清空收藏',
   'favorites.cleared': '已清空收藏',
   'favorites.removed': '已取消一条收藏',
-  'favorites.badgeOne': '1 个网址',
 
   'history.badge': '共 {count} 组',
   'history.badgeOne': '共 1 组',
+  'history.unit': '组',
   'history.clearAll': '清空历史',
+  'history.clearAllConfirm': '清空全部会话？',
   'history.deletedSession': '已删除会话',
   'history.deletedTab': '已删除标签页',
   'history.clearedAll': '已清空全部记录',
+  'history.actionFailed': '操作没有成功，记录未改变。',
   'history.undo': '撤销',
 
   'session.restoreAll': '全部还原',
-  'session.restoreInNewWindow': '新窗口',
-  'session.deleteSession': '一键删除',
+  'session.restoreInNewWindow': '还原到新窗口',
+  'session.deleteSession': '删除会话',
   'session.tabCount': '共 {count} 个标签页',
+  'session.matchCount': '{count}/{total} 条命中',
   'session.tabCountOne': '共 1 个标签页',
 
   'tab.remove': '删除',
   'favorite.add': '收藏这个标签页',
   'favorite.remove': '取消收藏',
-  'favorite.open': '在新标签页打开',
+
+  'filter.placeholder': '按标题、网址或站点筛选',
+  'filter.clear': '清除筛选',
+  'filter.summary': '{total} {unit}中的 {visible} 个',
+  'filter.emptyTitle': '没有匹配的记录',
+  'filter.emptyDescription': '这里没有匹配「{query}」的内容。',
+
+  'state.loading': '正在读取已保存的记录…',
+  'state.errorTitle': '读不到已保存的记录',
+  'state.errorDescription': '记录仍在本机，重新读取通常就能恢复。',
+  'state.retry': '重试',
 
   'date.today': '今天',
   'date.yesterday': '昨天',

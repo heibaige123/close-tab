@@ -12,7 +12,8 @@ type SessionCardProps = {
   onToggleTabFavorite: (tab: ClosedTab) => void;
   /** 已收藏网址的归一化 key 集合 */
   favoriteKeys: Set<string>;
-  showActions?: boolean;
+  /** 当前筛选词（小写）；命中行保持原样，其余退到背景里 */
+  needle?: string;
 };
 
 // 同一会话内可能出现重复 URL，因此 key 需要带上索引
@@ -26,7 +27,7 @@ export const SessionCard = memo(function SessionCard({
   onDeleteTab,
   onToggleTabFavorite,
   favoriteKeys,
-  showActions = true,
+  needle = '',
 }: SessionCardProps) {
   const { t } = useI18n();
 
@@ -34,6 +35,13 @@ export const SessionCard = memo(function SessionCard({
     session.tabs.length === 1
       ? t('session.tabCountOne')
       : t('session.tabCount', { count: session.tabs.length });
+
+  const isMatch = useCallback(
+    (tab: ClosedTab) =>
+      tab.title.toLowerCase().includes(needle) || tab.url.toLowerCase().includes(needle),
+    [needle],
+  );
+  const matchCount = needle ? session.tabs.filter(isMatch).length : 0;
 
   const handleOpenAll = useCallback(() => {
     if (!session.tabs.length) return;
@@ -56,7 +64,12 @@ export const SessionCard = memo(function SessionCard({
     <section className="card-shell">
       <div className="session-head">
         <div className="session-head-main">
-          <p className="session-name">{tabCount}</p>
+          <h3 className="session-name">{tabCount}</h3>
+          {needle ? (
+            <span className="session-match">
+              {t('session.matchCount', { count: matchCount, total: session.tabs.length })}
+            </span>
+          ) : null}
         </div>
 
         <time className="session-time" dateTime={new Date(session.closedAt).toISOString()}>
@@ -73,16 +86,15 @@ export const SessionCard = memo(function SessionCard({
           <ExternalLink size={14} strokeWidth={1.8} aria-hidden="true" />
           {t('session.restoreInNewWindow')}
         </button>
-        {showActions && (
-          <button
-            type="button"
-            className="session-btn session-btn-danger session-delete"
-            onClick={handleRemoveSession}
-          >
-            <Trash2 size={14} strokeWidth={1.8} aria-hidden="true" />
-            {t('session.deleteSession')}
-          </button>
-        )}
+        <button
+          type="button"
+          className="session-btn session-btn-danger session-delete"
+          onClick={handleRemoveSession}
+          aria-label={t('session.deleteSession')}
+          title={t('session.deleteSession')}
+        >
+          <Trash2 size={14} strokeWidth={1.8} aria-hidden="true" />
+        </button>
       </div>
 
       <ul className="space-y-1.5">
@@ -92,7 +104,8 @@ export const SessionCard = memo(function SessionCard({
             tab={tab}
             isFavorite={favoriteKeys.has(favoriteKey(tab.url))}
             onToggleFavorite={() => onToggleTabFavorite(tab)}
-            onDelete={showActions ? () => onDeleteTab(session.id, tab.url) : undefined}
+            onDelete={() => onDeleteTab(session.id, tab.url)}
+            dimmed={needle.length > 0 && !isMatch(tab)}
           />
         ))}
       </ul>

@@ -3,9 +3,9 @@
  */
 export const en = {
   'common.dismiss': 'Dismiss',
+  'common.cancel': 'Cancel',
 
   'app.name': 'Closed tabs',
-  'app.description': 'Save open tabs to history, then close them. Restore any time.',
 
   'popup.subtitle': 'Save open tabs to history, then close them.',
   'popup.pinnedLabel': 'Collect pinned tabs',
@@ -30,7 +30,8 @@ export const en = {
   'nav.settings': 'Settings',
   'view.history.label': 'History',
   'view.history.title': 'Closed tabs',
-  'view.history.subtitle': 'Grouped by session; restore everything or prune one by one.',
+  'view.history.subtitle':
+    'Grouped by session. Restore the whole set, or remove tabs one at a time.',
   'view.history.emptyTitle': 'No sessions yet',
   'view.history.emptyDescription': 'Click the extension icon and the current tabs show up here.',
   'view.favorites.label': 'Favorites',
@@ -39,29 +40,44 @@ export const en = {
   'view.favorites.emptyTitle': 'No saved tabs yet',
   'view.favorites.emptyDescription': 'Star a tab on the History page to keep just that link.',
   'favorites.badge': '{count} saved tabs',
+  'favorites.badgeOne': '1 saved tab',
+  'favorites.unit': 'saved tabs',
   'favorites.clearAll': 'Clear favorites',
   'favorites.cleared': 'Favorites cleared',
   'favorites.removed': 'Removed from favorites',
-  'favorites.badgeOne': '1 saved tab',
 
   'history.badge': '{count} sessions',
   'history.badgeOne': '1 session',
+  'history.unit': 'sessions',
   'history.clearAll': 'Clear history',
+  'history.clearAllConfirm': 'Clear all sessions?',
   'history.deletedSession': 'Session deleted',
   'history.deletedTab': 'Tab deleted',
   'history.clearedAll': 'All sessions cleared',
+  'history.actionFailed': 'That did not work. Nothing was changed.',
   'history.undo': 'Undo',
 
   'session.restoreAll': 'Restore all',
-  'session.restoreInNewWindow': 'New window',
+  'session.restoreInNewWindow': 'Restore in new window',
   'session.deleteSession': 'Delete session',
   'session.tabCount': '{count} tabs',
+  'session.matchCount': '{count} of {total} match',
   'session.tabCountOne': '1 tab',
 
   'tab.remove': 'Remove',
   'favorite.add': 'Save this tab',
   'favorite.remove': 'Remove from favorites',
-  'favorite.open': 'Open in a new tab',
+
+  'filter.placeholder': 'Filter by title, URL or site',
+  'filter.clear': 'Clear filter',
+  'filter.summary': '{visible} of {total} {unit}',
+  'filter.emptyTitle': 'Nothing matches',
+  'filter.emptyDescription': 'No saved tab here matches “{query}”.',
+
+  'state.loading': 'Loading your saved tabs…',
+  'state.errorTitle': 'Could not read your saved tabs',
+  'state.errorDescription': 'They are still on this device. Trying again usually fixes it.',
+  'state.retry': 'Try again',
 
   'date.today': 'Today',
   'date.yesterday': 'Yesterday',

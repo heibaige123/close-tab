@@ -6,10 +6,14 @@ import {
   addFavoriteTab,
   addHistorySession,
   deleteAllHistorySessions,
+  deleteHistorySession,
+  getAllHistorySessions,
+  getHistorySession,
   getHistorySessions,
   historyDb,
   pruneHistorySessions,
-  replaceAllHistory,
+  restoreHistorySession,
+  restoreHistorySessions,
   type HistorySession,
 } from '@/db';
 
@@ -67,13 +71,57 @@ describe('pruneHistorySessions', () => {
   });
 });
 
-describe('replaceAllHistory', () => {
-  it('整体覆盖历史表并保留 id', async () => {
-    const history = [session(1, ['https://a.com']), session(2, ['https://b.com'])];
+describe('撤销删除会话', () => {
+  it('删除后写回这一条，保留原 id 与关闭时间', async () => {
+    await addHistorySession(session(1, ['https://a.com']));
+    const [saved] = await getHistorySessions(10);
 
-    await replaceAllHistory(history);
+    await deleteHistorySession(saved.id as number);
+    expect(await historyDb.sessions.count()).toBe(0);
 
-    expect((await historyDb.sessions.toArray()).map((item) => item.closedAt)).toEqual([1, 2]);
+    await restoreHistorySession(saved);
+
+    const [restored] = await getHistorySessions(10);
+    expect(restored.id).toBe(saved.id);
+    expect(restored.closedAt).toBe(1);
+  });
+
+  it('撤销不会吞掉快照之后新收的会话（回归：不再整表覆盖）', async () => {
+    await addHistorySession(session(1, ['https://older.com']));
+    const [target] = await getHistorySessions(10);
+    await deleteHistorySession(target.id as number);
+
+    // 删除之后用户又收了一份新会话
+    await addHistorySession(session(2, ['https://newer.com']));
+    await restoreHistorySession(target);
+
+    const sessions = await getHistorySessions(10);
+    expect(sessions.map((item) => item.closedAt)).toEqual([2, 1]);
+  });
+});
+
+describe('撤销清空历史', () => {
+  it('只补回被清掉的那批，期间新收的会话保留', async () => {
+    await addHistorySession(session(1, ['https://a.com']));
+    await addHistorySession(session(2, ['https://b.com']));
+
+    const cleared = await getAllHistorySessions();
+    await deleteAllHistorySessions();
+    await addHistorySession(session(3, ['https://c.com']));
+
+    await restoreHistorySessions(cleared);
+
+    const sessions = await getHistorySessions(10);
+    expect(sessions.map((item) => item.closedAt)).toEqual([3, 2, 1]);
+  });
+
+  it('读单个会话能拿到完整标签列表', async () => {
+    await addHistorySession(session(1, ['https://a.com', 'https://b.com']));
+    const [saved] = await getHistorySessions(10);
+
+    const fetched = await getHistorySession(saved.id as number);
+
+    expect(fetched?.tabs.map((tab) => tab.url)).toEqual(['https://a.com', 'https://b.com']);
   });
 });
 

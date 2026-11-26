@@ -247,7 +247,8 @@ body {
 
   .opt-segment-option[data-active="true"] span {
     background: var(--accent-soft);
-    color: var(--accent);
+    /* 文字用深琥珀：--accent 在浅底上只有 1.97:1 */
+    color: var(--accent-ink);
     font-weight: 600;
   }
 

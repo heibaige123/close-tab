@@ -15,11 +15,14 @@ export { removeDuplicateUrlsFromHistory } from './deduplication';
 export {
   addHistorySession,
   getHistorySessions,
+  getHistorySession,
+  getAllHistorySessions,
   deleteHistorySession,
   deleteAllHistorySessions,
   updateHistorySessionTabs,
   pruneHistorySessions,
-  replaceAllHistory,
+  restoreHistorySession,
+  restoreHistorySessions,
   type AddHistorySessionOptions,
 } from './sessionOperations';
 export {
@@ -27,7 +30,9 @@ export {
   clearFavoriteTabs,
   favoriteKey,
   getFavoriteTabs,
+  getFavoriteTab,
   removeFavoriteTab,
-  replaceAllFavorites,
+  restoreFavoriteTab,
+  restoreFavoriteTabs,
   toggleFavoriteTab,
 } from './favoriteOperations';

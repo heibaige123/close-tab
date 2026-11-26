@@ -93,11 +93,33 @@ export async function updateHistorySessionTabs(
 }
 
 /**
- * 用给定快照整体覆盖历史表（撤销「删除/清空/合并」时用）
+ * 读取单个会话
+ * @param sessionId 会话ID
  */
-export async function replaceAllHistory(history: HistorySession[]): Promise<void> {
-  await historyDb.transaction('rw', historyDb.sessions, async () => {
-    await historyDb.sessions.clear();
-    if (history.length) await historyDb.sessions.bulkPut(history);
-  });
+export async function getHistorySession(sessionId: number): Promise<HistorySession | undefined> {
+  return historyDb.sessions.get(sessionId);
+}
+
+/**
+ * 读取全部会话（撤销「清空历史」时用来抓取完整现场，不受列表上限影响）
+ */
+export async function getAllHistorySessions(): Promise<HistorySession[]> {
+  return historyDb.sessions.toArray();
+}
+
+/**
+ * 把一条会话写回历史表（逆转「删除会话」）
+ *
+ * 用 put 而不是整表覆盖：只会补回这一条，不会动别的新会话。
+ */
+export async function restoreHistorySession(session: HistorySession): Promise<void> {
+  await historyDb.sessions.put(session);
+}
+
+/**
+ * 把一批会话写回历史表（逆转「清空历史」）
+ */
+export async function restoreHistorySessions(sessions: HistorySession[]): Promise<void> {
+  if (!sessions.length) return;
+  await historyDb.sessions.bulkPut(sessions);
 }

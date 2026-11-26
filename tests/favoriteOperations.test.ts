@@ -1,6 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
-import { addFavoriteTab, getFavoriteTabs, historyDb, toggleFavoriteTab } from '@/db';
+import {
+  addFavoriteTab,
+  getFavoriteTab,
+  getFavoriteTabs,
+  favoriteKey,
+  historyDb,
+  removeFavoriteTab,
+  restoreFavoriteTab,
+  toggleFavoriteTab,
+} from '@/db';
 
 beforeEach(async () => {
   fakeBrowser.reset();
@@ -57,5 +66,23 @@ describe('favorite tab operations', () => {
   it('空 URL 不会被收藏', async () => {
     expect(await addFavoriteTab({ url: '', title: 'x' })).toBe(false);
     expect(await historyDb.favoriteTabs.count()).toBe(0);
+  });
+
+  it('取消收藏后可按原记录写回，保留原收藏时间', async () => {
+    await addFavoriteTab({ url: 'https://e.com/post', title: 'E' });
+    const saved = await getFavoriteTab('https://e.com/post');
+    if (!saved) throw new Error('收藏没有写进去');
+
+    await removeFavoriteTab('https://e.com/post');
+    expect(await historyDb.favoriteTabs.count()).toBe(0);
+
+    await restoreFavoriteTab(saved);
+
+    const restored = await getFavoriteTab('https://e.com/post');
+    expect(restored?.favoritedAt).toBe(saved.favoritedAt);
+  });
+
+  it('收藏主键忽略哈希与尾部斜杠', () => {
+    expect(favoriteKey('https://f.com/a/#x')).toBe(favoriteKey('https://f.com/a/'));
   });
 });

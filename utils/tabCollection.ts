@@ -9,10 +9,10 @@ export function getClosedTabsUrl(): string {
 }
 
 /** 标签页是否是我们自己的管理页 */
-export const isManagementTab = (tab: Browser.tabs.Tab): boolean =>
+const isManagementTab = (tab: Browser.tabs.Tab): boolean =>
   tab.url?.startsWith(getClosedTabsUrl()) ?? false;
 
-export type CollectTabsOptions = {
+type CollectTabsOptions = {
   /** 覆盖设置里的收纳范围 */
   scope?: CollectScope;
   /** scope 为 window 时的目标窗口 */
@@ -82,7 +82,7 @@ async function sinkTabs(
 }
 
 /** 打开管理页；已经开着就激活它，避免堆重复标签页 */
-export async function openOrFocusHistoryPage(): Promise<void> {
+async function openOrFocusHistoryPage(): Promise<void> {
   const tabs = await browser.tabs.query({});
   const existing = tabs.find((tab) => isManagementTab(tab) && tab.id !== undefined);
   if (existing?.id !== undefined) {

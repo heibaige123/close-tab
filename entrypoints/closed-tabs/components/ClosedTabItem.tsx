@@ -12,6 +12,8 @@ type ClosedTabItemProps = {
   onDelete?: () => void;
   /** 删除按钮的文案（默认「删除」；收藏页传「取消收藏」） */
   removeLabel?: string;
+  /** 筛选生效时：这一行没命中，视觉上退到背景里 */
+  dimmed?: boolean;
 };
 
 export const ClosedTabItem = memo(function ClosedTabItem({
@@ -20,6 +22,7 @@ export const ClosedTabItem = memo(function ClosedTabItem({
   onToggleFavorite,
   onDelete,
   removeLabel,
+  dimmed = false,
 }: ClosedTabItemProps) {
   const { t } = useI18n();
   const favoriteLabel = isFavorite ? t('favorite.remove') : t('favorite.add');
@@ -27,7 +30,7 @@ export const ClosedTabItem = memo(function ClosedTabItem({
 
   return (
     <li className="min-w-0">
-      <div className="tab-row group">
+      <div className={`tab-row group${dimmed ? ' tab-row--dim' : ''}`}>
         <a
           href={tab.url}
           target="_blank"

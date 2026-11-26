@@ -111,10 +111,6 @@
     }
   }
 
-  .text-ink {
-    color: var(--ink-strong);
-  }
-
   .text-ink-muted {
     color: var(--ink-soft);
   }
@@ -123,30 +119,12 @@
     color: var(--ink-faint);
   }
 
-  .text-accent {
-    color: var(--accent);
-  }
-
-  .border-line {
-    border-color: var(--line-soft);
-  }
-
-  .border-line-strong {
-    border-color: var(--line-strong);
-  }
-
   .page-title {
     font-family: var(--font-display);
     font-weight: 650;
     letter-spacing: -0.03em;
     line-height: 1.1;
     color: var(--ink-strong);
-  }
-
-  .text-metric {
-    font-family: var(--font-metric);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.01em;
   }
 
   .text-url {
@@ -173,7 +151,18 @@
 
   .main-wrap {
     @apply mx-auto w-full min-w-0 max-w-6xl;
+    --filter-h: 0rem;
     animation: enter-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .main-wrap.has-filter {
+    --filter-h: 2.75rem;
+  }
+
+  .page-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .sidebar-shell {
@@ -278,6 +267,11 @@
     color: var(--ink-faint);
   }
 
+  .empty-icon--error {
+    background: var(--danger-soft);
+    color: var(--danger-ink);
+  }
+
   .empty-shell {
     @apply px-6 py-12 border text-center;
     border-radius: var(--radius-card);
@@ -286,6 +280,12 @@
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.45),
       0 8px 18px rgb(var(--shadow-tint) / 0.05);
+  }
+
+  /* 错误态要盖回底色，所以放在基类之后 */
+  .empty-shell--error {
+    background: color-mix(in srgb, var(--panel), var(--danger-soft) 40%);
+    border-color: color-mix(in srgb, var(--danger), transparent 70%);
   }
 
   .btn-primary,
@@ -370,8 +370,7 @@
   }
 
   /* 每个标签页行尾的收藏星标 */
-  .tab-star,
-  .tab-icon-action {
+  .tab-star {
     @apply flex-none inline-flex justify-center items-center border border-transparent transition;
     width: 1.65rem;
     height: 1.65rem;
@@ -385,19 +384,12 @@
     color: var(--warn-ink);
   }
 
-  .tab-icon-action:hover {
-    background: var(--line-soft);
-    color: var(--ink-soft);
-  }
-
-  .tab-star:focus-visible,
-  .tab-icon-action:focus-visible {
+  .tab-star:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn), transparent 68%);
   }
 
-  .tab-star:active,
-  .tab-icon-action:active {
+  .tab-star:active {
     transform: scale(0.94);
   }
 
@@ -426,10 +418,13 @@
     background: color-mix(in srgb, var(--panel-strong), transparent 18%);
   }
 
-  .tab-row:hover .tab-title,
-  .tab-row:hover .tab-url {
-    color: var(--accent);
-    opacity: 1;
+  /* 筛选时：没命中的行进背景，命中行保持原样 */
+  .tab-row--dim {
+    opacity: 0.42;
+  }
+
+  .tab-row--dim:hover {
+    opacity: 0.8;
   }
 
   .tab-title {
@@ -465,6 +460,89 @@
     transform: scale(0.97);
   }
 
+  /* ── 粘性筛选 ── */
+  .filter-bar {
+    position: sticky;
+    top: var(--body-pad-top);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2.25rem;
+    margin-bottom: 1rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-btn);
+    background: color-mix(in srgb, var(--bg-0), transparent 12%);
+    backdrop-filter: blur(12px) saturate(1.04);
+  }
+
+  .filter-icon {
+    flex: none;
+    color: var(--ink-faint);
+  }
+
+  .filter-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-strong);
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+  }
+
+  .filter-input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .filter-input:focus-visible {
+    outline: none;
+  }
+
+  .filter-bar:focus-within {
+    border-color: var(--line-strong);
+    box-shadow: 0 0 0 2px var(--accent-ring);
+  }
+
+  /* 输入框自带的清除叉交给下面的按钮，避免两套一模一样的控件 */
+  .filter-input::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .filter-summary {
+    flex: none;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .filter-clear {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--ink-faint);
+  }
+
+  .filter-clear:hover {
+    background: var(--panel-muted);
+    color: var(--ink-strong);
+  }
+
+  .filter-clear:focus-visible {
+    outline: none;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0 0 2px var(--accent-ring);
+  }
+
   /* ── 日期分组 ── */
   .day-groups {
     @apply space-y-5;
@@ -479,17 +557,146 @@
     align-items: baseline;
     gap: 0.4rem;
     margin-bottom: 0.5rem;
-    padding-left: 0.15rem;
+    padding: 0.3rem 0.15rem;
     font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     color: var(--ink-soft);
+    /* 长历史里滚动时始终知道自己在哪天；偏移让出上方筛选条的高度 */
+    position: sticky;
+    top: calc(var(--filter-h) + 0.25rem);
+    z-index: 2;
+    background: color-mix(in srgb, var(--bg-0), transparent 6%);
+    backdrop-filter: blur(8px);
   }
 
-  .day-count {
-    font-size: 0.7rem;
-    font-weight: 500;
+  .session-actions .session-delete {
+    margin-left: auto;
+    /* 卡片级删除平时退场，指针进入或键盘聚焦才现身 */
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card-shell:hover .session-delete,
+  .card-shell:focus-within .session-delete,
+  .session-delete:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (hover: none) {
+    .session-actions .session-delete {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* 页头那个安静的危险入口：平时不喊，悬停才露出语义 */
+  .btn-quiet-danger {
+    @apply inline-flex items-center justify-center gap-1.5 border text-sm font-medium;
+    height: 2rem;
+    padding: 0 0.6rem;
+    border-radius: var(--radius-btn);
+    border-color: transparent;
+    background: none;
     color: var(--ink-faint);
+    transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .btn-quiet-danger:hover {
+    border-color: color-mix(in srgb, var(--danger), transparent 72%);
+    background: var(--danger-soft);
+    color: var(--danger-ink);
+  }
+
+  .btn-quiet-danger:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--danger-ring);
+  }
+
+  .confirm-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .btn-cancel {
+    @apply inline-flex items-center justify-center border font-medium text-sm;
+    height: 2rem;
+    padding: 0 0.6rem;
+    border-radius: var(--radius-btn);
+    border-color: var(--line-soft);
+    background: var(--panel-strong);
+    color: var(--ink-soft);
+  }
+
+  .btn-cancel:hover {
+    border-color: var(--line-strong);
+    color: var(--ink-strong);
+  }
+
+  .btn-cancel:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--line-strong);
+  }
+
+  /* ── 读取中的骨架 ── */
+  .skeleton-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .skeleton-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    pointer-events: none;
+  }
+
+  .skeleton-bar {
+    height: 0.75rem;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--ink-faint), transparent 86%);
+    animation: skeleton-breathe 1.6s ease-in-out infinite alternate;
+  }
+
+  .skeleton-bar--head {
+    width: 6rem;
+    height: 0.9rem;
+  }
+
+  .skeleton-bar--row {
+    width: 72%;
+  }
+
+  .skeleton-bar--short {
+    width: 44%;
+  }
+
+  @keyframes skeleton-breathe {
+    from {
+      opacity: 0.55;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   /* ── 会话头部 ── */
@@ -513,6 +720,14 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /* 筛选生效时：这一组里有几行命中 */
+  .session-match {
+    flex: none;
+    font-size: 0.72rem;
+    color: var(--accent-ink);
+    font-variant-numeric: tabular-nums;
   }
 
   .session-time {

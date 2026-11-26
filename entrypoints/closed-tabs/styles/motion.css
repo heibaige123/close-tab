@@ -26,11 +26,20 @@
   .card-shell,
   .btn-primary,
   .btn-danger,
+  .btn-quiet-danger,
+  .btn-cancel,
   .session-btn,
+  .session-delete,
+  .filter-bar,
+  .filter-clear,
   .tab-star,
-  .tab-icon-action,
   .tab-delete {
     transition-duration: 0.01ms;
+  }
+
+  .skeleton-bar {
+    animation: none;
+    opacity: 0.7;
   }
 
   .nav-item:hover,
@@ -42,7 +51,6 @@
     transform: none;
     animation: none;
   }
-
   .app-shell::before,
   .nuanyun-scene::before,
   .nuanyun-scene::after {

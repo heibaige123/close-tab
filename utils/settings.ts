@@ -1,10 +1,15 @@
+import { storage } from 'wxt/utils/storage';
 import { isLocale, type Locale } from '@/i18n';
 
 /**
  * 扩展设置
  *
- * 优先存在 browser.storage.sync（跨设备），不可用时回落 storage.local。
- * 两边都会写一份，读取时 sync 优先，保证换设备也能带走设置。
+ * 用 WXT 的 storage 包（`wxt/utils/storage`）声明两个 item：
+ * - `sync:settings` 主存储，跨设备；
+ * - `local:settings` 镜像，sync 不可用（企业策略、未登录）时仍能工作。
+ *
+ * 读取时 sync 优先、缺省回落 local；写入时两边都写。
+ * item 带 version，以后加字段时用 migrations 迁移，不用在手写 normalize 里堆兼容分支。
  */
 
 export type CollectScope = 'window' | 'all';
@@ -41,13 +46,15 @@ export const DEFAULT_SETTINGS: Settings = {
   autoCollectIdleDays: 0,
 };
 
-export const SETTINGS_STORAGE_KEY = 'settings';
+/** 存储 item（带版本号，迁移入口预留在这里） */
+const settingsSync = storage.defineItem<Partial<Settings>>('sync:settings', { version: 1 });
+const settingsLocal = storage.defineItem<Partial<Settings>>('local:settings', { version: 1 });
 
 const clamp = (value: number, min: number, max: number, fallback: number): number =>
   Number.isFinite(value) ? Math.min(Math.max(Math.round(value), min), max) : fallback;
 
 /** 把存储里读到的任意值收敛成合法设置 */
-export function normalizeSettings(value: Partial<Settings> | undefined): Settings {
+function normalizeSettings(value: Partial<Settings> | undefined): Settings {
   const source = value ?? {};
   const keepSessions = clamp(
     Number(source.keepSessions),
@@ -78,24 +85,49 @@ export function normalizeSettings(value: Partial<Settings> | undefined): Setting
 
 async function readStoredValue(): Promise<Partial<Settings> | undefined> {
   try {
-    const synced = await browser.storage.sync.get(SETTINGS_STORAGE_KEY);
-    const value = synced[SETTINGS_STORAGE_KEY] as Partial<Settings> | undefined;
-    if (value) return value;
+    const synced = await settingsSync.getValue();
+    if (synced) return synced;
   } catch {
     // sync 在部分策略/环境下不可用，继续读 local
   }
-  const local = await browser.storage.local.get(SETTINGS_STORAGE_KEY);
-  return local[SETTINGS_STORAGE_KEY] as Partial<Settings> | undefined;
+  try {
+    return (await settingsLocal.getValue()) ?? undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 async function writeStoredValue(settings: Settings): Promise<void> {
-  const payload = { [SETTINGS_STORAGE_KEY]: settings };
   try {
-    await browser.storage.sync.set(payload);
+    await settingsSync.setValue(settings);
   } catch {
     // 忽略：local 一定写
   }
-  await browser.storage.local.set(payload);
+  await settingsLocal.setValue(settings);
+}
+
+/**
+ * 监听设置变化（两个存储区都听，同一份值只回调一次）。
+ * @returns 取消监听
+ */
+export function watchSettings(callback: (settings: Settings) => void): () => void {
+  let last: string | undefined;
+
+  const emit = (next: Partial<Settings> | null) => {
+    const settings = normalizeSettings(next ?? undefined);
+    const signature = JSON.stringify(settings);
+    if (signature === last) return;
+    last = signature;
+    callback(settings);
+  };
+
+  const unwatchSync = settingsSync.watch(emit);
+  const unwatchLocal = settingsLocal.watch(emit);
+
+  return () => {
+    unwatchSync();
+    unwatchLocal();
+  };
 }
 
 /** 读取设置（缺失字段回落到默认值，越界值收敛到合法区间） */

@@ -1,4 +1,4 @@
-export type DayBucket<T> = {
+type DayBucket<T> = {
   /** 排序键：当天 00:00 的时间戳 */
   key: number;
   items: T[];

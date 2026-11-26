@@ -11,18 +11,6 @@
   --sky-top: #e4f2fa;
   --sky-mid: #f4fafd;
   --sky-warm: #fbf6ee;
-  --sun-glow: #fff8e0;
-  --leaf: #b8d8b8;
-  --leaf-deep: #a8ccaa;
-  --grass: #d8eec8;
-  --wood: #d4c4b0;
-  --wood-deep: #c4b4a0;
-  --coral: #f0b8b0;
-  --lantern: #e8b848;
-  --lantern-soft: #f5d878;
-  --ocean: #b8d8e8;
-  --ocean-light: #d0e8f4;
-  --steam: rgb(255 252 248 / 0.72);
   --cloud: rgb(255 255 255 / 0.88);
 
   --bg-0: #fbf8f2;
@@ -41,17 +29,16 @@
   --accent-hover: #d09020;
   --accent-soft: rgb(232 168 48 / 0.14);
   --accent-ring: rgb(232 168 48 / 0.22);
-  --glow-warm: #f5d878;
-  --glow-warm-soft: rgb(245 216 120 / 0.24);
+  /* 麦芽底上的文字色：--accent 当文字只有 1.97:1，所以单独出两档 */
+  --ink-on-accent: #33291a;
+  --ink-on-accent-hover: #2b2216;
   --danger: #d08070;
   --danger-ink: #a8493a;
-  --danger-hover: #b86858;
   --danger-soft: rgb(208 128 112 / 0.12);
   --danger-ring: rgb(208 128 112 / 0.2);
   --warn: #4a7a5c;
   --warn-ink: #3f6b4f;
   --warn-soft: rgb(120 168 136 / 0.14);
-  --pop-yellow: #f0e0a8;
   --forest: #68a078;
   --shadow-tint: 90 78 68;
   --selection-bg: rgb(232 168 48 / 0.18);
@@ -62,6 +49,7 @@
   --nav-active-hover-bg: rgb(240 224 168 / 0.42);
   --nav-fav-active-fg: var(--warn-ink);
   --nav-fav-active-bg: rgb(168 212 176 / 0.34);
+  --nav-fav-active-border: rgb(120 168 136 / 0.32);
   --glass-blur: 16px;
   --radius-card: 1.35rem;
   --radius-btn: 2rem;
@@ -81,9 +69,17 @@
   --panel-strong: var(--island-fill-raised);
   --panel-muted: rgb(255 252 248 / 0.42);
 
+  /* 场景层：风景里的光与风。风景是氛围不是界面，所以单独成组，
+     不参与控件的语义色，也不和 --panel/--ink 混用。 */
+  --scene-sun: rgb(255 248 224 / 0.55);
+  --scene-sun-soft: rgb(255 248 224 / 0.42);
+  --scene-grass: rgb(216 238 200 / 0.28);
+  --scene-grass-soft: rgb(216 238 200 / 0.18);
+  --scene-cloud-dot: rgb(255 255 255 / 0.28);
+
   background:
-    radial-gradient(ellipse 50% 40% at 78% 14%, rgb(255 248 224 / 0.55) 0%, transparent 62%),
-    radial-gradient(ellipse 70% 50% at 22% 78%, rgb(216 238 200 / 0.28) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 40% at 78% 14%, var(--scene-sun) 0%, transparent 62%),
+    radial-gradient(ellipse 70% 50% at 22% 78%, var(--scene-grass) 0%, transparent 58%),
     linear-gradient(
       185deg,
       var(--sky-top) 0%,
@@ -157,7 +153,7 @@
   z-index: 0;
   height: 28%;
   pointer-events: none;
-  background: linear-gradient(to top, rgb(216 238 200 / 0.18) 0%, transparent 72%);
+  background: linear-gradient(to top, var(--scene-grass-soft) 0%, transparent 72%);
 }
 
 [data-theme="nuanyun"] .app-shell::after {
@@ -167,15 +163,15 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 42% 28% at 76% 12%, rgb(255 248 224 / 0.42) 0%, transparent 70%),
-    radial-gradient(circle at 18% 20%, rgb(255 255 255 / 0.28) 0%, transparent 14%);
+    radial-gradient(ellipse 42% 28% at 76% 12%, var(--scene-sun-soft) 0%, transparent 70%),
+    radial-gradient(circle at 18% 20%, var(--scene-cloud-dot) 0%, transparent 14%);
   animation: nuanyun-ambient-pulse 10s ease-in-out infinite alternate;
 }
 
 [data-theme="nuanyun"] .app-content {
   position: relative;
   z-index: 1;
-  /* 不能在这里开 overflow 裁切：会切断吸顶工具栏的粘性上下文 */
+  /* 不开 overflow 裁切：一旦成为滚动容器，筛选条与日期头的 sticky 就会失效 */
   overflow: visible;
 }
 
@@ -268,7 +264,7 @@
 [data-theme="nuanyun"] .nav-item-favorites-active {
   color: var(--nav-fav-active-fg);
   background: var(--nav-fav-active-bg);
-  border-color: rgb(120 168 136 / 0.32);
+  border-color: var(--nav-fav-active-border);
 }
 
 [data-theme="nuanyun"] .nav-item-favorites-active .nav-item-icon {
@@ -347,12 +343,10 @@
 }
 
 [data-theme="nuanyun"] .card-shell:hover {
-  background: var(--island-fill-raised);
+  /* 只让描边深一档：整卡提亮会让 20 行的卡片在鼠标下有呼吸感，太吵 */
   border-color: var(--island-border-strong);
   transform: none;
-  box-shadow:
-    var(--island-ring),
-    5px 6px 0 rgb(90 78 68 / 0.04);
+  box-shadow: var(--island-ring), var(--island-shadow);
 }
 
 [data-theme="nuanyun"] .session-tab-count-num {
@@ -443,7 +437,7 @@
 [data-theme="nuanyun"] .btn-primary {
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent), white 12%), var(--accent));
   border-color: color-mix(in srgb, var(--accent), black 16%);
-  color: #33291a;
+  color: var(--ink-on-accent);
   box-shadow:
     var(--island-ring),
     0 2px 8px var(--accent-ring);
@@ -456,7 +450,7 @@
     color-mix(in srgb, var(--accent), white 6%)
   );
   border-color: color-mix(in srgb, var(--accent), black 22%);
-  color: #2b2216;
+  color: var(--ink-on-accent-hover);
   transform: none;
   box-shadow:
     var(--island-ring),
@@ -538,14 +532,20 @@
   border-radius: var(--island-radius-md);
 }
 
+/* 错误态：描边从虚线改成实线，并掺一点陶土——它是异常，不是“还没有” */
+[data-theme="nuanyun"] .empty-shell--error {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--danger), transparent 68%);
+  background: color-mix(in srgb, var(--island-fill), var(--danger-soft) 45%);
+}
+
 [data-theme="nuanyun"] .tab-star-active {
   background: var(--nav-active-bg);
   border-color: var(--nav-active-border);
   color: var(--accent-ink);
 }
 
-[data-theme="nuanyun"] .tab-star:hover,
-[data-theme="nuanyun"] .tab-icon-action:hover {
+[data-theme="nuanyun"] .tab-star:hover {
   box-shadow: var(--island-ring);
 }
 

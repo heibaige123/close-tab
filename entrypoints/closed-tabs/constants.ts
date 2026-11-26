@@ -19,6 +19,8 @@ type ViewMessages = {
   emptyDescription: MessageKey;
   badge: MessageKey;
   badgeOne: MessageKey;
+  /** 筛选条里“12 of 30 sessions”的计量单位 */
+  unit: MessageKey;
 };
 
 /** 视图文案的 i18n key 映射 */
@@ -31,6 +33,7 @@ export const VIEW_MESSAGES: Record<ViewMode, ViewMessages> = {
     emptyDescription: 'view.history.emptyDescription',
     badge: 'history.badge',
     badgeOne: 'history.badgeOne',
+    unit: 'history.unit',
   },
   favorites: {
     label: 'view.favorites.label',
@@ -40,5 +43,6 @@ export const VIEW_MESSAGES: Record<ViewMode, ViewMessages> = {
     emptyDescription: 'view.favorites.emptyDescription',
     badge: 'favorites.badge',
     badgeOne: 'favorites.badgeOne',
+    unit: 'favorites.unit',
   },
 };
