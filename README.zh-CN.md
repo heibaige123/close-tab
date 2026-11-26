@@ -43,6 +43,8 @@ WXT + React + Dexie + Tailwind 写的浏览器扩展：把打开的标签页记�
 
 ## 开发
 
+需要 Node `^20.19.0 || >=22.12.0` 与 pnpm 12（`packageManager` 已锁定 12.21.0）。
+
 ```bash
 pnpm install
 pnpm dev            # Chrome 开发模式
@@ -68,3 +70,7 @@ pnpm check          # lint + format:check + compile
 - VS Code 装 `oxc.oxc-vscode`，保存即格式化（已在 `.vscode/` 里配好）。
 
 截图放在 `docs/screenshots/{en,zh}/`。
+
+## 许可证
+
+[MIT](LICENSE) © heibaige123

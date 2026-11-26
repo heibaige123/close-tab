@@ -43,6 +43,8 @@ Text lives in `i18n/messages/en.ts` (the source of truth for keys and types) and
 
 ## Development
 
+Requires Node `^20.19.0 || >=22.12.0` and pnpm 12 (`packageManager` pins 12.21.0).
+
 ```bash
 pnpm install
 pnpm dev            # Chrome dev mode
@@ -68,3 +70,7 @@ pnpm check          # lint + format:check + compile
 - Install the `oxc.oxc-vscode` VS Code extension for format-on-save (already configured in `.vscode/`).
 
 Screenshots live in `docs/screenshots/{en,zh}/`.
+
+## License
+
+[MIT](LICENSE) © heibaige123
