@@ -1,5 +1,5 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, ExternalLink, Pencil, Trash2 } from 'lucide-react';
+import { memo, useCallback } from 'react';
+import { ArrowRight, ExternalLink, Trash2 } from 'lucide-react';
 import { favoriteKey, type ClosedTab, type HistorySession } from '@/db';
 import { useI18n } from '@/i18n/useI18n';
 import { groupTabsByDomain } from '@/utils/tabUtils';
@@ -12,7 +12,6 @@ type SessionCardProps = {
   onDeleteSession: (sessionId: number | undefined) => void;
   onDeleteTab: (sessionId: number | undefined, tabUrl: string) => void;
   onToggleTabFavorite: (tab: ClosedTab) => void;
-  onRenameSession: (sessionId: number | undefined, title: string) => void;
   /** 已收藏网址的归一化 key 集合 */
   favoriteKeys: Set<string>;
   showActions?: boolean;
@@ -31,7 +30,6 @@ export const SessionCard = memo(function SessionCard({
   onDeleteSession,
   onDeleteTab,
   onToggleTabFavorite,
-  onRenameSession,
   favoriteKeys,
   showActions = true,
   selectable = false,
@@ -40,13 +38,6 @@ export const SessionCard = memo(function SessionCard({
 }: SessionCardProps) {
   const { t } = useI18n();
   const groupedTabs = groupTabsByDomain(session.tabs);
-  const [renaming, setRenaming] = useState(false);
-  const [draft, setDraft] = useState(session.title ?? '');
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (renaming) inputRef.current?.select();
-  }, [renaming]);
 
   const tabCount =
     session.tabs.length === 1
@@ -70,11 +61,6 @@ export const SessionCard = memo(function SessionCard({
     onDeleteSession(session.id);
   }, [onDeleteSession, session.id]);
 
-  const commitRename = useCallback(() => {
-    setRenaming(false);
-    onRenameSession(session.id, draft);
-  }, [draft, onRenameSession, session.id]);
-
   return (
     <section className="card-shell" data-selected={selected}>
       <div className="session-head">
@@ -89,42 +75,12 @@ export const SessionCard = memo(function SessionCard({
         ) : null}
 
         <div className="session-head-main">
-          {renaming ? (
-            <input
-              ref={inputRef}
-              className="session-rename-input"
-              value={draft}
-              placeholder={t('session.renamePlaceholder')}
-              aria-label={t('session.renamePlaceholder')}
-              onChange={(event) => setDraft(event.target.value)}
-              onBlur={commitRename}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter') commitRename();
-                if (event.key === 'Escape') {
-                  setDraft(session.title ?? '');
-                  setRenaming(false);
-                }
-              }}
-            />
-          ) : (
-            <p className="session-name">{session.title || tabCount}</p>
-          )}
-          {session.title ? <span className="session-count">{tabCount}</span> : null}
+          <p className="session-name">{tabCount}</p>
         </div>
 
         <time className="session-time" dateTime={new Date(session.closedAt).toISOString()}>
           {formatTime(session.closedAt)}
         </time>
-
-        <button
-          type="button"
-          className="session-icon-button"
-          title={t('session.rename')}
-          aria-label={t('session.rename')}
-          onClick={() => setRenaming(true)}
-        >
-          <Pencil size={15} strokeWidth={1.7} aria-hidden="true" />
-        </button>
       </div>
 
       <div className="session-actions">

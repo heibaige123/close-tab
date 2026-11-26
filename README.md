@@ -38,7 +38,7 @@ Settings page (`chrome://extensions` → Details → Extension options, or the �
 **History page**:
 
 - Search by title or URL, and filter with the domain chips.
-- Sessions are grouped by day; each one can be restored, opened in a **new window**, renamed (✎), or deleted.
+- Sessions are grouped by day and headed by their tab count and close time; each one can be restored, opened in a **new window**, or deleted.
 - Every tab row has its own ★ — save just that link instead of the whole session.
 - `Select` turns on checkboxes so several sessions can be merged into one.
 - Deleting a session, a single tab, a merge, or `Clear history` shows an **Undo** toast for a few seconds.

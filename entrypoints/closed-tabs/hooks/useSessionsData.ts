@@ -11,7 +11,6 @@ import {
   replaceAllHistory,
   toggleFavoriteTab,
   updateHistorySessionTabs,
-  updateSessionTitle,
 } from '@/db';
 
 interface UseSessionsDataReturn {
@@ -31,7 +30,6 @@ interface UseSessionsDataReturn {
   toggleTabFavorite: (tab: ClosedTab) => Promise<void>;
   /** 在收藏页取消收藏 */
   unfavorite: (url: string) => Promise<void>;
-  renameSession: (sessionId: number | undefined, title: string) => Promise<void>;
   mergeSelected: (ids: number[]) => Promise<number | undefined>;
 
   /** 当前历史表的快照（撤销用） */
@@ -158,20 +156,6 @@ export function useSessionsData(): UseSessionsDataReturn {
     [loadFavorites],
   );
 
-  // 重命名会话
-  const renameSession = useCallback(
-    async (sessionId: number | undefined, title: string) => {
-      if (!sessionId) return;
-      try {
-        await updateSessionTitle(sessionId, title);
-        await reloadAll();
-      } catch (error) {
-        console.error('Failed to rename session:', error);
-      }
-    },
-    [reloadAll],
-  );
-
   // 合并选中的会话
   const mergeSelected = useCallback(
     async (ids: number[]) => {
@@ -214,7 +198,6 @@ export function useSessionsData(): UseSessionsDataReturn {
     clearAllSessions,
     toggleTabFavorite,
     unfavorite,
-    renameSession,
     mergeSelected,
     takeSnapshot,
     restoreSnapshot,

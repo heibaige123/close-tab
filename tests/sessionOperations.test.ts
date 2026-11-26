@@ -11,14 +11,12 @@ import {
   mergeSessions,
   pruneHistorySessions,
   replaceAllHistory,
-  updateSessionTitle,
   type HistorySession,
 } from '@/db';
 
-const session = (closedAt: number, urls: string[], title?: string): HistorySession => ({
+const session = (closedAt: number, urls: string[]): HistorySession => ({
   closedAt,
   tabs: urls.map((url) => ({ url, title: url })),
-  ...(title ? { title } : {}),
 });
 
 beforeEach(async () => {
@@ -72,14 +70,13 @@ describe('pruneHistorySessions', () => {
 
 describe('mergeSessions', () => {
   it('标签页取并集、时间取最新、原会话被删除', async () => {
-    const first = await historyDb.sessions.add(session(10, ['https://a.com'], 'older'));
+    const first = await historyDb.sessions.add(session(10, ['https://a.com']));
     const second = await historyDb.sessions.add(session(20, ['https://b.com', 'https://a.com']));
 
     const merged = await mergeSessions([first, second]);
 
     expect(merged?.tabs.map((tab) => tab.url)).toEqual(['https://a.com', 'https://b.com']);
     expect(merged?.closedAt).toBe(20);
-    expect(merged?.title).toBe('older');
 
     const sessions = await historyDb.sessions.toArray();
     expect(sessions).toHaveLength(1);
@@ -111,17 +108,5 @@ describe('deleteAllHistorySessions', () => {
 
     expect(await historyDb.sessions.count()).toBe(0);
     expect(await historyDb.favoriteTabs.count()).toBe(1);
-  });
-});
-
-describe('updateSessionTitle', () => {
-  it('写入与清除备注名', async () => {
-    const id = await historyDb.sessions.add(session(1, ['https://a.com']));
-
-    await updateSessionTitle(id, '  Reading list  ');
-    expect((await historyDb.sessions.get(id))?.title).toBe('Reading list');
-
-    await updateSessionTitle(id, '');
-    expect((await historyDb.sessions.get(id))?.title).toBeUndefined();
   });
 });

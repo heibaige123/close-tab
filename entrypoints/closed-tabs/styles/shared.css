@@ -748,12 +748,6 @@
     white-space: nowrap;
   }
 
-  .session-count {
-    flex: none;
-    font-size: 0.72rem;
-    color: var(--ink-faint);
-  }
-
   .session-check {
     flex: none;
     width: 1rem;
@@ -767,51 +761,6 @@
     font-size: 0.72rem;
     color: var(--ink-faint);
     font-variant-numeric: tabular-nums;
-  }
-
-  .session-icon-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    border: 1px solid transparent;
-    border-radius: var(--radius-btn);
-    background: none;
-    color: var(--ink-faint);
-    font-size: 0.85rem;
-    line-height: 1.2;
-    cursor: pointer;
-    transition:
-      color 160ms ease,
-      background 160ms ease;
-  }
-
-  .session-icon-button:hover {
-    background: var(--panel-muted);
-    color: var(--ink-strong);
-  }
-
-  .session-icon-button:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--accent-ring);
-  }
-
-  .session-rename-input {
-    width: 100%;
-    padding: 0.1rem 0.35rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-btn);
-    background: var(--panel-strong);
-    color: var(--ink-strong);
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  .session-rename-input:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--accent-ring);
   }
 
   .session-actions {

@@ -10,8 +10,6 @@ export interface ClosedTab {
 export interface HistorySession {
   tabs: ClosedTab[];
   closedAt: number;
-  /** 用户起的备注名 */
-  title?: string;
   id?: number;
 }
 

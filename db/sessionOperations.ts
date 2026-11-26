@@ -93,18 +93,6 @@ export async function updateHistorySessionTabs(
 }
 
 /**
- * 设置会话备注名（传空字符串则清除）
- * @param sessionId 会话ID
- * @param title 备注名
- */
-export async function updateSessionTitle(sessionId: number, title: string): Promise<void> {
-  const trimmed = title.trim();
-  const patch = { title: trimmed || undefined };
-
-  await historyDb.sessions.update(sessionId, patch);
-}
-
-/**
  * 合并多个会话：标签页取并集（按 URL 去重），时间取最新
  * @returns 合并后的新会话
  */
@@ -117,11 +105,9 @@ export async function mergeSessions(ids: number[]): Promise<HistorySession | und
   );
   if (sessions.length < 2) return undefined;
 
-  const title = sessions.find((session) => session.title)?.title;
   const merged: HistorySession = {
     tabs: dedupeTabsByNormalizedUrl(sessions.flatMap((session) => session.tabs)),
     closedAt: Math.max(...sessions.map((session) => session.closedAt)),
-    ...(title ? { title } : {}),
   };
 
   let newId: number | undefined;

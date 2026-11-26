@@ -63,9 +63,6 @@ export const en = {
   'session.deleteSession': 'Delete session',
   'session.tabCount': '{count} tabs',
   'session.tabCountOne': '1 tab',
-  'session.rename': 'Rename session',
-  'session.renamePlaceholder': 'Session name',
-  'session.save': 'Save',
   'session.select': 'Select session',
 
   'tab.remove': 'Remove',

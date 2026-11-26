@@ -65,9 +65,6 @@ export const zh: Record<MessageKey, string> = {
   'session.deleteSession': '一键删除',
   'session.tabCount': '共 {count} 个标签页',
   'session.tabCountOne': '共 1 个标签页',
-  'session.rename': '重命名会话',
-  'session.renamePlaceholder': '会话名称',
-  'session.save': '保存',
   'session.select': '选择会话',
 
   'tab.remove': '删除',

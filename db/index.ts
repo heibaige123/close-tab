@@ -18,7 +18,6 @@ export {
   deleteHistorySession,
   deleteAllHistorySessions,
   updateHistorySessionTabs,
-  updateSessionTitle,
   mergeSessions,
   pruneHistorySessions,
   replaceAllHistory,

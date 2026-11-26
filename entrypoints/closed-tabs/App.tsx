@@ -19,15 +19,11 @@ import { THEME } from './themes';
 
 const MAX_DOMAIN_CHIPS = 8;
 
-const matchesSession = (session: HistorySession, query: string): boolean => {
-  if (!query) return true;
-  return (
-    (session.title ?? '').toLowerCase().includes(query) ||
-    session.tabs.some(
-      (tab) => tab.title.toLowerCase().includes(query) || tab.url.toLowerCase().includes(query),
-    )
+const matchesSession = (session: HistorySession, query: string): boolean =>
+  !query ||
+  session.tabs.some(
+    (tab) => tab.title.toLowerCase().includes(query) || tab.url.toLowerCase().includes(query),
   );
-};
 
 const matchesFavorite = (item: FavoriteTab, query: string): boolean =>
   !query || item.title.toLowerCase().includes(query) || item.url.toLowerCase().includes(query);
@@ -62,7 +58,6 @@ export default function App() {
     clearAllSessions,
     toggleTabFavorite,
     unfavorite,
-    renameSession,
     mergeSelected,
     takeSnapshot,
     restoreSnapshot,
@@ -283,7 +278,6 @@ export default function App() {
                             onDeleteSession={handleDeleteSession}
                             onDeleteTab={handleDeleteTab}
                             onToggleTabFavorite={handleToggleTabFavorite}
-                            onRenameSession={renameSession}
                             favoriteKeys={favoriteKeys}
                             selectable={selectMode}
                             selected={session.id !== undefined && selectedIds.includes(session.id)}
