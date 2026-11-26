@@ -4,6 +4,8 @@ import type { MessageKey } from './en';
  * 中文文案（键必须与英文一一对应）
  */
 export const zh: Record<MessageKey, string> = {
+  'common.dismiss': '关闭',
+
   'app.name': '已关闭的标签页',
   'app.description': '把打开的标签页记进历史后关闭，随时还原。',
 
@@ -46,6 +48,7 @@ export const zh: Record<MessageKey, string> = {
   'history.searchAllSites': '全部站点',
   'history.noResults': '没有匹配的会话',
   'history.noResultsHint': '换个关键词或站点试试。',
+  'history.clearFilters': '清除筛选',
   'history.select': '选择',
   'history.cancel': '取消',
   'history.mergeSelected': '合并 {count} 个',

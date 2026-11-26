@@ -1,13 +1,14 @@
 import type { MessageKey } from '@/i18n';
+import type { IconName } from './components/Icon';
 
 export type ViewMode = 'history' | 'favorites';
 
 export const VIEW_ORDER: ViewMode[] = ['history', 'favorites'];
 
-/** 侧栏图标用字母/符号，不参与翻译 */
-export const VIEW_ICONS: Record<ViewMode, string> = {
-  history: 'H',
-  favorites: '★',
+/** 侧栏图标（矢量，不用字体符号） */
+export const VIEW_ICONS: Record<ViewMode, IconName> = {
+  history: 'history',
+  favorites: 'star',
 };
 
 type ViewMessages = {

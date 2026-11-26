@@ -35,7 +35,7 @@ body {
 
   .options-saved {
     font-size: 0.72rem;
-    color: var(--accent);
+    color: var(--accent-ink);
     opacity: 0;
     transition: opacity 200ms ease;
   }
@@ -105,7 +105,7 @@ body {
   }
 
   .options-links a {
-    color: var(--accent);
+    color: var(--accent-ink);
     text-decoration: none;
   }
 
@@ -153,6 +153,10 @@ body {
     font-size: 0.78rem;
     line-height: 1.5;
     resize: vertical;
+  }
+
+  .options-textarea::placeholder {
+    color: var(--ink-faint);
   }
 
   .options-textarea:focus-visible {

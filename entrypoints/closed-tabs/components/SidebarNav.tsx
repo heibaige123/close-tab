@@ -1,5 +1,6 @@
 import { useI18n } from '@/i18n/useI18n';
 import { VIEW_ICONS, VIEW_MESSAGES, VIEW_ORDER, type ViewMode } from '../constants';
+import { Icon } from './Icon';
 
 interface SidebarNavProps {
   view: ViewMode;
@@ -25,7 +26,9 @@ export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
               className={`nav-item ${isActive ? activeStyles : ''}`}
               aria-current={isActive ? 'page' : undefined}
             >
-              <span className="nav-item-icon">{VIEW_ICONS[key]}</span>
+              <span className="nav-item-icon">
+                <Icon name={VIEW_ICONS[key]} size={18} filled={isActive} />
+              </span>
               <span className="mt-1 text-label">{t(VIEW_MESSAGES[key].label)}</span>
             </button>
           );
@@ -39,7 +42,9 @@ export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
           className="nav-item nav-item-settings"
           onClick={() => void browser.runtime.openOptionsPage()}
         >
-          <span className="nav-item-icon">⚙</span>
+          <span className="nav-item-icon">
+            <Icon name="gear" size={18} />
+          </span>
           <span className="mt-1 text-label">{t('nav.settings')}</span>
         </button>
       </nav>

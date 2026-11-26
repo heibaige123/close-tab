@@ -2,6 +2,8 @@
  * English messages (source of truth for message keys)
  */
 export const en = {
+  'common.dismiss': 'Dismiss',
+
   'app.name': 'Closed tabs',
   'app.description': 'Save open tabs to history, then close them. Restore any time.',
 
@@ -44,6 +46,7 @@ export const en = {
   'history.searchAllSites': 'All sites',
   'history.noResults': 'No matching sessions',
   'history.noResultsHint': 'Try another keyword or site.',
+  'history.clearFilters': 'Clear filters',
   'history.select': 'Select',
   'history.cancel': 'Cancel',
   'history.mergeSelected': 'Merge {count}',

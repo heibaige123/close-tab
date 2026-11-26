@@ -9,6 +9,7 @@ import {
 } from '@/utils/messages';
 import { DEFAULT_SETTINGS, getSettings, updateSettings, type Settings } from '@/utils/settings';
 import { getClosedTabsUrl } from '@/utils/tabCollection';
+import { Icon } from '@/entrypoints/closed-tabs/components/Icon';
 
 /**
  * 扩展图标 popup：语言切换 + 收纳开关 + 一键收纳 + 快捷入口
@@ -109,54 +110,69 @@ export default function App() {
           <p className="popup-subtitle">{t('popup.subtitle')}</p>
         </header>
 
-        <div className="popup-row">
-          <div className="min-w-0">
-            <p className="popup-row-label">{t('popup.pinnedLabel')}</p>
-            <p className="popup-row-hint">
-              {settings.collectPinnedTabs ? t('popup.pinnedHintOn') : t('popup.pinnedHintOff')}
-            </p>
+        <div className="popup-card">
+          <div className="popup-row">
+            <div className="min-w-0">
+              <p className="popup-row-label">{t('popup.pinnedLabel')}</p>
+              <p className="popup-row-hint">
+                {settings.collectPinnedTabs ? t('popup.pinnedHintOn') : t('popup.pinnedHintOff')}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={settings.collectPinnedTabs}
+              aria-label={t('popup.pinnedLabel')}
+              className="popup-switch"
+              data-on={settings.collectPinnedTabs}
+              disabled={!isReady}
+              onClick={toggleCollectPinned}
+            >
+              <span className="popup-switch-knob" />
+            </button>
           </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={settings.collectPinnedTabs}
-            aria-label={t('popup.pinnedLabel')}
-            className="popup-switch"
-            data-on={settings.collectPinnedTabs}
-            disabled={!isReady}
-            onClick={toggleCollectPinned}
-          >
-            <span className="popup-switch-knob" />
-          </button>
-        </div>
 
-        <div className="popup-locale">
-          <span className="popup-locale-label" id="popup-locale-label">
-            {t('popup.language')}
-          </span>
-          <div role="radiogroup" aria-labelledby="popup-locale-label" className="popup-segment">
-            {LOCALES.map((code) => (
-              <label key={code} className="popup-segment-option" data-active={locale === code}>
-                <input
-                  type="radio"
-                  name="locale"
-                  value={code}
-                  checked={locale === code}
-                  onChange={() => void setLocale(code)}
-                />
-                <span>{LOCALE_LABELS[code]}</span>
-              </label>
-            ))}
+          <div className="popup-divider" aria-hidden="true" />
+
+          <div className="popup-locale">
+            <span className="popup-locale-label" id="popup-locale-label">
+              {t('popup.language')}
+            </span>
+            <div role="radiogroup" aria-labelledby="popup-locale-label" className="popup-segment">
+              {LOCALES.map((code) => (
+                <label key={code} className="popup-segment-option" data-active={locale === code}>
+                  <input
+                    type="radio"
+                    name="locale"
+                    value={code}
+                    checked={locale === code}
+                    onChange={() => void setLocale(code)}
+                  />
+                  <span>{LOCALE_LABELS[code]}</span>
+                </label>
+              ))}
+            </div>
           </div>
         </div>
 
         <button
           type="button"
           className="btn-primary popup-action"
+          aria-busy={busy}
           disabled={!isReady || busy}
           onClick={handleCollect}
         >
-          {busy ? t('popup.collecting') : t('popup.collect')}
+          {busy ? (
+            <>
+              <Icon name="spinner" size={14} />
+              {t('popup.collecting')}
+            </>
+          ) : (
+            <>
+              <Icon name="inbox" size={15} />
+              {t('popup.collect')}
+            </>
+          )}
         </button>
 
         {/* 常驻一行：占位避免内容变化时 popup 窗口高度跳动 */}
@@ -166,18 +182,15 @@ export default function App() {
 
         <div className="popup-links">
           <button type="button" className="popup-link" onClick={handleMergeDuplicates}>
+            <Icon name="layers" size={13} />
             {t('popup.mergeDuplicates')}
           </button>
-          <span className="popup-link-sep" aria-hidden="true">
-            ·
-          </span>
           <button type="button" className="popup-link" onClick={() => openPage()}>
+            <Icon name="gear" size={13} />
             {t('popup.settings')}
           </button>
-          <span className="popup-link-sep" aria-hidden="true">
-            ·
-          </span>
           <button type="button" className="popup-link" onClick={() => openPage(getClosedTabsUrl())}>
+            <Icon name="history" size={13} />
             {t('popup.openHistory')}
           </button>
         </div>

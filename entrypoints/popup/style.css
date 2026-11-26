@@ -53,15 +53,26 @@ body {
     color: var(--ink-faint);
   }
 
+  .popup-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line-soft);
+    border-radius: calc(var(--radius-card) - 0.125rem);
+    background: color-mix(in srgb, var(--panel-strong), transparent 10%);
+  }
+
   .popup-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.6rem 0.7rem;
-    border: 1px solid var(--line-soft);
-    border-radius: calc(var(--radius-card) - 0.125rem);
-    background: color-mix(in srgb, var(--panel-strong), transparent 12%);
+    padding: 0.55rem 0.7rem;
+  }
+
+  .popup-divider {
+    height: 1px;
+    margin: 0 0.7rem;
+    background: color-mix(in srgb, var(--line-soft), transparent 25%);
   }
 
   .popup-row-label {
@@ -130,7 +141,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0 0.15rem;
+    padding: 0.45rem 0.7rem;
   }
 
   .popup-locale-label {
@@ -190,8 +201,16 @@ body {
 
   .popup-action {
     width: 100%;
-    padding-block: 0.4rem;
+    min-height: 2.15rem;
+    padding-block: 0.45rem;
     font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .popup-action:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
   }
 
   /* popup 里不做位移/缩放，避免点击时整页“缩一下” */
@@ -219,28 +238,30 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.3rem;
-    margin-top: -0.15rem;
-  }
-
-  .popup-link-sep {
-    font-size: 0.72rem;
-    color: var(--ink-faint);
+    gap: 0.15rem;
+    margin-top: -0.1rem;
   }
 
   .popup-link {
-    align-self: center;
-    padding: 0.1rem 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 1.75rem;
+    padding: 0.15rem 0.4rem;
     border: 0;
+    border-radius: var(--radius-btn);
     background: none;
     font-size: 0.72rem;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
     cursor: pointer;
-    transition: color 180ms ease;
+    transition:
+      color 160ms ease,
+      background 160ms ease;
   }
 
   .popup-link:hover {
-    color: var(--accent);
+    background: color-mix(in srgb, var(--panel-strong), transparent 20%);
+    color: var(--accent-ink);
   }
 
   .popup-link:focus-visible {

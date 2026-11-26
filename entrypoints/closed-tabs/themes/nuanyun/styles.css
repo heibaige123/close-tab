@@ -28,24 +28,28 @@
   --bg-0: #fbf8f2;
   --bg-1: #e8f0f8;
   --ink-strong: #4a4038;
-  --ink-soft: #7a6e62;
-  --ink-faint: #a89888;
+  --ink-soft: #6f6255;
+  --ink-faint: #7c6f61;
   --line-soft: rgb(212 180 140 / 0.38);
   --line-strong: rgb(196 160 120 / 0.52);
   --panel: rgb(255 252 248 / 0.72);
   --panel-strong: rgb(255 250 245 / 0.86);
   --panel-muted: rgb(255 252 248 / 0.78);
   --accent: #e8a830;
+  /* 文本/图标用深琥珀：--accent 在浅底上只有 1.97:1，不能直接当文字色 */
+  --accent-ink: #8a5f14;
   --accent-hover: #d09020;
   --accent-soft: rgb(232 168 48 / 0.14);
   --accent-ring: rgb(232 168 48 / 0.22);
   --glow-warm: #f5d878;
   --glow-warm-soft: rgb(245 216 120 / 0.24);
   --danger: #d08070;
+  --danger-ink: #a8493a;
   --danger-hover: #b86858;
   --danger-soft: rgb(208 128 112 / 0.12);
   --danger-ring: rgb(208 128 112 / 0.2);
-  --warn: #78a888;
+  --warn: #4a7a5c;
+  --warn-ink: #3f6b4f;
   --warn-soft: rgb(120 168 136 / 0.14);
   --pop-yellow: #f0e0a8;
   --forest: #68a078;
@@ -56,7 +60,7 @@
   --nav-active-bg: rgb(240 224 168 / 0.32);
   --nav-active-border: rgb(212 180 140 / 0.42);
   --nav-active-hover-bg: rgb(240 224 168 / 0.42);
-  --nav-fav-active-fg: var(--forest);
+  --nav-fav-active-fg: var(--warn-ink);
   --nav-fav-active-bg: rgb(168 212 176 / 0.34);
   --glass-blur: 16px;
   --radius-card: 1.35rem;
@@ -171,7 +175,8 @@
 [data-theme="nuanyun"] .app-content {
   position: relative;
   z-index: 1;
-  overflow: hidden;
+  /* 不能在这里开 overflow 裁切：会切断吸顶工具栏的粘性上下文 */
+  overflow: visible;
 }
 
 [data-theme="nuanyun"] .main-wrap,
@@ -370,7 +375,7 @@
   font-weight: 700;
   font-size: 1.375rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-ink);
   vertical-align: -0.06em;
   margin: 0 0.06em;
 }
@@ -434,7 +439,7 @@
 [data-theme="nuanyun"] .tab-delete {
   border: 1px solid var(--island-border);
   border-radius: var(--island-radius-sm);
-  color: var(--danger);
+  color: var(--danger-ink);
   font-weight: 600;
   background: var(--island-fill-nested);
   box-shadow: var(--island-ring);
@@ -447,8 +452,10 @@
 
 [data-theme="nuanyun"] .btn-primary,
 [data-theme="nuanyun"] .btn-danger,
-[data-theme="nuanyun"] .btn-secondary {
-  @apply px-5 py-2 font-semibold text-sm;
+[data-theme="nuanyun"] .btn-secondary,
+[data-theme="nuanyun"] .btn-ghost,
+[data-theme="nuanyun"] .btn-ghostDanger {
+  @apply px-4 py-1.5 font-semibold text-sm;
   border: 1px solid transparent;
   border-radius: var(--island-radius-md);
   letter-spacing: 0.04em;
@@ -459,18 +466,26 @@
 }
 
 [data-theme="nuanyun"] .btn-primary {
-  background: var(--nav-active-bg);
-  border-color: var(--nav-active-border);
-  color: var(--ink-strong);
-  box-shadow: var(--island-ring);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent), white 12%), var(--accent));
+  border-color: color-mix(in srgb, var(--accent), black 16%);
+  color: #33291a;
+  box-shadow:
+    var(--island-ring),
+    0 2px 8px var(--accent-ring);
 }
 
 [data-theme="nuanyun"] .btn-primary:hover {
-  background: var(--nav-active-hover-bg);
-  border-color: var(--nav-active-border);
-  color: var(--ink-strong);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent), white 22%),
+    color-mix(in srgb, var(--accent), white 6%)
+  );
+  border-color: color-mix(in srgb, var(--accent), black 22%);
+  color: #2b2216;
   transform: none;
-  box-shadow: var(--island-ring);
+  box-shadow:
+    var(--island-ring),
+    0 4px 12px var(--accent-ring);
 }
 
 [data-theme="nuanyun"] .btn-primary:active {
@@ -478,16 +493,46 @@
 }
 
 [data-theme="nuanyun"] .btn-danger {
-  background: var(--nav-fav-active-bg);
-  border-color: rgb(120 168 136 / 0.32);
-  color: var(--nav-fav-active-fg);
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger), transparent 45%);
+  color: var(--danger-ink);
   box-shadow: var(--island-ring);
 }
 
 [data-theme="nuanyun"] .btn-danger:hover {
-  background: rgb(168 212 176 / 0.42);
-  border-color: rgb(120 168 136 / 0.4);
-  color: var(--forest);
+  background: color-mix(in srgb, var(--danger-soft), var(--danger) 12%);
+  border-color: color-mix(in srgb, var(--danger), transparent 28%);
+  color: var(--danger-ink);
+  transform: none;
+  box-shadow: var(--island-ring);
+}
+
+[data-theme="nuanyun"] .btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  box-shadow: none;
+}
+
+[data-theme="nuanyun"] .btn-ghost:hover {
+  background: var(--island-fill-raised);
+  border-color: var(--island-border);
+  color: var(--ink-strong);
+  transform: none;
+  box-shadow: var(--island-ring);
+}
+
+[data-theme="nuanyun"] .btn-ghostDanger {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  box-shadow: none;
+}
+
+[data-theme="nuanyun"] .btn-ghostDanger:hover {
+  background: var(--danger-soft);
+  border-color: color-mix(in srgb, var(--danger), transparent 60%);
+  color: var(--danger-ink);
   transform: none;
   box-shadow: var(--island-ring);
 }
@@ -520,8 +565,8 @@
 
 [data-theme="nuanyun"] .domain-count {
   background: var(--island-fill-nested);
-  border: 1px solid rgb(168 200 220 / 0.45);
-  color: #5a8898;
+  border: 1px solid rgb(168 200 220 / 0.55);
+  color: #3f6b7d;
   font-weight: 600;
   border-radius: var(--island-radius-sm);
   box-shadow: var(--island-ring);
@@ -535,7 +580,7 @@
 [data-theme="nuanyun"] .favorite-button-active {
   background: var(--nav-active-bg);
   border: 1px solid var(--nav-active-border);
-  color: var(--accent-hover);
+  color: var(--accent-ink);
   box-shadow: var(--island-ring);
 }
 
@@ -549,7 +594,7 @@
 [data-theme="nuanyun"] .favorite-button-inactive:hover {
   background: var(--island-fill-raised);
   border-color: var(--island-border-strong);
-  color: var(--accent-hover);
+  color: var(--accent-ink);
 }
 
 [data-theme="nuanyun"] .theme-footer-tip {

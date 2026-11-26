@@ -12,6 +12,7 @@ import { SessionSearch } from './components/SessionSearch';
 import { SidebarNav } from './components/SidebarNav';
 import { Toast } from './components/Toast';
 import { Button } from './components/Button';
+import { Icon } from './components/Icon';
 import { describeDay, groupSessionsByDay } from './utils/dayGroups';
 import { THEME } from './themes';
 
@@ -198,33 +199,50 @@ export default function App() {
           />
 
           {hasSessions ? (
-            <SessionSearch
-              query={query}
-              onQueryChange={setQuery}
-              domains={domains}
-              activeDomain={domainFilter}
-              onDomainChange={setDomainFilter}
-              labels={{
-                placeholder: t('history.searchPlaceholder'),
-                allSites: t('history.searchAllSites'),
-                clear: t('history.cancel'),
-              }}
-            />
-          ) : null}
+            <div className="history-toolbar">
+              <SessionSearch
+                query={query}
+                onQueryChange={setQuery}
+                domains={domains}
+                activeDomain={domainFilter}
+                onDomainChange={setDomainFilter}
+                labels={{
+                  placeholder: t('history.searchPlaceholder'),
+                  allSites: t('history.searchAllSites'),
+                  clear: t('history.cancel'),
+                }}
+              />
 
-          {selectMode && selectedCount >= 2 ? (
-            <div className="merge-bar">
-              <Button variant="primary" onClick={handleMergeSelected}>
-                {t('history.mergeSelected', { count: selectedCount })}
-              </Button>
+              {selectMode && selectedCount >= 2 ? (
+                <div className="merge-bar">
+                  <span className="merge-count">
+                    {t('history.badge', { count: selectedCount })}
+                  </span>
+                  <Button variant="primary" onClick={handleMergeSelected}>
+                    <Icon name="layers" size={14} />
+                    {t('history.mergeSelected', { count: selectedCount })}
+                  </Button>
+                </div>
+              ) : null}
             </div>
           ) : null}
 
           {hasVisible ? (
             <div className="day-groups">
-              {groups.map((group) => (
-                <section key={group.key} className="day-group">
-                  <h2 className="day-divider">{describeDay(group.key, t, locale)}</h2>
+              {groups.map((group, index) => (
+                <section
+                  key={group.key}
+                  className="day-group"
+                  style={{ animationDelay: `${Math.min(index, 6) * 40}ms` }}
+                >
+                  <h2 className="day-divider">
+                    <span>{describeDay(group.key, t, locale)}</span>
+                    <span className="day-count">
+                      {group.sessions.length === 1
+                        ? t('history.badgeOne')
+                        : t('history.badge', { count: group.sessions.length })}
+                    </span>
+                  </h2>
                   <div className="space-y-4">
                     {group.sessions.map((session) => (
                       <SessionCard
@@ -246,7 +264,22 @@ export default function App() {
               ))}
             </div>
           ) : hasSessions ? (
-            <EmptyState title={t('history.noResults')} description={t('history.noResultsHint')} />
+            <EmptyState
+              icon="search"
+              title={t('history.noResults')}
+              description={t('history.noResultsHint')}
+              action={
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setQuery('');
+                    setDomainFilter(null);
+                  }}
+                >
+                  {t('history.clearFilters')}
+                </Button>
+              }
+            />
           ) : (
             <EmptyState title={t(messages.emptyTitle)} description={t(messages.emptyDescription)} />
           )}
@@ -259,6 +292,7 @@ export default function App() {
         <Toast
           message={pending.message}
           actionLabel={t('history.undo')}
+          dismissLabel={t('common.dismiss')}
           onAction={() => void undo()}
           onDismiss={dismiss}
         />

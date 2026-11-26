@@ -12,7 +12,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .main-wrap,
-  .card-shell {
+  .card-shell,
+  .day-group,
+  .toast {
+    animation: none;
+  }
+
+  .icon-spin {
     animation: none;
   }
 

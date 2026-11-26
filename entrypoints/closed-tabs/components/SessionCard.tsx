@@ -6,6 +6,7 @@ import { formatTime } from '../utils/formatTime';
 import { Button } from './Button';
 import { FavoriteButton } from './FavoriteButton';
 import { ClosedTabItem } from './ClosedTabItem';
+import { Icon } from './Icon';
 
 type SessionCardProps = {
   session: HistorySession;
@@ -115,7 +116,9 @@ export const SessionCard = memo(function SessionCard({
           {session.title ? <span className="session-count">{tabCount}</span> : null}
         </div>
 
-        <span className="text-metric text-ink-faint text-xs">{formatTime(session.closedAt)}</span>
+        <time className="session-time" dateTime={new Date(session.closedAt).toISOString()}>
+          {formatTime(session.closedAt)}
+        </time>
 
         <button
           type="button"
@@ -124,20 +127,23 @@ export const SessionCard = memo(function SessionCard({
           aria-label={t('session.rename')}
           onClick={() => setRenaming(true)}
         >
-          ✎
+          <Icon name="pencil" size={15} />
         </button>
         <FavoriteButton isFavorite={isFavorite} onToggle={handleToggleFavorite} />
       </div>
 
       <div className="session-actions">
         <Button variant="primary" onClick={handleOpenAll}>
+          <Icon name="arrowRight" size={14} />
           {t('session.restoreAll')}
         </Button>
-        <Button variant="secondary" onClick={handleOpenInNewWindow}>
+        <Button variant="ghost" onClick={handleOpenInNewWindow}>
+          <Icon name="external" size={14} />
           {t('session.restoreInNewWindow')}
         </Button>
         {showActions && (
-          <Button variant="danger" onClick={handleRemoveSession}>
+          <Button variant="ghostDanger" className="session-delete" onClick={handleRemoveSession}>
+            <Icon name="trash" size={14} />
             {t('session.deleteSession')}
           </Button>
         )}

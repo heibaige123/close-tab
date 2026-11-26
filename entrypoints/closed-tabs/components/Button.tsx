@@ -1,6 +1,6 @@
 import { memo, type ReactNode } from 'react';
 
-export type ButtonVariant = 'primary' | 'danger' | 'secondary';
+export type ButtonVariant = 'primary' | 'danger' | 'secondary' | 'ghost' | 'ghostDanger';
 
 type ButtonProps = {
   variant?: ButtonVariant;
