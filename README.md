@@ -45,7 +45,8 @@ Settings page (`chrome://extensions` → Details → Extension options, or the �
 
 - One flat list of saved links; every row looks like a tab row on the History page (favicon, title, URL) and opens in a new tab.
 - Saved links are independent from history: pruning or clearing sessions keeps them, and starring a link never removes it from the session.
-- Unsave from the History page: clicking a filled ★ again removes that link from Favorites.
+- The trash icon on a row unsaves that link, and `Clear favorites` empties the list; both show the Undo toast.
+- Unstarring a tab on the History page removes it here too.
 
 ## Settings
 

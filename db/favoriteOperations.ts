@@ -40,6 +40,41 @@ export async function addFavoriteTab(tab: ClosedTab): Promise<boolean> {
 }
 
 /**
+ * 取消收藏某个网址
+ * @param url 标签页 URL（任意写法，内部归一化）
+ */
+export async function removeFavoriteTab(url: string): Promise<boolean> {
+  const key = favoriteKey(url);
+  if (!key) return false;
+
+  try {
+    await historyDb.favoriteTabs.delete(key);
+    return true;
+  } catch (error) {
+    console.error('Error removing favorite tab:', error);
+    return false;
+  }
+}
+
+/**
+ * 清空所有收藏
+ */
+export async function clearFavoriteTabs(): Promise<void> {
+  await historyDb.favoriteTabs.clear();
+}
+
+/**
+ * 用给定快照整体覆盖收藏表（撤销删除时用）
+ * @param favorites 收藏快照
+ */
+export async function replaceAllFavorites(favorites: FavoriteTab[]): Promise<void> {
+  await historyDb.transaction('rw', historyDb.favoriteTabs, async () => {
+    await historyDb.favoriteTabs.clear();
+    if (favorites.length) await historyDb.favoriteTabs.bulkPut(favorites);
+  });
+}
+
+/**
  * 切换某个标签页的收藏状态
  * @returns 切换后的状态，null 表示操作失败
  */

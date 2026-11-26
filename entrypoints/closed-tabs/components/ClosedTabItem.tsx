@@ -10,6 +10,8 @@ type ClosedTabItemProps = {
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
   onDelete?: () => void;
+  /** 删除按钮的文案（默认「删除」；收藏页传「取消收藏」） */
+  removeLabel?: string;
 };
 
 export const ClosedTabItem = memo(function ClosedTabItem({
@@ -17,9 +19,11 @@ export const ClosedTabItem = memo(function ClosedTabItem({
   isFavorite = false,
   onToggleFavorite,
   onDelete,
+  removeLabel,
 }: ClosedTabItemProps) {
   const { t } = useI18n();
   const favoriteLabel = isFavorite ? t('favorite.remove') : t('favorite.add');
+  const deleteLabel = removeLabel ?? t('tab.remove');
 
   return (
     <li className="min-w-0">
@@ -71,8 +75,8 @@ export const ClosedTabItem = memo(function ClosedTabItem({
             type="button"
             onClick={onDelete}
             className="tab-delete"
-            aria-label={t('tab.remove')}
-            title={t('tab.remove')}
+            aria-label={deleteLabel}
+            title={deleteLabel}
           >
             <Trash2 size={14} strokeWidth={1.8} aria-hidden="true" />
           </button>

@@ -1,15 +1,23 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ClosedTab, FavoriteTab, HistorySession } from '@/db';
 import {
+  clearFavoriteTabs,
   deleteAllHistorySessions,
   deleteHistorySession,
   getFavoriteTabs,
   getHistorySessions,
   MAX_HISTORY_SESSIONS,
+  removeFavoriteTab,
+  replaceAllFavorites,
   replaceAllHistory,
   toggleFavoriteTab,
   updateHistorySessionTabs,
 } from '@/db';
+
+export type DataSnapshot = {
+  history: HistorySession[];
+  favorites: FavoriteTab[];
+};
 
 interface UseSessionsDataReturn {
   historyList: HistorySession[];
@@ -26,10 +34,14 @@ interface UseSessionsDataReturn {
   clearAllSessions: () => Promise<void>;
   /** 切换单个网址的收藏状态（历史页每一行） */
   toggleTabFavorite: (tab: ClosedTab) => Promise<void>;
+  /** 取消收藏某条网址（收藏页每一行） */
+  unfavorite: (url: string) => Promise<void>;
+  /** 清空全部收藏 */
+  clearAllFavorites: () => Promise<void>;
 
-  /** 当前历史表的快照（撤销用） */
-  takeSnapshot: () => HistorySession[];
-  restoreSnapshot: (snapshot: HistorySession[]) => Promise<void>;
+  /** 当前历史 + 收藏的快照（撤销用） */
+  takeSnapshot: () => DataSnapshot;
+  restoreSnapshot: (snapshot: DataSnapshot) => Promise<void>;
 }
 
 /**
@@ -138,11 +150,38 @@ export function useSessionsData(): UseSessionsDataReturn {
     [loadFavorites],
   );
 
-  const takeSnapshot = useCallback(() => [...historyList], [historyList]);
+  // 取消收藏
+  const unfavorite = useCallback(
+    async (url: string) => {
+      try {
+        await removeFavoriteTab(url);
+        await loadFavorites();
+      } catch (error) {
+        console.error('Failed to remove favorite tab:', error);
+      }
+    },
+    [loadFavorites],
+  );
+
+  // 清空收藏
+  const clearAllFavorites = useCallback(async () => {
+    try {
+      await clearFavoriteTabs();
+      setFavoriteList([]);
+    } catch (error) {
+      console.error('Failed to clear favorites:', error);
+    }
+  }, []);
+
+  const takeSnapshot = useCallback(
+    (): DataSnapshot => ({ history: [...historyList], favorites: [...favoriteList] }),
+    [historyList, favoriteList],
+  );
 
   const restoreSnapshot = useCallback(
-    async (snapshot: HistorySession[]) => {
-      await replaceAllHistory(snapshot);
+    async (snapshot: DataSnapshot) => {
+      await replaceAllHistory(snapshot.history);
+      await replaceAllFavorites(snapshot.favorites);
       await reloadAll();
     },
     [reloadAll],
@@ -163,6 +202,8 @@ export function useSessionsData(): UseSessionsDataReturn {
     deleteTab,
     clearAllSessions,
     toggleTabFavorite,
+    unfavorite,
+    clearAllFavorites,
     takeSnapshot,
     restoreSnapshot,
   };

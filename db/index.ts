@@ -24,7 +24,10 @@ export {
 } from './sessionOperations';
 export {
   addFavoriteTab,
+  clearFavoriteTabs,
   favoriteKey,
   getFavoriteTabs,
+  removeFavoriteTab,
+  replaceAllFavorites,
   toggleFavoriteTab,
 } from './favoriteOperations';

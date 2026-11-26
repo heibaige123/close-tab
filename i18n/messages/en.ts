@@ -39,6 +39,9 @@ export const en = {
   'view.favorites.emptyTitle': 'No saved tabs yet',
   'view.favorites.emptyDescription': 'Star a tab on the History page to keep just that link.',
   'favorites.badge': '{count} saved tabs',
+  'favorites.clearAll': 'Clear favorites',
+  'favorites.cleared': 'Favorites cleared',
+  'favorites.removed': 'Removed from favorites',
   'favorites.badgeOne': '1 saved tab',
 
   'history.badge': '{count} sessions',

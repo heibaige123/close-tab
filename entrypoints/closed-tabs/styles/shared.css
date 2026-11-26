@@ -535,6 +535,13 @@
     margin-left: auto;
   }
 
+  /* 图标与文字并排：图标下移 1px，抵消字体 ascent/descent 不对称造成的视觉偏心 */
+  .session-btn > svg,
+  .btn-primary > svg,
+  .popup-link > svg {
+    transform: translateY(1px);
+  }
+
   /* 会话操作按钮：三个按钮同一套尺寸/圆角/字号，只有颜色区分语义 */
   .session-btn {
     @apply inline-flex items-center justify-center gap-1.5 border font-medium;

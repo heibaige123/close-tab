@@ -41,6 +41,9 @@ export const zh: Record<MessageKey, string> = {
   'view.favorites.emptyTitle': '还没有收藏的网址',
   'view.favorites.emptyDescription': '在历史页点标签页右侧的星标，就能单独存下这一条。',
   'favorites.badge': '{count} 个网址',
+  'favorites.clearAll': '清空收藏',
+  'favorites.cleared': '已清空收藏',
+  'favorites.removed': '已取消一条收藏',
   'favorites.badgeOne': '1 个网址',
 
   'history.badge': '共 {count} 组',

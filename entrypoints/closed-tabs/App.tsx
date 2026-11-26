@@ -26,6 +26,8 @@ export default function App() {
     deleteTab,
     clearAllSessions,
     toggleTabFavorite,
+    unfavorite,
+    clearAllFavorites,
     takeSnapshot,
     restoreSnapshot,
   } = useSessionsData();
@@ -84,6 +86,17 @@ export default function App() {
     void runWithUndo(t('history.clearedAll'), clearAllSessions);
   }, [clearAllSessions, runWithUndo, t]);
 
+  const handleClearFavorites = useCallback(() => {
+    void runWithUndo(t('favorites.cleared'), clearAllFavorites);
+  }, [clearAllFavorites, runWithUndo, t]);
+
+  const handleUnfavorite = useCallback(
+    (url: string) => {
+      void runWithUndo(t('favorites.removed'), () => unfavorite(url));
+    },
+    [runWithUndo, t, unfavorite],
+  );
+
   const handleToggleTabFavorite = useCallback(
     (tab: ClosedTab) => {
       void toggleTabFavorite(tab);
@@ -108,7 +121,11 @@ export default function App() {
                     <button type="button" className="btn-danger" onClick={handleClearAll}>
                       {t('history.clearAll')}
                     </button>
-                  ) : null}
+                  ) : (
+                    <button type="button" className="btn-danger" onClick={handleClearFavorites}>
+                      {t('favorites.clearAll')}
+                    </button>
+                  )}
                 </div>
               ) : null
             }
@@ -146,7 +163,12 @@ export default function App() {
               <div className="card-shell day-group">
                 <ul className="space-y-1.5">
                   {favoriteList.map((item) => (
-                    <ClosedTabItem key={item.key} tab={{ url: item.url, title: item.title }} />
+                    <ClosedTabItem
+                      key={item.key}
+                      tab={{ url: item.url, title: item.title }}
+                      onDelete={() => handleUnfavorite(item.url)}
+                      removeLabel={t('favorite.remove')}
+                    />
                   ))}
                 </ul>
               </div>
