@@ -17,7 +17,7 @@ export function groupTabsByDomain(tabs: ClosedTab[]): TabGroup[] {
   tabs.forEach((tab) => {
     const domain = getTabDomain(tab.url);
     const existing = groupsMap.get(domain);
-    
+
     if (existing) {
       existing.push(tab);
     } else {
@@ -26,7 +26,7 @@ export function groupTabsByDomain(tabs: ClosedTab[]): TabGroup[] {
   });
 
   // 转换为数组并排序
-  return Array.from(groupsMap, ([domain, items]) => ({ domain, items })).sort((a, b) => {
+  return Array.from(groupsMap, ([domain, items]) => ({ domain, items })).toSorted((a, b) => {
     return a.domain.localeCompare(b.domain);
   });
 }

@@ -1,5 +1,4 @@
-import { memo, useRef, type ReactNode } from 'react';
-import { zaodongTheme } from '../themes/zaodong/meta';
+import { memo, type ReactNode } from 'react';
 
 export type ButtonVariant = 'primary' | 'danger' | 'secondary';
 
@@ -24,23 +23,15 @@ export const Button = memo(function Button({
   title,
   disabled = false,
 }: ButtonProps) {
-  const ref = useRef<HTMLButtonElement>(null);
   const variantClass = `btn-${variant}`;
-
-  const handleClick = () => {
-    if (disabled) return;
-    if (document.documentElement.dataset.theme === zaodongTheme.id) {
-      ref.current?.classList.add('is-popping');
-      window.setTimeout(() => ref.current?.classList.remove('is-popping'), 520);
-    }
-    onClick();
-  };
 
   return (
     <button
-      ref={ref}
       type="button"
-      onClick={handleClick}
+      onClick={() => {
+        if (disabled) return;
+        onClick();
+      }}
       className={`${variantClass} ${className} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
       disabled={disabled}
       title={title}

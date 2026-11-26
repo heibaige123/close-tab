@@ -1,5 +1,5 @@
-import type { ViewMode } from '../constants';
-import { VIEW_CONFIG, VIEW_ORDER } from '../constants';
+import { useI18n } from '@/i18n/useI18n';
+import { VIEW_ICONS, VIEW_MESSAGES, VIEW_ORDER, type ViewMode } from '../constants';
 
 interface SidebarNavProps {
   view: ViewMode;
@@ -8,16 +8,15 @@ interface SidebarNavProps {
 }
 
 export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
+  const { t } = useI18n();
+
   return (
     <aside className="sidebar-shell">
-      <nav className="flex flex-col items-stretch gap-2 h-full" aria-label="主导航">
+      <nav className="flex flex-col items-stretch gap-2 h-full" aria-label={t('nav.label')}>
         {VIEW_ORDER.map((key) => {
-          const item = VIEW_CONFIG[key];
           const isActive = view === key;
           const activeStyles =
-            key === 'favorites'
-              ? 'nav-item-favorites-active'
-              : 'nav-item-history-active';
+            key === 'favorites' ? 'nav-item-favorites-active' : 'nav-item-history-active';
           return (
             <button
               key={key}
@@ -26,13 +25,13 @@ export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
               className={`nav-item ${isActive ? activeStyles : ''}`}
               aria-current={isActive ? 'page' : undefined}
             >
-              <span className="nav-item-icon">{item.icon}</span>
-              <span className="mt-1 text-label">{item.label}</span>
+              <span className="nav-item-icon">{VIEW_ICONS[key]}</span>
+              <span className="mt-1 text-label">{t(VIEW_MESSAGES[key].label)}</span>
             </button>
           );
         })}
         <div className="counter-card">
-          <span className="text-label">{VIEW_CONFIG[view].label}</span>
+          <span className="text-label">{t(VIEW_MESSAGES[view].label)}</span>
           <div className="mt-1 font-semibold text-metric text-ink text-base">{count}</div>
         </div>
       </nav>

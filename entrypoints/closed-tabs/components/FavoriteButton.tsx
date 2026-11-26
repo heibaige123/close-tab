@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useI18n } from '@/i18n/useI18n';
 
 type FavoriteButtonProps = {
   isFavorite: boolean;
@@ -9,8 +10,13 @@ type FavoriteButtonProps = {
  * 收藏按钮组件
  * 单独管理收藏按钮的样式和交互
  */
-export const FavoriteButton = memo(function FavoriteButton({ isFavorite, onToggle }: FavoriteButtonProps) {
+export const FavoriteButton = memo(function FavoriteButton({
+  isFavorite,
+  onToggle,
+}: FavoriteButtonProps) {
+  const { t } = useI18n();
   const buttonClass = isFavorite ? 'favorite-button-active' : 'favorite-button-inactive';
+  const label = isFavorite ? t('favorite.remove') : t('favorite.add');
 
   return (
     <button
@@ -18,7 +24,8 @@ export const FavoriteButton = memo(function FavoriteButton({ isFavorite, onToggl
       onClick={onToggle}
       aria-pressed={isFavorite}
       className={buttonClass}
-      title={isFavorite ? '取消收藏' : '收藏'}
+      aria-label={label}
+      title={label}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" className="w-4 h-4">
         <path

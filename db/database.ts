@@ -1,4 +1,4 @@
-import Dexie, { type Table } from 'dexie';
+import { Dexie, type Table } from 'dexie';
 
 export const MAX_HISTORY_SESSIONS = 50;
 
@@ -23,13 +23,12 @@ class ClosedTabsDb extends Dexie {
 
   constructor() {
     super('closedTabsDb');
-    
+
     // 版本 3：双表设计（sessions + favorites）
-    this.version(3)
-      .stores({
-        sessions: '++id, closedAt',
-        favorites: '++id, closedAt',
-      });
+    this.version(3).stores({
+      sessions: '++id, closedAt',
+      favorites: '++id, closedAt',
+    });
   }
 }
 

@@ -1,31 +1,37 @@
-type ViewConfig = {
-  title: string;
-  subtitle: string;
-  emptyTitle: string;
-  emptyDescription: string;
-  label: string;
-  icon: string;
-};
+import type { MessageKey } from '@/i18n';
 
-export const VIEW_CONFIG = {
-  history: {
-    title: '已关闭的标签页',
-    subtitle: '按会话分组，支持全部还原与逐条管理',
-    emptyTitle: '暂无记录',
-    emptyDescription: '点击扩展图标后，当前标签页会出现在这里',
-    label: '历史',
-    icon: 'H',
-  },
-  favorites: {
-    title: '收藏的历史',
-    subtitle: '只保留你标星的会话，随时可取消收藏',
-    emptyTitle: '暂无记录',
-    emptyDescription: '去历史页点星星收藏你想保留的会话',
-    label: '收藏',
-    icon: '★',
-  },
-} as const satisfies Record<'history' | 'favorites', ViewConfig>;
-
-export type ViewMode = keyof typeof VIEW_CONFIG;
+export type ViewMode = 'history' | 'favorites';
 
 export const VIEW_ORDER: ViewMode[] = ['history', 'favorites'];
+
+/** 侧栏图标用字母/符号，不参与翻译 */
+export const VIEW_ICONS: Record<ViewMode, string> = {
+  history: 'H',
+  favorites: '★',
+};
+
+type ViewMessages = {
+  label: MessageKey;
+  title: MessageKey;
+  subtitle: MessageKey;
+  emptyTitle: MessageKey;
+  emptyDescription: MessageKey;
+};
+
+/** 视图文案的 i18n key 映射 */
+export const VIEW_MESSAGES: Record<ViewMode, ViewMessages> = {
+  history: {
+    label: 'view.history.label',
+    title: 'view.history.title',
+    subtitle: 'view.history.subtitle',
+    emptyTitle: 'view.history.emptyTitle',
+    emptyDescription: 'view.history.emptyDescription',
+  },
+  favorites: {
+    label: 'view.favorites.label',
+    title: 'view.favorites.title',
+    subtitle: 'view.favorites.subtitle',
+    emptyTitle: 'view.favorites.emptyTitle',
+    emptyDescription: 'view.favorites.emptyDescription',
+  },
+};

@@ -5,6 +5,7 @@ import { formatTime } from '../utils/formatTime';
 import { Button } from './Button';
 import { FavoriteButton } from './FavoriteButton';
 import { ClosedTabItem } from './ClosedTabItem';
+import { useI18n } from '@/i18n/useI18n';
 
 type SessionCardProps = {
   session: HistorySession;
@@ -15,6 +16,8 @@ type SessionCardProps = {
   showActions?: boolean;
 };
 
+// 同一会话内可能出现重复 URL，因此 key 需要带上索引
+/* oxlint-disable react/no-array-index-key */
 /**
  * 单个会话卡片组件
  * 展示一个已关闭的标签页会话
@@ -27,6 +30,7 @@ export const SessionCard = memo(function SessionCard({
   isFavorite = false,
   showActions = true,
 }: SessionCardProps) {
+  const { t } = useI18n();
   const groupedTabs = useMemo(() => groupTabsByDomain(session.tabs), [session.tabs]);
 
   const handleOpenAll = useCallback(() => {
@@ -48,15 +52,17 @@ export const SessionCard = memo(function SessionCard({
     <section className="card-shell">
       <div className="flex flex-wrap items-center gap-2 mb-3 pb-3 border-b border-line">
         <Button variant="primary" onClick={handleOpenAll}>
-          全部还原
+          {t('session.restoreAll')}
         </Button>
         {showActions && (
           <Button variant="danger" onClick={handleRemoveSession}>
-            一键删除
+            {t('session.deleteSession')}
           </Button>
         )}
         <p className="session-tab-count flex-1 text-label text-ink-muted text-sm">
-          共 <span className="session-tab-count-num">{session.tabs.length}</span> 个标签页
+          {session.tabs.length === 1
+            ? t('session.tabCountOne')
+            : t('session.tabCount', { count: session.tabs.length })}
         </p>
         <span className="text-metric text-ink-faint text-xs">{formatTime(session.closedAt)}</span>
         <FavoriteButton isFavorite={isFavorite} onToggle={handleToggleFavorite} />

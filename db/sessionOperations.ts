@@ -9,7 +9,7 @@ import { removeDuplicateUrlsFromHistory } from './deduplication';
  */
 export async function addHistorySession(
   session: HistorySession,
-  maxSessions = MAX_HISTORY_SESSIONS
+  maxSessions = MAX_HISTORY_SESSIONS,
 ): Promise<void> {
   const dedupedTabs = dedupeTabsByNormalizedUrl(session.tabs);
   await removeDuplicateUrlsFromHistory(dedupedTabs.map((tab) => tab.url));
@@ -79,7 +79,7 @@ export async function deleteAllHistorySessions(): Promise<void> {
  */
 export async function updateHistorySessionTabs(
   sessionId: number,
-  tabs: HistorySession['tabs']
+  tabs: HistorySession['tabs'],
 ): Promise<void> {
   if (!tabs.length) {
     await deleteHistorySession(sessionId);

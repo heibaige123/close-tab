@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": true,
+  "jsxSingleQuote": false,
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "endOfLine": "lf",
+  "insertFinalNewline": true,
+  "ignorePatterns": ["output/**", ".wxt/**", "node_modules/**", "pnpm-lock.yaml", ".agents/**"],
+  "overrides": [
+    {
+      // 与 Prettier 一致：CSS 内仍使用双引号
+      "files": ["*.css"],
+      "options": { "singleQuote": false }
+    }
+  ]
+}

@@ -2,7 +2,8 @@
 [data-theme="nuanyun"] {
   color-scheme: light;
 
-  --font-rounded: "Zen Maru Gothic", "M PLUS Rounded 1c", "Yuanti SC", "STYuanti", ui-rounded, sans-serif;
+  --font-rounded:
+    "Zen Maru Gothic", "M PLUS Rounded 1c", "Yuanti SC", "STYuanti", ui-rounded, sans-serif;
   --font-ui: "Zen Maru Gothic", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
   --font-display: var(--font-rounded);
   --font-metric: var(--font-rounded);
@@ -227,10 +228,14 @@
   line-height: 1;
   background: rgb(255 252 248 / 0.55);
   color: var(--ink-soft);
-  transition: background 200ms ease, color 200ms ease;
+  transition:
+    background 200ms ease,
+    color 200ms ease;
 }
 
-[data-theme="nuanyun"] .nav-item:hover:not(.nav-item-history-active):not(.nav-item-favorites-active) .nav-item-icon {
+[data-theme="nuanyun"]
+  .nav-item:hover:not(.nav-item-history-active):not(.nav-item-favorites-active)
+  .nav-item-icon {
   background: rgb(255 252 248 / 0.82);
   color: var(--ink-strong);
 }
@@ -356,7 +361,9 @@
   background: var(--island-fill-raised);
   border-color: var(--island-border-strong);
   transform: none;
-  box-shadow: var(--island-ring), 5px 6px 0 rgb(90 78 68 / 0.04);
+  box-shadow:
+    var(--island-ring),
+    5px 6px 0 rgb(90 78 68 / 0.04);
 }
 
 [data-theme="nuanyun"] .session-tab-count-num {
@@ -373,7 +380,8 @@
   color: var(--ink-soft);
 }
 
-[data-theme="nuanyun"] .nav-item:hover:not(.nav-item-history-active):not(.nav-item-favorites-active) {
+[data-theme="nuanyun"]
+  .nav-item:hover:not(.nav-item-history-active):not(.nav-item-favorites-active) {
   transform: none;
 }
 
@@ -452,7 +460,10 @@
   border: 1px solid transparent;
   border-radius: var(--island-radius-md);
   letter-spacing: 0.04em;
-  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
 }
 
 [data-theme="nuanyun"] .btn-primary {

@@ -1,8 +1,8 @@
 {
   "name": "wxt-react-starter",
-  "description": "manifest.json description",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
+  "description": "manifest.json description",
   "type": "module",
   "scripts": {
     "dev": "wxt",
@@ -12,6 +12,11 @@
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
     "compile": "tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "oxlint && oxfmt --check && tsc --noEmit",
     "postinstall": "wxt prepare"
   },
   "dependencies": {
@@ -25,6 +30,8 @@
     "@types/react": "^19.2.13",
     "@types/react-dom": "^19.2.3",
     "@wxt-dev/module-react": "^1.1.5",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "tailwindcss": "^4.2.0",
     "typescript": "^5.9.3",
     "wxt": "^0.20.18"

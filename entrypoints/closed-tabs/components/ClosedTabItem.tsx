@@ -1,5 +1,6 @@
 import { memo } from 'react';
-import type { ClosedTab } from '../../../db';
+import type { ClosedTab } from '@/db';
+import { useI18n } from '@/i18n/useI18n';
 
 type ClosedTabItemProps = {
   tab: ClosedTab;
@@ -7,6 +8,8 @@ type ClosedTabItemProps = {
 };
 
 export const ClosedTabItem = memo(function ClosedTabItem({ tab, onDelete }: ClosedTabItemProps) {
+  const { t } = useI18n();
+
   return (
     <li className="min-w-0">
       <div className="tab-row group">
@@ -36,7 +39,7 @@ export const ClosedTabItem = memo(function ClosedTabItem({ tab, onDelete }: Clos
         </a>
         {onDelete && (
           <button type="button" onClick={onDelete} className="tab-delete">
-            删除
+            {t('tab.remove')}
           </button>
         )}
       </div>

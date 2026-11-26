@@ -1,0 +1,9 @@
+{
+  "extName": {
+    "message": "Closed tabs",
+    "description": "Extension name shown in the toolbar and store listing"
+  },
+  "extDescription": {
+    "message": "Save open tabs to history, then close them. Restore any session whenever you need it."
+  }
+}

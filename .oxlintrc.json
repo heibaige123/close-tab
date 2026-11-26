@@ -1,0 +1,62 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "react", "jsx-a11y", "promise"],
+  "env": {
+    "browser": true,
+    "webextensions": true,
+    "es2024": true
+  },
+  "globals": {
+    "defineBackground": "readonly",
+    "defineContentScript": "readonly"
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "ignorePatterns": ["output/**", ".wxt/**", "node_modules/**"],
+  "rules": {
+    // 基础规范
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "eqeqeq": ["warn", "smart"],
+    "no-var": "error",
+    "prefer-const": "warn",
+    "no-unused-vars": [
+      "warn",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "ignoreRestSiblings": true
+      }
+    ],
+
+    // TypeScript
+    "typescript/no-explicit-any": "warn",
+    "typescript/consistent-type-imports": ["warn", { "fixStyle": "inline-type-imports" }],
+
+    // React 19：JSX 自动运行时，无需手动引入 React
+    "react/react-in-jsx-scope": "off",
+    // React Compiler 规则仍为实验性，数据加载 effect 属于常见合法用法
+    "react/set-state-in-effect": "off",
+
+    // 允许副作用式导入（CSS 等）
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
+  },
+  "overrides": [
+    {
+      "files": ["wxt.config.ts", "*.config.ts"],
+      "rules": {
+        "import/no-default-export": "off"
+      }
+    },
+    {
+      // db/** 中的 reverse() 是 Dexie 链式 API，不是 Array.prototype.reverse
+      "files": ["db/**"],
+      "rules": {
+        "unicorn/no-array-reverse": "off"
+      }
+    }
+  ]
+}

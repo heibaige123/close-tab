@@ -5,13 +5,16 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   vite: () => ({
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
   }),
   manifest: {
-    permissions: ['storage', 'tabs', "scripting"],
+    default_locale: 'en',
+    name: '__MSG_extName__',
+    description: '__MSG_extDescription__',
+    permissions: ['storage', 'tabs', 'scripting'],
     action: {
-      default_popup: ''
-    }
+      default_title: '__MSG_extName__',
+    },
   },
-  outDir: 'output'
+  outDir: 'output',
 });

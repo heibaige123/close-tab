@@ -13,12 +13,12 @@ import {
 interface UseSessionsDataReturn {
   historyList: HistorySession[];
   favoriteList: HistorySession[];
-  
+
   // Data loading functions
   loadHistory: () => Promise<void>;
   loadFavorites: () => Promise<void>;
   reloadAll: () => Promise<void>;
-  
+
   // Data mutation functions
   deleteSession: (sessionId: number | undefined) => Promise<void>;
   deleteTab: (sessionId: number | undefined, tabUrl: string) => Promise<void>;
@@ -70,7 +70,7 @@ export function useSessionsData(): UseSessionsDataReturn {
         console.error('Failed to delete session:', error);
       }
     },
-    [reloadAll]
+    [reloadAll],
   );
 
   // 删除标签页
@@ -93,7 +93,7 @@ export function useSessionsData(): UseSessionsDataReturn {
         }
 
         return current.map((item) =>
-          item.id === sessionId ? { ...item, tabs: nextTabs ?? item.tabs } : item
+          item.id === sessionId ? { ...item, tabs: nextTabs ?? item.tabs } : item,
         );
       });
 
@@ -108,7 +108,7 @@ export function useSessionsData(): UseSessionsDataReturn {
         }
 
         return current.map((item) =>
-          item.id === sessionId ? { ...item, tabs: nextTabs ?? item.tabs } : item
+          item.id === sessionId ? { ...item, tabs: nextTabs ?? item.tabs } : item,
         );
       });
 
@@ -125,7 +125,7 @@ export function useSessionsData(): UseSessionsDataReturn {
         await reloadAll();
       }
     },
-    [reloadAll]
+    [reloadAll],
   );
 
   // 清空所有会话
@@ -153,7 +153,7 @@ export function useSessionsData(): UseSessionsDataReturn {
         console.error('Failed to toggle favorite:', error);
       }
     },
-    [reloadAll]
+    [reloadAll],
   );
 
   // 挂载时加载数据

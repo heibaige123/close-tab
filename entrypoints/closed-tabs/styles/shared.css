@@ -164,44 +164,6 @@
     }
   }
 
-  .theme-switcher {
-    @apply right-4 z-20 fixed flex gap-1 p-1 border;
-    top: calc(var(--body-pad-top) + 0.5rem);
-    border-radius: var(--radius-pill);
-    border-color: var(--line-soft);
-    background: color-mix(in srgb, var(--panel-strong), transparent 10%);
-    backdrop-filter: blur(var(--glass-blur)) saturate(1.1);
-    box-shadow: 0 8px 24px rgb(var(--shadow-tint) / 0.08);
-  }
-
-  @media (prefers-reduced-transparency: reduce) {
-    .theme-switcher {
-      background: var(--panel-strong);
-      backdrop-filter: none;
-    }
-  }
-
-  .theme-option {
-    @apply border px-3 py-1.5 text-xs transition duration-200;
-    border-radius: var(--radius-pill);
-    border-color: transparent;
-    color: var(--ink-soft);
-    background: transparent;
-  }
-
-  .theme-option:hover {
-    background: var(--panel-muted);
-    border-color: var(--line-soft);
-    color: var(--ink-strong);
-  }
-
-  .theme-option-active {
-    background: var(--accent-soft);
-    border-color: color-mix(in srgb, var(--accent), transparent 68%);
-    color: var(--accent);
-    font-weight: 600;
-  }
-
   .nav-item {
     @apply flex flex-col justify-center items-center border h-20 font-semibold text-xs tracking-wide transition duration-200;
     border-radius: var(--radius-card);
@@ -248,7 +210,11 @@
 
   .nav-item-favorites-active:hover {
     color: var(--nav-fav-active-fg);
-    background: linear-gradient(150deg, color-mix(in srgb, var(--warn-soft), white 8%), color-mix(in srgb, var(--warn-soft), var(--warn) 8%));
+    background: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--warn-soft), white 8%),
+      color-mix(in srgb, var(--warn-soft), var(--warn) 8%)
+    );
     border-color: color-mix(in srgb, var(--warn), transparent 58%);
     transform: translateY(-1px);
   }
@@ -324,7 +290,11 @@
   }
 
   .btn-primary {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft), white 42%), var(--accent-soft));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--accent-soft), white 42%),
+      var(--accent-soft)
+    );
     border-color: color-mix(in srgb, var(--accent), transparent 68%);
     color: var(--accent);
     box-shadow:
@@ -333,7 +303,11 @@
   }
 
   .btn-primary:hover {
-    background: linear-gradient(180deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft), var(--accent) 12%));
+    background: linear-gradient(
+      180deg,
+      var(--accent-soft),
+      color-mix(in srgb, var(--accent-soft), var(--accent) 12%)
+    );
     border-color: color-mix(in srgb, var(--accent), transparent 52%);
     color: var(--accent-hover);
     box-shadow:
@@ -348,7 +322,11 @@
   }
 
   .btn-danger {
-    background: linear-gradient(180deg, color-mix(in srgb, var(--danger-soft), white 30%), var(--danger-soft));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--danger-soft), white 30%),
+      var(--danger-soft)
+    );
     border-color: color-mix(in srgb, var(--danger), transparent 62%);
     color: var(--danger);
     box-shadow:
@@ -357,7 +335,11 @@
   }
 
   .btn-danger:hover {
-    background: linear-gradient(180deg, var(--danger-soft), color-mix(in srgb, var(--danger-soft), var(--danger) 10%));
+    background: linear-gradient(
+      180deg,
+      var(--danger-soft),
+      color-mix(in srgb, var(--danger-soft), var(--danger) 10%)
+    );
     border-color: color-mix(in srgb, var(--danger), transparent 48%);
     color: var(--danger-hover, var(--danger));
     box-shadow:
@@ -384,7 +366,11 @@
   .favorite-button-active {
     @apply inline-flex justify-center items-center border w-8 h-8 text-xs transition;
     border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--warn-soft), white 22%), var(--warn-soft));
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--warn-soft), white 22%),
+      var(--warn-soft)
+    );
     border-color: color-mix(in srgb, var(--warn), transparent 70%);
     color: var(--warn);
   }

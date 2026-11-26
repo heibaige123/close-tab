@@ -1,0 +1,9 @@
+{
+  "extName": {
+    "message": "已关闭的标签页",
+    "description": "扩展名称，显示在工具栏和商店页"
+  },
+  "extDescription": {
+    "message": "把打开的标签页记进历史后关闭，需要时随时还原整个会话。"
+  }
+}
