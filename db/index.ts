@@ -12,6 +12,11 @@ export {
   deleteHistorySession,
   deleteAllHistorySessions,
   updateHistorySessionTabs,
+  updateSessionTitle,
+  mergeSessions,
+  pruneHistorySessions,
+  replaceAllSessions,
+  type AddHistorySessionOptions,
 } from './sessionOperations';
 export {
   getFavoriteSessions,

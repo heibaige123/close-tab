@@ -5,5 +5,17 @@
   },
   "extDescription": {
     "message": "Save open tabs to history, then close them. Restore any session whenever you need it."
+  },
+  "menuCollectTab": {
+    "message": "Collect this tab"
+  },
+  "menuCollectWindow": {
+    "message": "Collect this window"
+  },
+  "menuMergeDuplicates": {
+    "message": "Merge duplicate tabs"
+  },
+  "commandCollect": {
+    "message": "Collect tabs into history"
   }
 }

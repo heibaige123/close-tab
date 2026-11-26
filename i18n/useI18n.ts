@@ -44,7 +44,8 @@ export function useI18n(): UseI18nReturn {
     void sync();
 
     const handleChange = (changes: Record<string, unknown>, areaName: string) => {
-      if (areaName !== 'local' || !(SETTINGS_STORAGE_KEY in changes)) return;
+      if (areaName !== 'local' && areaName !== 'sync') return;
+      if (!(SETTINGS_STORAGE_KEY in changes)) return;
       const change = changes[SETTINGS_STORAGE_KEY] as { newValue?: Partial<Settings> } | undefined;
       const next = change?.newValue?.locale;
       setLocaleState(isLocale(next) ? next : detectLocale());

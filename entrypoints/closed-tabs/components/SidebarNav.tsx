@@ -34,6 +34,14 @@ export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
           <span className="text-label">{t(VIEW_MESSAGES[view].label)}</span>
           <div className="mt-1 font-semibold text-metric text-ink text-base">{count}</div>
         </div>
+        <button
+          type="button"
+          className="nav-item nav-item-settings"
+          onClick={() => void browser.runtime.openOptionsPage()}
+        >
+          <span className="nav-item-icon">⚙</span>
+          <span className="mt-1 text-label">{t('nav.settings')}</span>
+        </button>
       </nav>
     </aside>
   );

@@ -463,4 +463,243 @@
   .tab-delete:active {
     transform: scale(0.97);
   }
+
+  /* ── 搜索与筛选 ── */
+  .session-search {
+    @apply flex flex-col gap-2 mb-4;
+  }
+
+  .search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.45rem 2rem 0.45rem 0.7rem;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-btn);
+    background: var(--panel-strong);
+    color: var(--ink-strong);
+    font-size: 0.85rem;
+  }
+
+  .search-input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .search-input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-ring);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 0.3rem;
+    padding: 0 0.3rem;
+    border: 0;
+    background: none;
+    color: var(--ink-faint);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .domain-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .chip {
+    padding: 0.12rem 0.55rem;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--panel-strong), transparent 22%);
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition:
+      background 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .chip:hover {
+    color: var(--ink-strong);
+    border-color: var(--line-strong);
+  }
+
+  .chip[data-active="true"] {
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent), transparent 55%);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── 日期分组 ── */
+  .day-groups {
+    @apply space-y-5;
+  }
+
+  .day-divider {
+    margin-bottom: 0.5rem;
+    padding-left: 0.15rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-faint);
+  }
+
+  .merge-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── 会话头部 ── */
+  .session-head {
+    @apply flex flex-wrap items-center gap-2 mb-2.5 pb-2.5;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .session-head-main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .session-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-strong);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .session-count {
+    flex: none;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+  }
+
+  .session-check {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--accent);
+  }
+
+  .session-icon-button {
+    padding: 0.1rem 0.3rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-btn);
+    background: none;
+    color: var(--ink-faint);
+    font-size: 0.85rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      color 160ms ease,
+      background 160ms ease;
+  }
+
+  .session-icon-button:hover {
+    background: var(--panel-muted);
+    color: var(--ink-strong);
+  }
+
+  .session-icon-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-ring);
+  }
+
+  .session-rename-input {
+    width: 100%;
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-btn);
+    background: var(--panel-strong);
+    color: var(--ink-strong);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .session-rename-input:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--accent-ring);
+  }
+
+  .session-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-shell[data-selected="true"] {
+    border-color: color-mix(in srgb, var(--accent), transparent 35%);
+    box-shadow: 0 0 0 2px var(--accent-ring);
+  }
+
+  /* ── favicon ── */
+  .tab-favicon {
+    flex: none;
+    align-self: center;
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.4rem;
+    border-radius: 0.2rem;
+  }
+
+  .tab-favicon-empty {
+    background: color-mix(in srgb, var(--ink-faint), transparent 68%);
+  }
+
+  /* ── 侧栏设置入口 ── */
+  .nav-item-settings {
+    height: 3.25rem;
+  }
+
+  /* ── 撤销提示 ── */
+  .toast {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-card);
+    background: var(--panel-strong);
+    box-shadow: 0 10px 24px rgb(var(--shadow-tint) / 0.16);
+    font-size: 0.8rem;
+    color: var(--ink-strong);
+  }
+
+  .toast-action {
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .toast-close {
+    border: 0;
+    background: none;
+    color: var(--ink-faint);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
 }

@@ -1,43 +1,68 @@
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import type { HistorySession } from '@/db';
+import { useI18n } from '@/i18n/useI18n';
 import { groupTabsByDomain } from '@/utils/tabUtils';
 import { formatTime } from '../utils/formatTime';
 import { Button } from './Button';
 import { FavoriteButton } from './FavoriteButton';
 import { ClosedTabItem } from './ClosedTabItem';
-import { useI18n } from '@/i18n/useI18n';
 
 type SessionCardProps = {
   session: HistorySession;
   onDeleteSession: (sessionId: number | undefined) => void;
   onDeleteTab: (sessionId: number | undefined, tabUrl: string) => void;
   onToggleFavorite: (sessionId: number | undefined) => void;
+  onRenameSession: (sessionId: number | undefined, title: string) => void;
   isFavorite?: boolean;
   showActions?: boolean;
+  selectable?: boolean;
+  selected?: boolean;
+  onToggleSelect?: (sessionId: number | undefined) => void;
 };
 
 // 同一会话内可能出现重复 URL，因此 key 需要带上索引
 /* oxlint-disable react/no-array-index-key */
 /**
- * 单个会话卡片组件
- * 展示一个已关闭的标签页会话
+ * 单个会话卡片：还原、新窗口打开、删除、重命名、选择合并
  */
 export const SessionCard = memo(function SessionCard({
   session,
   onDeleteSession,
   onDeleteTab,
   onToggleFavorite,
+  onRenameSession,
   isFavorite = false,
   showActions = true,
+  selectable = false,
+  selected = false,
+  onToggleSelect,
 }: SessionCardProps) {
   const { t } = useI18n();
-  const groupedTabs = useMemo(() => groupTabsByDomain(session.tabs), [session.tabs]);
+  const groupedTabs = groupTabsByDomain(session.tabs);
+  const [renaming, setRenaming] = useState(false);
+  const [draft, setDraft] = useState(session.title ?? '');
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (renaming) inputRef.current?.select();
+  }, [renaming]);
+
+  const tabCount =
+    session.tabs.length === 1
+      ? t('session.tabCountOne')
+      : t('session.tabCount', { count: session.tabs.length });
 
   const handleOpenAll = useCallback(() => {
     if (!session.tabs.length) return;
     session.tabs.forEach((tab) => {
       if (tab.url) browser.tabs.create({ url: tab.url });
     });
+  }, [session.tabs]);
+
+  const handleOpenInNewWindow = useCallback(() => {
+    const urls = session.tabs.map((tab) => tab.url).filter(Boolean);
+    if (!urls.length) return;
+    browser.windows.create({ url: urls });
   }, [session.tabs]);
 
   const handleRemoveSession = useCallback(() => {
@@ -48,24 +73,74 @@ export const SessionCard = memo(function SessionCard({
     onToggleFavorite(session.id);
   }, [onToggleFavorite, session.id]);
 
+  const commitRename = useCallback(() => {
+    setRenaming(false);
+    onRenameSession(session.id, draft);
+  }, [draft, onRenameSession, session.id]);
+
   return (
-    <section className="card-shell">
-      <div className="flex flex-wrap items-center gap-2 mb-3 pb-3 border-b border-line">
+    <section className="card-shell" data-selected={selected}>
+      <div className="session-head">
+        {selectable ? (
+          <input
+            type="checkbox"
+            className="session-check"
+            checked={selected}
+            aria-label={t('session.select')}
+            onChange={() => onToggleSelect?.(session.id)}
+          />
+        ) : null}
+
+        <div className="session-head-main">
+          {renaming ? (
+            <input
+              ref={inputRef}
+              className="session-rename-input"
+              value={draft}
+              placeholder={t('session.renamePlaceholder')}
+              aria-label={t('session.renamePlaceholder')}
+              onChange={(event) => setDraft(event.target.value)}
+              onBlur={commitRename}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') commitRename();
+                if (event.key === 'Escape') {
+                  setDraft(session.title ?? '');
+                  setRenaming(false);
+                }
+              }}
+            />
+          ) : (
+            <p className="session-name">{session.title || tabCount}</p>
+          )}
+          {session.title ? <span className="session-count">{tabCount}</span> : null}
+        </div>
+
+        <span className="text-metric text-ink-faint text-xs">{formatTime(session.closedAt)}</span>
+
+        <button
+          type="button"
+          className="session-icon-button"
+          title={t('session.rename')}
+          aria-label={t('session.rename')}
+          onClick={() => setRenaming(true)}
+        >
+          ✎
+        </button>
+        <FavoriteButton isFavorite={isFavorite} onToggle={handleToggleFavorite} />
+      </div>
+
+      <div className="session-actions">
         <Button variant="primary" onClick={handleOpenAll}>
           {t('session.restoreAll')}
+        </Button>
+        <Button variant="secondary" onClick={handleOpenInNewWindow}>
+          {t('session.restoreInNewWindow')}
         </Button>
         {showActions && (
           <Button variant="danger" onClick={handleRemoveSession}>
             {t('session.deleteSession')}
           </Button>
         )}
-        <p className="session-tab-count flex-1 text-label text-ink-muted text-sm">
-          {session.tabs.length === 1
-            ? t('session.tabCountOne')
-            : t('session.tabCount', { count: session.tabs.length })}
-        </p>
-        <span className="text-metric text-ink-faint text-xs">{formatTime(session.closedAt)}</span>
-        <FavoriteButton isFavorite={isFavorite} onToggle={handleToggleFavorite} />
       </div>
 
       <ul className="space-y-3">

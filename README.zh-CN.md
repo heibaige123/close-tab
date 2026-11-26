@@ -6,40 +6,71 @@ WXT + React + Dexie + Tailwind 写的浏览器扩展：把打开的标签页记�
 
 ## 截图
 
-扩展 popup：
-
 <p align="left">
-  <img src="docs/screenshots/zh/popup.png" width="260" alt="popup：收纳固定页面开关、语言切换、立即收纳" />
+  <img src="docs/screenshots/zh/popup.png" width="250" alt="popup：收纳固定页面开关、语言切换、立即收纳" />
   &nbsp;
-  <img src="docs/screenshots/zh/popup-pinned-on.png" width="260" alt="打开「收纳固定页面」后固定页也会被收纳" />
+  <img src="docs/screenshots/zh/popup-pinned-on.png" width="250" alt="打开「收纳固定页面」后固定页也会被收纳" />
 </p>
 
 管理页：
 
 ![已关闭的标签页管理页](docs/screenshots/zh/closed-tabs.png)
 
+设置页（`chrome://extensions` → 详细信息 → 扩展程序选项，或侧栏里的 ⚙）：
+
+![设置页](docs/screenshots/zh/options.jpg)
+
 ## 使用
 
-点击工具栏图标打开 popup：
+**popup**（点击工具栏图标）：
 
-- **立即收纳**：把打开的标签页写进历史，关闭它们，并打开管理页。
-- **收纳固定页面**（默认关闭）：关闭时固定标签页保持不动——既不记录也不关闭；打开后固定页也会被一起收纳。
-- **语言**：English / 中文，选择会被记住。
+- **立即收纳** —— 把打开的标签页记进历史、关闭它们，然后打开管理页。
+- **收纳固定页面** —— 关闭时固定标签页保持不动（不记录也不关闭）。
+- **语言** —— English / 中文，选择会被记住。
+- 底部快捷入口：**合并重复** / **设置** / **管理页**。
 
-管理页里可以还原整个会话、删除某个会话、删掉单条标签页，或者点星标把会话收进「收藏」。
+**右键**页面或工具栏图标可以得到 `仅收纳此标签页`、`收纳当前窗口`、`合并重复标签页`。**Alt+Shift+X** 直接收纳、不弹任何菜单（可在 `chrome://extensions/shortcuts` 改键）。
 
-设置存放在 `browser.storage.local` 的 `settings` 键下（`utils/settings.ts`）；收纳逻辑在 `utils/tabCollection.ts`，由 background 执行，所以 popup 关掉也不会中断收纳。
+**管理页**：
+
+- 按标题或网址搜索，并用域名 chips 过滤。
+- 会话按日期分组；每个会话可以全部还原、**在新窗口打开**、重命名（✎）、收藏（★）、删除。
+- 点 `选择` 出现复选框，可把多个会话**合并**成一个。
+- 删除会话、删除单个标签页、合并、`清空全部记录` 之后都会出现几秒钟的 **撤销** 提示。
+
+## 设置
+
+存在 `browser.storage.sync`（同时镜像到 `storage.local`），所以设置能跨设备同步，sync 不可用时也不丢。
+
+| 设置                   | 默认       | 说明                                                         |
+| ---------------------- | ---------- | ------------------------------------------------------------ |
+| 收纳范围               | 当前窗口   | 只收当前窗口，或所有窗口                                     |
+| 收纳固定页面           | 关闭       | 固定标签页是否也被记录并关闭                                 |
+| 收纳后打开管理页       | 开启       | 已经开着管理页时直接切过去，不重复开                         |
+| 保留会话数             | 50         | 超出后删除最旧的会话（5–500）                                |
+| 从旧会话里移除重复网址 | 关闭       | 关闭时每个会话保留自己的标签页；开启时同一网址只留在最新会话 |
+| 永不收纳               | 空         | 永不记录/关闭的域名（含子域名）                              |
+| 自动收纳闲置标签页     | 0（关闭）  | 每天一次，把超过 N 天没访问的标签页收进历史                  |
+| 语言                   | 跟随浏览器 | `zh-*` 浏览器首次为中文，其余英文                            |
+
+## 权限
+
+- `storage` —— 设置与会话数据库
+- `tabs` —— 读取、打开、关闭标签页
+- `contextMenus` —— 右键菜单项
+- `alarms` —— 每日闲置标签页清理
+- `favicon` —— 历史列表里的站点图标（`_favicon`）
 
 ## 国际化
 
 界面文案支持英文与简体中文。
 
-- 首次运行时语言跟随浏览器：`zh-*` 显示中文，其余显示英文。
-- 在 popup 里手动选过语言后，选择会存进 `settings.locale` 并一直生效，即使之后浏览器语言变了。
-- 管理页监听 `storage.onChanged`，所以在 popup 里切换语言，已经打开的管理页会立刻跟着变。
-- manifest 里的名称、描述、工具栏提示走 `public/_locales/{en,zh_CN}/messages.json`（`default_locale: en`），由浏览器自行本地化。
+- 首次运行语言跟随浏览器：`zh-*` 显示中文，其余英文。
+- 在 popup 或设置页选过语言后存进 `settings.locale`，之后一直生效。
+- 管理页监听 `storage.onChanged`，切换语言后已打开的页面立刻跟着变。
+- manifest 里的名称、描述、工具栏提示、右键菜单走 `public/_locales/{en,zh_CN}/messages.json`（`default_locale: en`）。
 
-文案在 `i18n/messages/en.ts`（键与类型的唯一来源）和 `i18n/messages/zh.ts`；`i18n/index.ts` 负责查表与 `{name}` 插值，`i18n/useI18n.ts` 是 React hook。要新增语言：新建 `i18n/messages/<code>.ts`，在 `MESSAGES`、`LOCALES`、`LOCALE_LABELS`、`LOCALE_HTML_LANG` 里登记，并补一份 `public/_locales/<code>/messages.json`（如果 manifest 也要本地化）。
+文案在 `i18n/messages/en.ts`（键与类型的唯一来源）和 `i18n/messages/zh.ts`；`i18n/index.ts` 负责查表与 `{name}` 插值，`i18n/useI18n.ts` 是 React hook。新增语言：新建 `i18n/messages/<code>.ts`，在 `MESSAGES`、`LOCALES`、`LOCALE_LABELS`、`LOCALE_HTML_LANG` 里登记，再补一份 `public/_locales/<code>/messages.json`。
 
 ## 开发
 
@@ -51,7 +82,10 @@ pnpm dev            # Chrome 开发模式
 pnpm dev:firefox    # Firefox 开发模式
 pnpm build          # 生产构建
 pnpm compile        # TypeScript 类型检查
+pnpm test           # Vitest 单元测试
 ```
+
+目录：`entrypoints/{background,popup,closed-tabs,options}`；公共逻辑在 `utils/`（设置、标签页收纳、URL 工具）和 `db/`（Dexie）；文案在 `i18n/`。
 
 ## 代码规范
 
@@ -61,13 +95,17 @@ Lint 用 [oxlint](https://oxc.rs/docs/guide/usage/linter/)，格式化用 [oxfmt
 pnpm lint           # 检查
 pnpm lint:fix       # 自动修复
 pnpm format         # 格式化
-pnpm format:check   # 校验格式（CI 用）
+pnpm format:check   # 校验格式
 pnpm check          # lint + format:check + compile
 ```
 
 - 规则配置：`.oxlintrc.json`（correctness=error，suspicious/perf=warn，启用 typescript/react/react-hooks/import/jsx-a11y/promise/unicorn）。
 - 格式配置：`.oxfmtrc.json`（printWidth 100、单引号、尾逗号 all、LF）。
 - VS Code 装 `oxc.oxc-vscode`，保存即格式化（已在 `.vscode/` 里配好）。
+
+## CI
+
+`.github/workflows/ci.yml` 在每次 push / PR 跑 `pnpm check`、`pnpm test`、`pnpm build`、`pnpm zip`，并把打包好的扩展作为 artifact 上传。
 
 截图放在 `docs/screenshots/{en,zh}/`。
 

@@ -408,14 +408,6 @@
   padding: 0.4rem 0.5rem;
 }
 
-[data-theme="nuanyun"] .tab-row::before {
-  content: "✦";
-  flex: none;
-  font-size: 0.62rem;
-  line-height: 1;
-  color: var(--leaf-deep);
-}
-
 [data-theme="nuanyun"] .tab-row:hover {
   background: var(--nav-fav-active-bg);
 }

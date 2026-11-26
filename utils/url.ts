@@ -36,6 +36,49 @@ export function dedupeTabsByNormalizedUrl(tabs: ClosedTab[]): ClosedTab[] {
 }
 
 /**
+ * 把用户输入的域名收敛成 hostname：去掉协议、路径、端口和通配前缀
+ * @param input 用户输入，如 "https://*.example.com/path"
+ * @returns 规范化后的 hostname，无法解析时返回 null
+ */
+export function normalizeDomain(input: string): string | null {
+  const raw = input.trim().toLowerCase();
+  if (!raw) return null;
+
+  const withoutWildcard = raw.replace(/^\*+\./, '');
+  const candidate = withoutWildcard.includes('://')
+    ? withoutWildcard
+    : `https://${withoutWildcard}`;
+
+  try {
+    const { hostname } = new URL(candidate);
+    return hostname.replace(/^www\./, '') || null;
+  } catch {
+    return null;
+  }
+}
+
+/** 把多行/多段输入整理成去重后的域名列表 */
+export function parseDomainList(input: string): string[] {
+  const domains = input
+    .split(/[\s,，;；]+/)
+    .map(normalizeDomain)
+    .filter((domain): domain is string => domain !== null);
+  return [...new Set(domains)];
+}
+
+/**
+ * URL 是否命中屏蔽域名（含子域）
+ * @param url 标签页 URL
+ * @param blockedDomains 已规范化的域名列表
+ */
+export function isBlockedUrl(url: string | undefined, blockedDomains: string[]): boolean {
+  if (!url || !blockedDomains.length) return false;
+
+  const hostname = getTabDomain(url).replace(/^www\./, '');
+  return blockedDomains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`));
+}
+
+/**
  * 从 URL 中提取域名，作为标签页的简要信息显示
  * @param url 标签页 URL
  * @returns 域名字符串，如果 URL 无效则返回 '未知域名'

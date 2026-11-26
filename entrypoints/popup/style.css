@@ -215,6 +215,19 @@ body {
     color: var(--ink-faint);
   }
 
+  .popup-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    margin-top: -0.15rem;
+  }
+
+  .popup-link-sep {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+  }
+
   .popup-link {
     align-self: center;
     padding: 0.1rem 0.25rem;

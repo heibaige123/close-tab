@@ -41,8 +41,8 @@
     // React Compiler 规则仍为实验性，数据加载 effect 属于常见合法用法
     "react/set-state-in-effect": "off",
 
-    // 允许副作用式导入（CSS 等）
-    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
+    // 允许副作用式导入（CSS、测试 setup 等）
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css", "fake-indexeddb/auto"] }]
   },
   "overrides": [
     {

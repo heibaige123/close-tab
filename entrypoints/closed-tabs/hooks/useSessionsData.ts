@@ -6,9 +6,17 @@ import {
   getFavoriteSessions,
   getHistorySessions,
   MAX_HISTORY_SESSIONS,
+  mergeSessions,
+  replaceAllSessions,
   toggleHistorySessionFavorite,
   updateHistorySessionTabs,
+  updateSessionTitle,
 } from '@/db';
+
+export type SessionsSnapshot = {
+  history: HistorySession[];
+  favorites: HistorySession[];
+};
 
 interface UseSessionsDataReturn {
   historyList: HistorySession[];
@@ -24,6 +32,12 @@ interface UseSessionsDataReturn {
   deleteTab: (sessionId: number | undefined, tabUrl: string) => Promise<void>;
   clearAllSessions: () => Promise<void>;
   toggleFavorite: (sessionId: number | undefined) => Promise<void>;
+  renameSession: (sessionId: number | undefined, title: string) => Promise<void>;
+  mergeSelected: (table: 'history' | 'favorites', ids: number[]) => Promise<number | undefined>;
+
+  /** 当前两张表的快照（撤销用） */
+  takeSnapshot: () => SessionsSnapshot;
+  restoreSnapshot: (snapshot: SessionsSnapshot) => Promise<void>;
 }
 
 /**
@@ -156,6 +170,49 @@ export function useSessionsData(): UseSessionsDataReturn {
     [reloadAll],
   );
 
+  // 重命名会话
+  const renameSession = useCallback(
+    async (sessionId: number | undefined, title: string) => {
+      if (!sessionId) return;
+      try {
+        await updateSessionTitle(sessionId, title);
+        await reloadAll();
+      } catch (error) {
+        console.error('Failed to rename session:', error);
+      }
+    },
+    [reloadAll],
+  );
+
+  // 合并选中的会话
+  const mergeSelected = useCallback(
+    async (table: 'history' | 'favorites', ids: number[]) => {
+      if (ids.length < 2) return undefined;
+      try {
+        const merged = await mergeSessions(table, ids);
+        if (merged) await reloadAll();
+        return merged?.id;
+      } catch (error) {
+        console.error('Failed to merge sessions:', error);
+        return undefined;
+      }
+    },
+    [reloadAll],
+  );
+
+  const takeSnapshot = useCallback(
+    (): SessionsSnapshot => ({ history: [...historyList], favorites: [...favoriteList] }),
+    [historyList, favoriteList],
+  );
+
+  const restoreSnapshot = useCallback(
+    async (snapshot: SessionsSnapshot) => {
+      await replaceAllSessions(snapshot.history, snapshot.favorites);
+      await reloadAll();
+    },
+    [reloadAll],
+  );
+
   // 挂载时加载数据
   useEffect(() => {
     reloadAll();
@@ -171,5 +228,9 @@ export function useSessionsData(): UseSessionsDataReturn {
     deleteTab,
     clearAllSessions,
     toggleFavorite,
+    renameSession,
+    mergeSelected,
+    takeSnapshot,
+    restoreSnapshot,
   };
 }

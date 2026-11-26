@@ -1,12 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
 import { LOCALE_LABELS, LOCALES } from '@/i18n';
 import { useI18n } from '@/i18n/useI18n';
-import { COLLECT_TABS_MESSAGE, type CollectTabsResponse } from '@/utils/messages';
+import {
+  COLLECT_TABS_MESSAGE,
+  MERGE_DUPLICATES_MESSAGE,
+  type CollectTabsResponse,
+  type MergeDuplicatesResponse,
+} from '@/utils/messages';
 import { DEFAULT_SETTINGS, getSettings, updateSettings, type Settings } from '@/utils/settings';
 import { getClosedTabsUrl } from '@/utils/tabCollection';
 
 /**
- * 扩展图标 popup：语言切换 + 收纳开关 + 一键收纳
+ * 扩展图标 popup：语言切换 + 收纳开关 + 一键收纳 + 快捷入口
  */
 export default function App() {
   const { t, locale, setLocale, ready: localeReady } = useI18n();
@@ -36,8 +41,10 @@ export default function App() {
     setBusy(true);
     setStatus('');
     try {
+      const windowId = (await browser.windows.getCurrent()).id;
       const result = (await browser.runtime.sendMessage({
         type: COLLECT_TABS_MESSAGE,
+        windowId,
       })) as CollectTabsResponse | undefined;
 
       if (!result?.ok) {
@@ -46,8 +53,8 @@ export default function App() {
       }
       if (result.collected === 0) {
         setStatus(
-          result.skippedPinned > 0
-            ? t('popup.nothingSkipped', { count: result.skippedPinned })
+          result.skippedPinned || result.skippedBlocked
+            ? t('popup.nothingSkipped', { details: skippedDetails(result, t) })
             : t('popup.nothing'),
         );
         return;
@@ -61,8 +68,34 @@ export default function App() {
     }
   }, [t]);
 
-  const openManagementPage = useCallback(() => {
-    browser.tabs.create({ url: getClosedTabsUrl() }).then(() => window.close());
+  const handleMergeDuplicates = useCallback(async () => {
+    setStatus('');
+    try {
+      const windowId = (await browser.windows.getCurrent()).id;
+      const result = (await browser.runtime.sendMessage({
+        type: MERGE_DUPLICATES_MESSAGE,
+        windowId,
+      })) as MergeDuplicatesResponse | undefined;
+
+      if (!result?.ok) {
+        setStatus(result?.error ?? t('popup.failed'));
+        return;
+      }
+      setStatus(
+        result.closed > 0 ? t('popup.mergeResult', { count: result.closed }) : t('popup.mergeNone'),
+      );
+    } catch {
+      setStatus(t('popup.failed'));
+    }
+  }, [t]);
+
+  const openPage = useCallback((url?: string) => {
+    if (url) {
+      browser.tabs.create({ url }).then(() => window.close());
+      return;
+    }
+    void browser.runtime.openOptionsPage();
+    window.close();
   }, []);
 
   const isReady = ready && localeReady;
@@ -131,10 +164,36 @@ export default function App() {
           {status || t('popup.idleHint')}
         </output>
 
-        <button type="button" className="popup-link" onClick={openManagementPage}>
-          {t('popup.openHistory')}
-        </button>
+        <div className="popup-links">
+          <button type="button" className="popup-link" onClick={handleMergeDuplicates}>
+            {t('popup.mergeDuplicates')}
+          </button>
+          <span className="popup-link-sep" aria-hidden="true">
+            ·
+          </span>
+          <button type="button" className="popup-link" onClick={() => openPage()}>
+            {t('popup.settings')}
+          </button>
+          <span className="popup-link-sep" aria-hidden="true">
+            ·
+          </span>
+          <button type="button" className="popup-link" onClick={() => openPage(getClosedTabsUrl())}>
+            {t('popup.openHistory')}
+          </button>
+        </div>
       </div>
     </div>
   );
+}
+
+/** 组装「跳过 N 个固定页 / N 个屏蔽页」的说明 */
+function skippedDetails(
+  result: { skippedPinned: number; skippedBlocked: number },
+  t: (key: 'popup.skippedPinned' | 'popup.skippedBlocked', vars?: Record<string, number>) => string,
+): string {
+  const parts: string[] = [];
+  if (result.skippedPinned) parts.push(t('popup.skippedPinned', { count: result.skippedPinned }));
+  if (result.skippedBlocked)
+    parts.push(t('popup.skippedBlocked', { count: result.skippedBlocked }));
+  return parts.join(', ');
 }

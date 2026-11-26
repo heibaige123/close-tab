@@ -6,40 +6,71 @@ A browser extension built with WXT + React + Dexie + Tailwind: save the tabs you
 
 ## Screenshots
 
-Extension popup:
-
 <p align="left">
-  <img src="docs/screenshots/en/popup.png" width="260" alt="Popup: collect pinned tabs toggle, language switch, collect button" />
+  <img src="docs/screenshots/en/popup.png" width="250" alt="Popup: pinned tabs toggle, language switch, collect button" />
   &nbsp;
-  <img src="docs/screenshots/en/popup-pinned-on.png" width="260" alt="Collect pinned tabs turned on" />
+  <img src="docs/screenshots/en/popup-pinned-on.png" width="250" alt="Collect pinned tabs turned on" />
 </p>
 
 History page:
 
 ![History page](docs/screenshots/en/closed-tabs.png)
 
+Settings page (`chrome://extensions` → Details → Extension options, or the ⚙ entry in the sidebar):
+
+![Settings page](docs/screenshots/en/options.jpg)
+
 ## Usage
 
-Click the toolbar icon to open the popup:
+**Popup** (click the toolbar icon):
 
-- **Collect now**: write the open tabs into history, close them, and open the history page.
-- **Collect pinned tabs** (off by default): while off, pinned tabs are left alone — neither recorded nor closed. Turn it on and they are collected like everything else.
-- **Language**: English or 中文, remembered across sessions.
+- **Collect now** — save the open tabs into history, close them, then open the history page.
+- **Collect pinned tabs** — off means pinned tabs are left alone (not recorded, not closed).
+- **Language** — English or 中文, remembered across sessions.
+- **Merge duplicates / Settings / History** — quick entries in the footer.
 
-On the history page you can restore a whole session, delete one session, remove a single tab, or star a session to keep it in Favorites.
+**Right-click** the page or the toolbar icon for `Collect this tab`, `Collect this window`, and `Merge duplicate tabs`. **Alt+Shift+X** collects without opening any menu (rebindable in `chrome://extensions/shortcuts`).
 
-Settings live in `browser.storage.local` under the `settings` key (`utils/settings.ts`). The collection logic lives in `utils/tabCollection.ts` and runs in the background, so closing the popup never interrupts it.
+**History page**:
+
+- Search by title or URL, and filter with the domain chips.
+- Sessions are grouped by day; each one can be restored, opened in a **new window**, renamed (✎), favourited (★), or deleted.
+- `Select` turns on checkboxes so several sessions can be merged into one.
+- Deleting a session, a single tab, a merge, or `Clear all` shows an **Undo** toast for a few seconds.
+
+## Settings
+
+Stored in `browser.storage.sync` (with a `storage.local` mirror, so settings follow you across devices and still work when sync is unavailable).
+
+| Setting                                  | Default     | Meaning                                                              |
+| ---------------------------------------- | ----------- | -------------------------------------------------------------------- |
+| Collect from                             | This window | Only the current window, or every window                             |
+| Collect pinned tabs                      | off         | Whether pinned tabs are recorded and closed                          |
+| Open history page after collecting       | on          | An already-open history tab is focused instead                       |
+| Sessions to keep                         | 50          | Oldest sessions beyond this limit are pruned (5–500)                 |
+| Remove repeated URLs from older sessions | off         | Off keeps every session intact; on moves a URL to the newest session |
+| Never collect                            | empty       | Domains (and their subdomains) that are never recorded or closed     |
+| Collect tabs idle for                    | 0 (off)     | Daily job that collects tabs not visited for N days                  |
+| Language                                 | browser     | `zh-*` browsers start in Chinese, everything else in English         |
+
+## Permissions
+
+- `storage` — settings and the session database
+- `tabs` — read, open, and close tabs
+- `contextMenus` — the right-click actions
+- `alarms` — the daily idle-tab job
+- `favicon` — site icons in the history list (`_favicon`)
 
 ## Internationalization
 
 UI strings ship in English and Simplified Chinese.
 
 - On first run the language follows the browser: `zh-*` starts in Chinese, everything else in English.
-- Once you pick a language in the popup it is stored in `settings.locale` and wins from then on — even if the browser language changes.
-- The history page listens to `storage.onChanged`, so switching the language in the popup updates an open history page immediately.
-- Manifest strings (name, description, toolbar tooltip) use `public/_locales/{en,zh_CN}/messages.json` with `default_locale: en`, so the browser localizes them on its own.
+- Picking a language in the popup or settings page stores it in `settings.locale` and wins from then on.
+- The history page listens to `storage.onChanged`, so switching the language updates an open page immediately.
+- Manifest strings (name, description, toolbar tooltip, menus) use `public/_locales/{en,zh_CN}/messages.json` with `default_locale: en`.
 
-Text lives in `i18n/messages/en.ts` (the source of truth for keys and types) and `i18n/messages/zh.ts`; `i18n/index.ts` handles lookup and `{name}` interpolation, `i18n/useI18n.ts` is the React hook. To add a language: create `i18n/messages/<code>.ts`, register it in `MESSAGES`, `LOCALES`, `LOCALE_LABELS` and `LOCALE_HTML_LANG`, and add `public/_locales/<code>/messages.json` if you want the manifest localized too.
+Text lives in `i18n/messages/en.ts` (the source of truth for keys and types) and `i18n/messages/zh.ts`; `i18n/index.ts` handles lookup and `{name}` interpolation, `i18n/useI18n.ts` is the React hook. To add a language: create `i18n/messages/<code>.ts`, register it in `MESSAGES`, `LOCALES`, `LOCALE_LABELS` and `LOCALE_HTML_LANG`, and add `public/_locales/<code>/messages.json` for the manifest strings.
 
 ## Development
 
@@ -51,7 +82,10 @@ pnpm dev            # Chrome dev mode
 pnpm dev:firefox    # Firefox dev mode
 pnpm build          # production build
 pnpm compile        # TypeScript type check
+pnpm test           # Vitest unit tests
 ```
+
+Layout: `entrypoints/{background,popup,closed-tabs,options}`, shared code in `utils/` (settings, tab collection, URL helpers) and `db/` (Dexie), UI text in `i18n/`.
 
 ## Code style
 
@@ -61,13 +95,17 @@ Linting with [oxlint](https://oxc.rs/docs/guide/usage/linter/), formatting with 
 pnpm lint           # check
 pnpm lint:fix       # auto-fix
 pnpm format         # format
-pnpm format:check   # verify (CI)
+pnpm format:check   # verify
 pnpm check          # lint + format:check + compile
 ```
 
 - Rules: `.oxlintrc.json` (correctness=error, suspicious/perf=warn; typescript/react/react-hooks/import/jsx-a11y/promise/unicorn enabled).
 - Formatting: `.oxfmtrc.json` (printWidth 100, single quotes, trailing commas `all`, LF).
 - Install the `oxc.oxc-vscode` VS Code extension for format-on-save (already configured in `.vscode/`).
+
+## CI
+
+`.github/workflows/ci.yml` runs `pnpm check`, `pnpm test`, `pnpm build` and `pnpm zip` on every push and pull request, and uploads the packaged extension as an artifact.
 
 Screenshots live in `docs/screenshots/{en,zh}/`.
 

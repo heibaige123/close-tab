@@ -5,5 +5,17 @@
   },
   "extDescription": {
     "message": "把打开的标签页记进历史后关闭，需要时随时还原整个会话。"
+  },
+  "menuCollectTab": {
+    "message": "仅收纳此标签页"
+  },
+  "menuCollectWindow": {
+    "message": "收纳当前窗口"
+  },
+  "menuMergeDuplicates": {
+    "message": "合并重复标签页"
+  },
+  "commandCollect": {
+    "message": "收纳标签页到历史"
   }
 }

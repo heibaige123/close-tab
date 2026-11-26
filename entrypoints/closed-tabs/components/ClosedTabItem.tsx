@@ -1,6 +1,7 @@
 import { memo } from 'react';
 import type { ClosedTab } from '@/db';
 import { useI18n } from '@/i18n/useI18n';
+import { TabFavicon } from './TabFavicon';
 
 type ClosedTabItemProps = {
   tab: ClosedTab;
@@ -20,6 +21,7 @@ export const ClosedTabItem = memo(function ClosedTabItem({ tab, onDelete }: Clos
           className="flex flex-1 items-baseline gap-0 min-w-0 text-left"
           title={tab.url}
         >
+          <TabFavicon url={tab.url} />
           {tab.title && (
             <span className="flex items-center min-w-0 max-w-1/2">
               <span className="tab-title" title={tab.title}>

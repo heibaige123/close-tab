@@ -11,9 +11,18 @@ export default defineConfig({
     default_locale: 'en',
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
-    permissions: ['storage', 'tabs', 'scripting'],
+    permissions: ['storage', 'tabs', 'contextMenus', 'alarms', 'favicon'],
     action: {
       default_title: '__MSG_extName__',
+    },
+    commands: {
+      'collect-tabs': {
+        suggested_key: {
+          default: 'Alt+Shift+X',
+          mac: 'Alt+Shift+X',
+        },
+        description: '__MSG_commandCollect__',
+      },
     },
   },
   outDir: 'output',
