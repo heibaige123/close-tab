@@ -1,26 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { HistorySession } from '@/db';
+import type { ClosedTab, FavoriteTab, HistorySession } from '@/db';
 import {
   deleteAllHistorySessions,
   deleteHistorySession,
-  getFavoriteSessions,
+  getFavoriteTabs,
   getHistorySessions,
   MAX_HISTORY_SESSIONS,
   mergeSessions,
-  replaceAllSessions,
-  toggleHistorySessionFavorite,
+  removeFavoriteTab,
+  replaceAllHistory,
+  toggleFavoriteTab,
   updateHistorySessionTabs,
   updateSessionTitle,
 } from '@/db';
 
-export type SessionsSnapshot = {
-  history: HistorySession[];
-  favorites: HistorySession[];
-};
-
 interface UseSessionsDataReturn {
   historyList: HistorySession[];
-  favoriteList: HistorySession[];
+  favoriteList: FavoriteTab[];
 
   // Data loading functions
   loadHistory: () => Promise<void>;
@@ -31,22 +27,25 @@ interface UseSessionsDataReturn {
   deleteSession: (sessionId: number | undefined) => Promise<void>;
   deleteTab: (sessionId: number | undefined, tabUrl: string) => Promise<void>;
   clearAllSessions: () => Promise<void>;
-  toggleFavorite: (sessionId: number | undefined) => Promise<void>;
+  /** 切换单个网址的收藏状态（历史页每一行） */
+  toggleTabFavorite: (tab: ClosedTab) => Promise<void>;
+  /** 在收藏页取消收藏 */
+  unfavorite: (url: string) => Promise<void>;
   renameSession: (sessionId: number | undefined, title: string) => Promise<void>;
-  mergeSelected: (table: 'history' | 'favorites', ids: number[]) => Promise<number | undefined>;
+  mergeSelected: (ids: number[]) => Promise<number | undefined>;
 
-  /** 当前两张表的快照（撤销用） */
-  takeSnapshot: () => SessionsSnapshot;
-  restoreSnapshot: (snapshot: SessionsSnapshot) => Promise<void>;
+  /** 当前历史表的快照（撤销用） */
+  takeSnapshot: () => HistorySession[];
+  restoreSnapshot: (snapshot: HistorySession[]) => Promise<void>;
 }
 
 /**
- * 管理会话数据的加载和操作
+ * 管理历史会话与网址收藏的加载和操作
  * 分离数据逻辑和UI逻辑
  */
 export function useSessionsData(): UseSessionsDataReturn {
   const [historyList, setHistoryList] = useState<HistorySession[]>([]);
-  const [favoriteList, setFavoriteList] = useState<HistorySession[]>([]);
+  const [favoriteList, setFavoriteList] = useState<FavoriteTab[]>([]);
 
   // 加载历史记录
   const loadHistory = useCallback(async () => {
@@ -58,10 +57,10 @@ export function useSessionsData(): UseSessionsDataReturn {
     }
   }, []);
 
-  // 加载收藏记录
+  // 加载网址收藏
   const loadFavorites = useCallback(async () => {
     try {
-      const list = await getFavoriteSessions();
+      const list = await getFavoriteTabs();
       setFavoriteList(list);
     } catch (error) {
       console.error('Failed to load favorites:', error);
@@ -93,33 +92,13 @@ export function useSessionsData(): UseSessionsDataReturn {
       if (!sessionId) return;
 
       let nextTabs: HistorySession['tabs'] | null = null;
-      let shouldDeleteSession = false;
 
-      // 同时更新两个列表
       setHistoryList((current) => {
         const session = current.find((item) => item.id === sessionId);
         if (!session) return current;
 
         nextTabs = session.tabs.filter((tab) => tab.url !== tabUrl);
-        if (!nextTabs.length) {
-          shouldDeleteSession = true;
-          return current.filter((item) => item.id !== sessionId);
-        }
-
-        return current.map((item) =>
-          item.id === sessionId ? { ...item, tabs: nextTabs ?? item.tabs } : item,
-        );
-      });
-
-      setFavoriteList((current) => {
-        const session = current.find((item) => item.id === sessionId);
-        if (!session) return current;
-
-        nextTabs = session.tabs.filter((tab) => tab.url !== tabUrl);
-        if (!nextTabs.length) {
-          shouldDeleteSession = true;
-          return current.filter((item) => item.id !== sessionId);
-        }
+        if (!nextTabs.length) return current.filter((item) => item.id !== sessionId);
 
         return current.map((item) =>
           item.id === sessionId ? { ...item, tabs: nextTabs ?? item.tabs } : item,
@@ -127,12 +106,13 @@ export function useSessionsData(): UseSessionsDataReturn {
       });
 
       if (!nextTabs) return;
+      const tabs: HistorySession['tabs'] = nextTabs;
 
       try {
-        if (shouldDeleteSession) {
+        if (!tabs.length) {
           await deleteHistorySession(sessionId);
         } else {
-          await updateHistorySessionTabs(sessionId, nextTabs);
+          await updateHistorySessionTabs(sessionId, tabs);
         }
       } catch (error) {
         console.error('Failed to delete tab:', error);
@@ -147,27 +127,35 @@ export function useSessionsData(): UseSessionsDataReturn {
     try {
       await deleteAllHistorySessions();
       setHistoryList([]);
-      setFavoriteList([]);
     } catch (error) {
       console.error('Failed to clear all sessions:', error);
     }
   }, []);
 
-  // 切换收藏状态
-  const toggleFavorite = useCallback(
-    async (sessionId: number | undefined) => {
-      if (!sessionId) return;
-
+  // 切换单个网址的收藏
+  const toggleTabFavorite = useCallback(
+    async (tab: ClosedTab) => {
       try {
-        const result = await toggleHistorySessionFavorite(sessionId);
-        if (result !== null) {
-          await reloadAll();
-        }
+        const result = await toggleFavoriteTab(tab);
+        if (result !== null) await loadFavorites();
       } catch (error) {
-        console.error('Failed to toggle favorite:', error);
+        console.error('Failed to toggle favorite tab:', error);
       }
     },
-    [reloadAll],
+    [loadFavorites],
+  );
+
+  // 取消收藏
+  const unfavorite = useCallback(
+    async (url: string) => {
+      try {
+        await removeFavoriteTab(url);
+        await loadFavorites();
+      } catch (error) {
+        console.error('Failed to remove favorite tab:', error);
+      }
+    },
+    [loadFavorites],
   );
 
   // 重命名会话
@@ -186,10 +174,10 @@ export function useSessionsData(): UseSessionsDataReturn {
 
   // 合并选中的会话
   const mergeSelected = useCallback(
-    async (table: 'history' | 'favorites', ids: number[]) => {
+    async (ids: number[]) => {
       if (ids.length < 2) return undefined;
       try {
-        const merged = await mergeSessions(table, ids);
+        const merged = await mergeSessions(ids);
         if (merged) await reloadAll();
         return merged?.id;
       } catch (error) {
@@ -200,14 +188,11 @@ export function useSessionsData(): UseSessionsDataReturn {
     [reloadAll],
   );
 
-  const takeSnapshot = useCallback(
-    (): SessionsSnapshot => ({ history: [...historyList], favorites: [...favoriteList] }),
-    [historyList, favoriteList],
-  );
+  const takeSnapshot = useCallback(() => [...historyList], [historyList]);
 
   const restoreSnapshot = useCallback(
-    async (snapshot: SessionsSnapshot) => {
-      await replaceAllSessions(snapshot.history, snapshot.favorites);
+    async (snapshot: HistorySession[]) => {
+      await replaceAllHistory(snapshot);
       await reloadAll();
     },
     [reloadAll],
@@ -227,7 +212,8 @@ export function useSessionsData(): UseSessionsDataReturn {
     deleteSession,
     deleteTab,
     clearAllSessions,
-    toggleFavorite,
+    toggleTabFavorite,
+    unfavorite,
     renameSession,
     mergeSelected,
     takeSnapshot,

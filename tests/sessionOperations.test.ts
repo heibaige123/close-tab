@@ -3,12 +3,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import {
+  addFavoriteTab,
   addHistorySession,
+  deleteAllHistorySessions,
   getHistorySessions,
   historyDb,
   mergeSessions,
   pruneHistorySessions,
-  replaceAllSessions,
+  replaceAllHistory,
   updateSessionTitle,
   type HistorySession,
 } from '@/db';
@@ -22,7 +24,7 @@ const session = (closedAt: number, urls: string[], title?: string): HistorySessi
 beforeEach(async () => {
   fakeBrowser.reset();
   await historyDb.sessions.clear();
-  await historyDb.favorites.clear();
+  await historyDb.favoriteTabs.clear();
 });
 
 describe('addHistorySession', () => {
@@ -73,7 +75,7 @@ describe('mergeSessions', () => {
     const first = await historyDb.sessions.add(session(10, ['https://a.com'], 'older'));
     const second = await historyDb.sessions.add(session(20, ['https://b.com', 'https://a.com']));
 
-    const merged = await mergeSessions('history', [first, second]);
+    const merged = await mergeSessions([first, second]);
 
     expect(merged?.tabs.map((tab) => tab.url)).toEqual(['https://a.com', 'https://b.com']);
     expect(merged?.closedAt).toBe(20);
@@ -86,19 +88,29 @@ describe('mergeSessions', () => {
 
   it('少于两个会话时不合并', async () => {
     const only = await historyDb.sessions.add(session(1, ['https://a.com']));
-    expect(await mergeSessions('history', [only])).toBeUndefined();
+    expect(await mergeSessions([only])).toBeUndefined();
   });
 });
 
-describe('replaceAllSessions', () => {
-  it('整体覆盖两张表并保留 id', async () => {
+describe('replaceAllHistory', () => {
+  it('整体覆盖历史表并保留 id', async () => {
     const history = [session(1, ['https://a.com']), session(2, ['https://b.com'])];
-    const favorites = [session(3, ['https://c.com'])];
 
-    await replaceAllSessions(history, favorites);
+    await replaceAllHistory(history);
 
     expect((await historyDb.sessions.toArray()).map((item) => item.closedAt)).toEqual([1, 2]);
-    expect((await historyDb.favorites.toArray()).map((item) => item.closedAt)).toEqual([3]);
+  });
+});
+
+describe('deleteAllHistorySessions', () => {
+  it('清空历史时保留网址收藏', async () => {
+    await addHistorySession(session(1, ['https://a.com']));
+    await addFavoriteTab({ url: 'https://a.com', title: 'a' });
+
+    await deleteAllHistorySessions();
+
+    expect(await historyDb.sessions.count()).toBe(0);
+    expect(await historyDb.favoriteTabs.count()).toBe(1);
   });
 });
 

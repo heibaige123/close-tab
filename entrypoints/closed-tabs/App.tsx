@@ -1,24 +1,25 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { HistorySession } from '@/db';
+import { Layers, Star } from 'lucide-react';
+import type { ClosedTab, FavoriteTab, HistorySession } from '@/db';
 import { useI18n } from '@/i18n/useI18n';
 import { getTabDomain } from '@/utils/url';
 import { useSessionsData } from './hooks/useSessionsData';
 import { useUndo } from './hooks/useUndo';
 import { VIEW_MESSAGES, type ViewMode } from './constants';
 import { EmptyState } from './components/EmptyState';
+import { FavoriteTabList } from './components/FavoriteTabList';
 import { PageHeader } from './components/PageHeader';
 import { SessionCard } from './components/SessionCard';
 import { SessionSearch } from './components/SessionSearch';
 import { SidebarNav } from './components/SidebarNav';
 import { Toast } from './components/Toast';
 import { Button } from './components/Button';
-import { Icon } from './components/Icon';
-import { describeDay, groupSessionsByDay } from './utils/dayGroups';
+import { describeDay, groupByDay } from './utils/dayGroups';
 import { THEME } from './themes';
 
 const MAX_DOMAIN_CHIPS = 8;
 
-const matchesQuery = (session: HistorySession, query: string): boolean => {
+const matchesSession = (session: HistorySession, query: string): boolean => {
   if (!query) return true;
   return (
     (session.title ?? '').toLowerCase().includes(query) ||
@@ -28,18 +29,19 @@ const matchesQuery = (session: HistorySession, query: string): boolean => {
   );
 };
 
-const containsDomain = (session: HistorySession, domain: string): boolean =>
-  session.tabs.some((tab) => getTabDomain(tab.url) === domain);
+const matchesFavorite = (item: FavoriteTab, query: string): boolean =>
+  !query || item.title.toLowerCase().includes(query) || item.url.toLowerCase().includes(query);
+
+const containsDomain = (urls: string[], domain: string): boolean =>
+  urls.some((url) => getTabDomain(url) === domain);
 
 /** 出现次数最多的前 N 个域名，用于筛选 chips */
-const topDomains = (sessions: HistorySession[]): string[] => {
+const topDomains = (urls: string[]): string[] => {
   const counts = new Map<string, number>();
-  for (const session of sessions) {
-    for (const tab of session.tabs) {
-      const domain = getTabDomain(tab.url);
-      if (!domain) continue;
-      counts.set(domain, (counts.get(domain) ?? 0) + 1);
-    }
+  for (const url of urls) {
+    const domain = getTabDomain(url);
+    if (!domain) continue;
+    counts.set(domain, (counts.get(domain) ?? 0) + 1);
   }
   return [...counts.entries()]
     .toSorted((a, b) => b[1] - a[1])
@@ -48,7 +50,7 @@ const topDomains = (sessions: HistorySession[]): string[] => {
 };
 
 /**
- * 主应用：搜索、按日期分组、多选合并、撤销删除
+ * 主应用：搜索、按日期分组、多选合并、撤销删除、逐条网址收藏
  */
 export default function App() {
   const { t, locale } = useI18n();
@@ -58,7 +60,8 @@ export default function App() {
     deleteSession,
     deleteTab,
     clearAllSessions,
-    toggleFavorite,
+    toggleTabFavorite,
+    unfavorite,
     renameSession,
     mergeSelected,
     takeSnapshot,
@@ -73,30 +76,67 @@ export default function App() {
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
 
   const messages = VIEW_MESSAGES[view];
-  const sourceList = view === 'history' ? historyList : favoriteList;
+  const isHistory = view === 'history';
+  const activeCount = isHistory ? historyList.length : favoriteList.length;
 
   useEffect(() => {
     document.title = t('app.name');
   }, [t]);
 
-  const searchedSessions = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return sourceList.filter((session) => matchesQuery(session, needle));
-  }, [sourceList, query]);
-
-  const domains = useMemo(() => topDomains(searchedSessions), [searchedSessions]);
+  const needle = query.trim().toLowerCase();
 
   const visibleSessions = useMemo(() => {
-    if (!domainFilter) return searchedSessions;
-    return searchedSessions.filter((session) => containsDomain(session, domainFilter));
-  }, [searchedSessions, domainFilter]);
+    const matched = historyList.filter((session) => matchesSession(session, needle));
+    return domainFilter
+      ? matched.filter((session) =>
+          containsDomain(
+            session.tabs.map((tab) => tab.url),
+            domainFilter,
+          ),
+        )
+      : matched;
+  }, [domainFilter, historyList, needle]);
 
-  const groups = useMemo(() => groupSessionsByDay(visibleSessions), [visibleSessions]);
-  const hasSessions = sourceList.length > 0;
-  const hasVisible = visibleSessions.length > 0;
-  const subtitle = hasSessions ? t(messages.subtitle) : t(messages.emptyDescription);
+  const visibleFavorites = useMemo(() => {
+    const matched = favoriteList.filter((item) => matchesFavorite(item, needle));
+    return domainFilter
+      ? matched.filter((item) => getTabDomain(item.url) === domainFilter)
+      : matched;
+  }, [domainFilter, favoriteList, needle]);
+
+  const domains = useMemo(
+    () =>
+      topDomains(
+        isHistory
+          ? visibleSessions.flatMap((session) => session.tabs.map((tab) => tab.url))
+          : visibleFavorites.map((item) => item.url),
+      ),
+    [isHistory, visibleFavorites, visibleSessions],
+  );
+
+  const sessionGroups = useMemo(
+    () => groupByDay(visibleSessions, (session) => session.closedAt),
+    [visibleSessions],
+  );
+  const favoriteGroups = useMemo(
+    () => groupByDay(visibleFavorites, (item) => item.favoritedAt),
+    [visibleFavorites],
+  );
+
+  const favoriteKeys = useMemo(() => new Set(favoriteList.map((item) => item.key)), [favoriteList]);
+
+  const hasItems = activeCount > 0;
+  const hasVisible = isHistory ? visibleSessions.length > 0 : visibleFavorites.length > 0;
+  const subtitle = hasItems ? t(messages.subtitle) : t(messages.emptyDescription);
+  const countLabel = (count: number) =>
+    count === 1 ? t(messages.badgeOne) : t(messages.badge, { count });
 
   const selectedCount = selectedIds.length;
+
+  const clearFilters = useCallback(() => {
+    setQuery('');
+    setDomainFilter(null);
+  }, []);
 
   const handleChangeView = useCallback((nextView: ViewMode) => {
     setView(nextView);
@@ -142,26 +182,23 @@ export default function App() {
     void runWithUndo(t('history.clearedAll'), clearAllSessions);
   }, [clearAllSessions, runWithUndo, t]);
 
+  const handleToggleTabFavorite = useCallback(
+    (tab: ClosedTab) => {
+      void toggleTabFavorite(tab);
+    },
+    [toggleTabFavorite],
+  );
+
   const handleMergeSelected = useCallback(async () => {
     if (selectedCount < 2) return;
     const snapshot = takeSnapshot();
-    const table = view === 'history' ? 'history' : 'favorites';
-    const mergedId = await mergeSelected(table, selectedIds);
+    const mergedId = await mergeSelected(selectedIds);
     if (mergedId === undefined) return;
 
     setSelectMode(false);
     setSelectedIds([]);
     scheduleUndo(t('history.merged', { count: selectedCount }), () => restoreSnapshot(snapshot));
-  }, [
-    mergeSelected,
-    restoreSnapshot,
-    scheduleUndo,
-    selectedCount,
-    selectedIds,
-    takeSnapshot,
-    t,
-    view,
-  ]);
+  }, [mergeSelected, restoreSnapshot, scheduleUndo, selectedCount, selectedIds, takeSnapshot, t]);
 
   const toggleSelectMode = useCallback(() => {
     setSelectMode((current) => !current);
@@ -171,34 +208,32 @@ export default function App() {
   return (
     <div className="app-shell">
       <div className="nuanyun-scene" aria-hidden="true" />
-      <SidebarNav view={view} count={sourceList.length} onChange={handleChangeView} />
+      <SidebarNav view={view} count={activeCount} onChange={handleChangeView} />
       <div className="app-content">
         <main className="main-wrap">
           <PageHeader
             title={t(messages.title)}
             subtitle={subtitle}
             actions={
-              hasSessions ? (
+              hasItems ? (
                 <div className="flex items-center gap-2">
-                  <span className="badge">
-                    {sourceList.length === 1
-                      ? t('history.badgeOne')
-                      : t('history.badge', { count: sourceList.length })}
-                  </span>
-                  <Button variant="secondary" onClick={toggleSelectMode}>
-                    {selectMode ? t('history.cancel') : t('history.select')}
-                  </Button>
-                  {view === 'history' ? (
-                    <Button variant="danger" onClick={handleClearAll}>
-                      {t('history.clearAll')}
-                    </Button>
+                  <span className="badge">{countLabel(activeCount)}</span>
+                  {isHistory ? (
+                    <>
+                      <Button variant="secondary" onClick={toggleSelectMode}>
+                        {selectMode ? t('history.cancel') : t('history.select')}
+                      </Button>
+                      <Button variant="danger" onClick={handleClearAll}>
+                        {t('history.clearAll')}
+                      </Button>
+                    </>
                   ) : null}
                 </div>
               ) : null
             }
           />
 
-          {hasSessions ? (
+          {hasItems ? (
             <div className="history-toolbar">
               <SessionSearch
                 query={query}
@@ -213,13 +248,13 @@ export default function App() {
                 }}
               />
 
-              {selectMode && selectedCount >= 2 ? (
+              {isHistory && selectMode && selectedCount >= 2 ? (
                 <div className="merge-bar">
                   <span className="merge-count">
                     {t('history.badge', { count: selectedCount })}
                   </span>
                   <Button variant="primary" onClick={handleMergeSelected}>
-                    <Icon name="layers" size={14} />
+                    <Layers size={14} strokeWidth={1.8} aria-hidden="true" />
                     {t('history.mergeSelected', { count: selectedCount })}
                   </Button>
                 </div>
@@ -229,59 +264,71 @@ export default function App() {
 
           {hasVisible ? (
             <div className="day-groups">
-              {groups.map((group, index) => (
-                <section
-                  key={group.key}
-                  className="day-group"
-                  style={{ animationDelay: `${Math.min(index, 6) * 40}ms` }}
-                >
-                  <h2 className="day-divider">
-                    <span>{describeDay(group.key, t, locale)}</span>
-                    <span className="day-count">
-                      {group.sessions.length === 1
-                        ? t('history.badgeOne')
-                        : t('history.badge', { count: group.sessions.length })}
-                    </span>
-                  </h2>
-                  <div className="space-y-4">
-                    {group.sessions.map((session) => (
-                      <SessionCard
-                        key={session.id ?? session.closedAt}
-                        session={session}
-                        onDeleteSession={handleDeleteSession}
-                        onDeleteTab={handleDeleteTab}
-                        onToggleFavorite={toggleFavorite}
-                        onRenameSession={renameSession}
-                        isFavorite={view === 'favorites'}
-                        showActions={view === 'history'}
-                        selectable={selectMode}
-                        selected={session.id !== undefined && selectedIds.includes(session.id)}
-                        onToggleSelect={handleToggleSelect}
-                      />
-                    ))}
-                  </div>
-                </section>
-              ))}
+              {isHistory
+                ? sessionGroups.map((group, index) => (
+                    <section
+                      key={group.key}
+                      className="day-group"
+                      style={{ animationDelay: `${Math.min(index, 6) * 40}ms` }}
+                    >
+                      <h2 className="day-divider">
+                        <span>{describeDay(group.key, t, locale)}</span>
+                        <span className="day-count">{countLabel(group.items.length)}</span>
+                      </h2>
+                      <div className="space-y-4">
+                        {group.items.map((session) => (
+                          <SessionCard
+                            key={session.id ?? session.closedAt}
+                            session={session}
+                            onDeleteSession={handleDeleteSession}
+                            onDeleteTab={handleDeleteTab}
+                            onToggleTabFavorite={handleToggleTabFavorite}
+                            onRenameSession={renameSession}
+                            favoriteKeys={favoriteKeys}
+                            selectable={selectMode}
+                            selected={session.id !== undefined && selectedIds.includes(session.id)}
+                            onToggleSelect={handleToggleSelect}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  ))
+                : favoriteGroups.map((group, index) => (
+                    <section
+                      key={group.key}
+                      className="day-group"
+                      style={{ animationDelay: `${Math.min(index, 6) * 40}ms` }}
+                    >
+                      <h2 className="day-divider">
+                        <span>{describeDay(group.key, t, locale)}</span>
+                        <span className="day-count">{countLabel(group.items.length)}</span>
+                      </h2>
+                      <div className="card-shell">
+                        <FavoriteTabList
+                          items={group.items}
+                          onRemove={(url) => void unfavorite(url)}
+                        />
+                      </div>
+                    </section>
+                  ))}
             </div>
-          ) : hasSessions ? (
+          ) : hasItems ? (
             <EmptyState
-              icon="search"
+              icon={isHistory ? undefined : Star}
               title={t('history.noResults')}
               description={t('history.noResultsHint')}
               action={
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    setQuery('');
-                    setDomainFilter(null);
-                  }}
-                >
+                <Button variant="secondary" onClick={clearFilters}>
                   {t('history.clearFilters')}
                 </Button>
               }
             />
           ) : (
-            <EmptyState title={t(messages.emptyTitle)} description={t(messages.emptyDescription)} />
+            <EmptyState
+              icon={isHistory ? undefined : Star}
+              title={t(messages.emptyTitle)}
+              description={t(messages.emptyDescription)}
+            />
           )}
 
           <p className="theme-footer-tip">{t(THEME.footerTipKey)}</p>

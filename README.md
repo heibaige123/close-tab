@@ -16,6 +16,10 @@ History page:
 
 ![History page](docs/screenshots/en/closed-tabs.png)
 
+Favorites page (star any single tab row to keep just that link):
+
+![Favorites page](docs/screenshots/en/favorites.png)
+
 Settings page (`chrome://extensions` → Details → Extension options, or the ⚙ entry in the sidebar):
 
 ![Settings page](docs/screenshots/en/options.jpg)
@@ -34,9 +38,16 @@ Settings page (`chrome://extensions` → Details → Extension options, or the �
 **History page**:
 
 - Search by title or URL, and filter with the domain chips.
-- Sessions are grouped by day; each one can be restored, opened in a **new window**, renamed (✎), favourited (★), or deleted.
+- Sessions are grouped by day; each one can be restored, opened in a **new window**, renamed (✎), or deleted.
+- Every tab row has its own ★ — save just that link instead of the whole session.
 - `Select` turns on checkboxes so several sessions can be merged into one.
-- Deleting a session, a single tab, a merge, or `Clear all` shows an **Undo** toast for a few seconds.
+- Deleting a session, a single tab, a merge, or `Clear history` shows an **Undo** toast for a few seconds.
+
+**Favorites page** (sidebar ★):
+
+- One row per saved link, grouped by the day you saved it.
+- Saved links are independent from history: pruning or clearing sessions keeps them, and starring a link never removes it from the session.
+- Click the ★ again to unsave.
 
 ## Settings
 

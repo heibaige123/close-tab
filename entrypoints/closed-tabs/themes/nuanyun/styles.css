@@ -577,24 +577,15 @@
   border-radius: var(--island-radius-md);
 }
 
-[data-theme="nuanyun"] .favorite-button-active {
+[data-theme="nuanyun"] .tab-star-active {
   background: var(--nav-active-bg);
-  border: 1px solid var(--nav-active-border);
+  border-color: var(--nav-active-border);
   color: var(--accent-ink);
-  box-shadow: var(--island-ring);
 }
 
-[data-theme="nuanyun"] .favorite-button-inactive {
-  background: var(--island-fill-nested);
-  border: 1px solid var(--island-border);
-  color: var(--ink-faint);
+[data-theme="nuanyun"] .tab-star:hover,
+[data-theme="nuanyun"] .tab-icon-action:hover {
   box-shadow: var(--island-ring);
-}
-
-[data-theme="nuanyun"] .favorite-button-inactive:hover {
-  background: var(--island-fill-raised);
-  border-color: var(--island-border-strong);
-  color: var(--accent-ink);
 }
 
 [data-theme="nuanyun"] .theme-footer-tip {

@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Icon } from './Icon';
+import { X } from 'lucide-react';
 
 type ToastProps = {
   message: string;
@@ -24,7 +24,7 @@ export const Toast = memo(function Toast({
         {actionLabel}
       </button>
       <button type="button" className="toast-close" aria-label={dismissLabel} onClick={onDismiss}>
-        <Icon name="close" size={14} />
+        <X size={14} strokeWidth={2} aria-hidden="true" />
       </button>
     </output>
   );

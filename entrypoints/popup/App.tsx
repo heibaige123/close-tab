@@ -9,7 +9,7 @@ import {
 } from '@/utils/messages';
 import { DEFAULT_SETTINGS, getSettings, updateSettings, type Settings } from '@/utils/settings';
 import { getClosedTabsUrl } from '@/utils/tabCollection';
-import { Icon } from '@/entrypoints/closed-tabs/components/Icon';
+import { History, Inbox, Layers, Loader2, Settings as SettingsIcon } from 'lucide-react';
 
 /**
  * 扩展图标 popup：语言切换 + 收纳开关 + 一键收纳 + 快捷入口
@@ -164,12 +164,12 @@ export default function App() {
         >
           {busy ? (
             <>
-              <Icon name="spinner" size={14} />
+              <Loader2 size={14} strokeWidth={1.8} className="icon-spin" aria-hidden="true" />
               {t('popup.collecting')}
             </>
           ) : (
             <>
-              <Icon name="inbox" size={15} />
+              <Inbox size={15} strokeWidth={1.8} aria-hidden="true" />
               {t('popup.collect')}
             </>
           )}
@@ -182,15 +182,15 @@ export default function App() {
 
         <div className="popup-links">
           <button type="button" className="popup-link" onClick={handleMergeDuplicates}>
-            <Icon name="layers" size={13} />
+            <Layers size={13} strokeWidth={1.8} aria-hidden="true" />
             {t('popup.mergeDuplicates')}
           </button>
           <button type="button" className="popup-link" onClick={() => openPage()}>
-            <Icon name="gear" size={13} />
+            <SettingsIcon size={13} strokeWidth={1.8} aria-hidden="true" />
             {t('popup.settings')}
           </button>
           <button type="button" className="popup-link" onClick={() => openPage(getClosedTabsUrl())}>
-            <Icon name="history" size={13} />
+            <History size={13} strokeWidth={1.8} aria-hidden="true" />
             {t('popup.openHistory')}
           </button>
         </div>

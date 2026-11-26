@@ -27,8 +27,8 @@
   .btn-primary,
   .btn-danger,
   .btn-secondary,
-  .favorite-button-active,
-  .favorite-button-inactive,
+  .tab-star,
+  .tab-icon-action,
   .tab-delete {
     transition-duration: 0.01ms;
   }

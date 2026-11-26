@@ -1,11 +1,24 @@
+import { Settings } from 'lucide-react';
 import { useI18n } from '@/i18n/useI18n';
 import { VIEW_ICONS, VIEW_MESSAGES, VIEW_ORDER, type ViewMode } from '../constants';
-import { Icon } from './Icon';
 
 interface SidebarNavProps {
   view: ViewMode;
   count: number;
   onChange: (view: ViewMode) => void;
+}
+
+/** 侧栏图标：收藏视图选中时用实心星 */
+function ViewIcon({ name, active }: { name: ViewMode; active: boolean }) {
+  const LucideIcon = VIEW_ICONS[name];
+  return (
+    <LucideIcon
+      size={18}
+      strokeWidth={1.7}
+      fill={name === 'favorites' && active ? 'currentColor' : 'none'}
+      aria-hidden="true"
+    />
+  );
 }
 
 export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
@@ -27,7 +40,7 @@ export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
               aria-current={isActive ? 'page' : undefined}
             >
               <span className="nav-item-icon">
-                <Icon name={VIEW_ICONS[key]} size={18} filled={isActive} />
+                <ViewIcon name={key} active={isActive} />
               </span>
               <span className="mt-1 text-label">{t(VIEW_MESSAGES[key].label)}</span>
             </button>
@@ -43,7 +56,7 @@ export function SidebarNav({ view, count, onChange }: SidebarNavProps) {
           onClick={() => void browser.runtime.openOptionsPage()}
         >
           <span className="nav-item-icon">
-            <Icon name="gear" size={18} />
+            <Settings size={18} strokeWidth={1.7} aria-hidden="true" />
           </span>
           <span className="mt-1 text-label">{t('nav.settings')}</span>
         </button>

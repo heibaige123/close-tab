@@ -4,7 +4,13 @@
  */
 
 // 导出所有功能
-export { historyDb, MAX_HISTORY_SESSIONS, type ClosedTab, type HistorySession } from './database';
+export {
+  historyDb,
+  MAX_HISTORY_SESSIONS,
+  type ClosedTab,
+  type FavoriteTab,
+  type HistorySession,
+} from './database';
 export { removeDuplicateUrlsFromHistory } from './deduplication';
 export {
   addHistorySession,
@@ -15,12 +21,13 @@ export {
   updateSessionTitle,
   mergeSessions,
   pruneHistorySessions,
-  replaceAllSessions,
+  replaceAllHistory,
   type AddHistorySessionOptions,
 } from './sessionOperations';
 export {
-  getFavoriteSessions,
-  addToFavorite,
-  removeFromFavorite,
-  toggleHistorySessionFavorite,
+  addFavoriteTab,
+  favoriteKey,
+  getFavoriteTabs,
+  removeFavoriteTab,
+  toggleFavoriteTab,
 } from './favoriteOperations';

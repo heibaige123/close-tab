@@ -65,24 +65,14 @@ export async function getHistorySessions(limit = MAX_HISTORY_SESSIONS): Promise<
  * @param sessionId 会话ID
  */
 export async function deleteHistorySession(sessionId: number): Promise<void> {
-  const inHistory = await historyDb.sessions.get(sessionId);
-  if (inHistory) {
-    await historyDb.sessions.delete(sessionId);
-    return;
-  }
-
-  const inFavorite = await historyDb.favorites.get(sessionId);
-  if (inFavorite) {
-    await historyDb.favorites.delete(sessionId);
-  }
+  await historyDb.sessions.delete(sessionId);
 }
 
 /**
- * 删除所有历史会话和收藏
+ * 删除所有历史会话（收藏的网址独立存在，不受影响）
  */
 export async function deleteAllHistorySessions(): Promise<void> {
   await historyDb.sessions.clear();
-  await historyDb.favorites.clear();
 }
 
 /**
@@ -99,16 +89,7 @@ export async function updateHistorySessionTabs(
     return;
   }
 
-  const inHistory = await historyDb.sessions.get(sessionId);
-  if (inHistory) {
-    await historyDb.sessions.update(sessionId, { tabs });
-    return;
-  }
-
-  const inFavorite = await historyDb.favorites.get(sessionId);
-  if (inFavorite) {
-    await historyDb.favorites.update(sessionId, { tabs });
-  }
+  await historyDb.sessions.update(sessionId, { tabs });
 }
 
 /**
@@ -120,29 +101,17 @@ export async function updateSessionTitle(sessionId: number, title: string): Prom
   const trimmed = title.trim();
   const patch = { title: trimmed || undefined };
 
-  const inHistory = await historyDb.sessions.get(sessionId);
-  if (inHistory) {
-    await historyDb.sessions.update(sessionId, patch);
-    return;
-  }
-
-  const inFavorite = await historyDb.favorites.get(sessionId);
-  if (inFavorite) {
-    await historyDb.favorites.update(sessionId, patch);
-  }
+  await historyDb.sessions.update(sessionId, patch);
 }
 
 /**
  * 合并多个会话：标签页取并集（按 URL 去重），时间取最新
  * @returns 合并后的新会话
  */
-export async function mergeSessions(
-  table: 'history' | 'favorites',
-  ids: number[],
-): Promise<HistorySession | undefined> {
+export async function mergeSessions(ids: number[]): Promise<HistorySession | undefined> {
   if (ids.length < 2) return undefined;
 
-  const target = table === 'history' ? historyDb.sessions : historyDb.favorites;
+  const target = historyDb.sessions;
   const sessions = (await target.bulkGet(ids)).filter(
     (session): session is HistorySession => session !== undefined,
   );
@@ -165,16 +134,11 @@ export async function mergeSessions(
 }
 
 /**
- * 用给定快照整体覆盖两张表（撤销「删除/清空/合并」时用）
+ * 用给定快照整体覆盖历史表（撤销「删除/清空/合并」时用）
  */
-export async function replaceAllSessions(
-  history: HistorySession[],
-  favorites: HistorySession[],
-): Promise<void> {
-  await historyDb.transaction('rw', historyDb.sessions, historyDb.favorites, async () => {
+export async function replaceAllHistory(history: HistorySession[]): Promise<void> {
+  await historyDb.transaction('rw', historyDb.sessions, async () => {
     await historyDb.sessions.clear();
-    await historyDb.favorites.clear();
     if (history.length) await historyDb.sessions.bulkPut(history);
-    if (favorites.length) await historyDb.favorites.bulkPut(favorites);
   });
 }

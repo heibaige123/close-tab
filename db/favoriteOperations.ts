@@ -1,71 +1,78 @@
-import { historyDb, type HistorySession } from './database';
+import { normalizeUrl } from '@/utils/url';
+import { historyDb, type ClosedTab, type FavoriteTab } from './database';
 
-/**
- * 获取所有收藏的会话
- * @returns 收藏会话数组
- */
-export async function getFavoriteSessions(): Promise<HistorySession[]> {
-  return historyDb.favorites.orderBy('closedAt').reverse().toArray();
+/** 收藏主键：归一化 URL，保证同一页面的不同写法只算一条 */
+export function favoriteKey(url: string): string {
+  return normalizeUrl(url);
 }
 
 /**
- * 将会话收藏（从历史表移到收藏表）
- * @param sessionId 会话ID
- * @returns 成功返回true
+ * 获取所有收藏的网址，最近收藏的在前
  */
-export async function addToFavorite(sessionId: number): Promise<boolean> {
-  try {
-    const historySession = await historyDb.sessions.get(sessionId);
-    if (!historySession) {
-      console.error('Session not found in history:', sessionId);
-      return false;
-    }
+export async function getFavoriteTabs(): Promise<FavoriteTab[]> {
+  return historyDb.favoriteTabs.orderBy('favoritedAt').reverse().toArray();
+}
 
-    await historyDb.favorites.add(historySession);
-    await historyDb.sessions.delete(sessionId);
+/**
+ * 收藏一个标签页
+ * @param tab 标签页（url + title）
+ * @returns 是否写入成功
+ */
+export async function addFavoriteTab(tab: ClosedTab): Promise<boolean> {
+  const key = favoriteKey(tab.url);
+  if (!key) return false;
+
+  try {
+    const existing = await historyDb.favoriteTabs.get(key);
+    if (existing) return true;
+
+    await historyDb.favoriteTabs.put({
+      key,
+      url: tab.url,
+      title: tab.title,
+      favoritedAt: Date.now(),
+    });
     return true;
   } catch (error) {
-    console.error('Error adding to favorite:', error);
+    console.error('Error adding favorite tab:', error);
     return false;
   }
 }
 
 /**
- * 取消收藏（直接删除，不移到历史表）
- * @param sessionId 会话ID
- * @returns 成功返回true
+ * 取消收藏某个网址
+ * @param url 标签页 URL（任意写法，内部会归一化）
  */
-export async function removeFromFavorite(sessionId: number): Promise<boolean> {
+export async function removeFavoriteTab(url: string): Promise<boolean> {
+  const key = favoriteKey(url);
+  if (!key) return false;
+
   try {
-    const exists = await historyDb.favorites.get(sessionId);
-    if (!exists) {
-      console.error('Session not found in favorites:', sessionId);
-      return false;
-    }
-    await historyDb.favorites.delete(sessionId);
+    await historyDb.favoriteTabs.delete(key);
     return true;
   } catch (error) {
-    console.error('Error removing from favorite:', error);
+    console.error('Error removing favorite tab:', error);
     return false;
   }
 }
 
 /**
- * 切换收藏状态
- * @param sessionId 会话ID
- * @returns 切换后的收藏状态，null表示操作失败
+ * 切换某个标签页的收藏状态
+ * @returns 切换后的状态，null 表示操作失败
  */
-export async function toggleHistorySessionFavorite(sessionId: number): Promise<boolean | null> {
-  const historySession = await historyDb.sessions.get(sessionId);
-  if (historySession) {
-    return (await addToFavorite(sessionId)) ? true : null;
-  }
+export async function toggleFavoriteTab(tab: ClosedTab): Promise<boolean | null> {
+  const key = favoriteKey(tab.url);
+  if (!key) return null;
 
-  const favoriteSession = await historyDb.favorites.get(sessionId);
-  if (favoriteSession) {
-    return (await removeFromFavorite(sessionId)) ? false : null;
+  try {
+    const existing = await historyDb.favoriteTabs.get(key);
+    if (existing) {
+      await historyDb.favoriteTabs.delete(key);
+      return false;
+    }
+    return (await addFavoriteTab(tab)) ? true : null;
+  } catch (error) {
+    console.error('Error toggling favorite tab:', error);
+    return null;
   }
-
-  console.error('Session not found:', sessionId);
-  return null;
 }

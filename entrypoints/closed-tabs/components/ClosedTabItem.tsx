@@ -1,15 +1,25 @@
 import { memo } from 'react';
+import { Star } from 'lucide-react';
 import type { ClosedTab } from '@/db';
 import { useI18n } from '@/i18n/useI18n';
 import { TabFavicon } from './TabFavicon';
 
 type ClosedTabItemProps = {
   tab: ClosedTab;
+  /** 该网址是否已收藏 */
+  isFavorite?: boolean;
+  onToggleFavorite?: () => void;
   onDelete?: () => void;
 };
 
-export const ClosedTabItem = memo(function ClosedTabItem({ tab, onDelete }: ClosedTabItemProps) {
+export const ClosedTabItem = memo(function ClosedTabItem({
+  tab,
+  isFavorite = false,
+  onToggleFavorite,
+  onDelete,
+}: ClosedTabItemProps) {
   const { t } = useI18n();
+  const favoriteLabel = isFavorite ? t('favorite.remove') : t('favorite.add');
 
   return (
     <li className="min-w-0">
@@ -39,6 +49,23 @@ export const ClosedTabItem = memo(function ClosedTabItem({ tab, onDelete }: Clos
             {tab.url}
           </span>
         </a>
+        {onToggleFavorite && (
+          <button
+            type="button"
+            onClick={onToggleFavorite}
+            className={`tab-star ${isFavorite ? 'tab-star-active' : ''}`}
+            aria-pressed={isFavorite}
+            aria-label={favoriteLabel}
+            title={favoriteLabel}
+          >
+            <Star
+              size={14}
+              strokeWidth={1.8}
+              fill={isFavorite ? 'currentColor' : 'none'}
+              aria-hidden="true"
+            />
+          </button>
+        )}
         {onDelete && (
           <button type="button" onClick={onDelete} className="tab-delete">
             {t('tab.remove')}

@@ -51,7 +51,7 @@ beforeEach(async () => {
   fakeBrowser.reset();
   vi.restoreAllMocks();
   await historyDb.sessions.clear();
-  await historyDb.favorites.clear();
+  await historyDb.favoriteTabs.clear();
   await saveSettings(DEFAULT_SETTINGS);
 });
 

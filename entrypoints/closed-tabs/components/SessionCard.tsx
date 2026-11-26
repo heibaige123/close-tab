@@ -1,20 +1,20 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
-import type { HistorySession } from '@/db';
+import { ArrowRight, ExternalLink, Pencil, Trash2 } from 'lucide-react';
+import { favoriteKey, type ClosedTab, type HistorySession } from '@/db';
 import { useI18n } from '@/i18n/useI18n';
 import { groupTabsByDomain } from '@/utils/tabUtils';
 import { formatTime } from '../utils/formatTime';
 import { Button } from './Button';
-import { FavoriteButton } from './FavoriteButton';
 import { ClosedTabItem } from './ClosedTabItem';
-import { Icon } from './Icon';
 
 type SessionCardProps = {
   session: HistorySession;
   onDeleteSession: (sessionId: number | undefined) => void;
   onDeleteTab: (sessionId: number | undefined, tabUrl: string) => void;
-  onToggleFavorite: (sessionId: number | undefined) => void;
+  onToggleTabFavorite: (tab: ClosedTab) => void;
   onRenameSession: (sessionId: number | undefined, title: string) => void;
-  isFavorite?: boolean;
+  /** 已收藏网址的归一化 key 集合 */
+  favoriteKeys: Set<string>;
   showActions?: boolean;
   selectable?: boolean;
   selected?: boolean;
@@ -30,9 +30,9 @@ export const SessionCard = memo(function SessionCard({
   session,
   onDeleteSession,
   onDeleteTab,
-  onToggleFavorite,
+  onToggleTabFavorite,
   onRenameSession,
-  isFavorite = false,
+  favoriteKeys,
   showActions = true,
   selectable = false,
   selected = false,
@@ -69,10 +69,6 @@ export const SessionCard = memo(function SessionCard({
   const handleRemoveSession = useCallback(() => {
     onDeleteSession(session.id);
   }, [onDeleteSession, session.id]);
-
-  const handleToggleFavorite = useCallback(() => {
-    onToggleFavorite(session.id);
-  }, [onToggleFavorite, session.id]);
 
   const commitRename = useCallback(() => {
     setRenaming(false);
@@ -127,23 +123,22 @@ export const SessionCard = memo(function SessionCard({
           aria-label={t('session.rename')}
           onClick={() => setRenaming(true)}
         >
-          <Icon name="pencil" size={15} />
+          <Pencil size={15} strokeWidth={1.7} aria-hidden="true" />
         </button>
-        <FavoriteButton isFavorite={isFavorite} onToggle={handleToggleFavorite} />
       </div>
 
       <div className="session-actions">
         <Button variant="primary" onClick={handleOpenAll}>
-          <Icon name="arrowRight" size={14} />
+          <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" />
           {t('session.restoreAll')}
         </Button>
         <Button variant="ghost" onClick={handleOpenInNewWindow}>
-          <Icon name="external" size={14} />
+          <ExternalLink size={14} strokeWidth={1.8} aria-hidden="true" />
           {t('session.restoreInNewWindow')}
         </Button>
         {showActions && (
           <Button variant="ghostDanger" className="session-delete" onClick={handleRemoveSession}>
-            <Icon name="trash" size={14} />
+            <Trash2 size={14} strokeWidth={1.8} aria-hidden="true" />
             {t('session.deleteSession')}
           </Button>
         )}
@@ -162,6 +157,8 @@ export const SessionCard = memo(function SessionCard({
                 <ClosedTabItem
                   key={`${tab.url}-${index}`}
                   tab={tab}
+                  isFavorite={favoriteKeys.has(favoriteKey(tab.url))}
+                  onToggleFavorite={() => onToggleTabFavorite(tab)}
                   onDelete={showActions ? () => onDeleteTab(session.id, tab.url) : undefined}
                 />
               ))}

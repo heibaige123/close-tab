@@ -450,44 +450,64 @@
     transform: scale(0.98);
   }
 
-  .favorite-button-active {
-    @apply inline-flex justify-center items-center border w-8 h-8 text-xs transition;
-    border-radius: var(--radius-pill);
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--warn-soft), white 22%),
-      var(--warn-soft)
-    );
-    border-color: color-mix(in srgb, var(--warn), transparent 55%);
-    color: var(--warn-ink);
-  }
-
-  .favorite-button-active:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn), transparent 72%);
-  }
-
-  .favorite-button-inactive {
-    @apply inline-flex justify-center items-center border w-8 h-8 text-xs transition;
-    border-radius: var(--radius-pill);
-    background: var(--panel-strong);
-    border-color: var(--line-soft);
+  /* 每个标签页行尾的收藏星标 */
+  .tab-star,
+  .tab-icon-action {
+    @apply flex-none inline-flex justify-center items-center border border-transparent transition;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: calc(var(--radius-btn) - 0.125rem);
     color: var(--ink-faint);
   }
 
-  .favorite-button-inactive:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--line-strong);
-  }
-
-  .favorite-button-inactive:hover {
+  .tab-star:hover {
+    background: var(--warn-soft);
+    border-color: color-mix(in srgb, var(--warn), transparent 76%);
     color: var(--warn-ink);
-    border-color: color-mix(in srgb, var(--warn), transparent 72%);
   }
 
-  .favorite-button-active:active,
-  .favorite-button-inactive:active {
-    transform: scale(0.96);
+  .tab-icon-action:hover {
+    background: var(--line-soft);
+    color: var(--ink-soft);
+  }
+
+  .tab-star:focus-visible,
+  .tab-icon-action:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--warn), transparent 68%);
+  }
+
+  .tab-star:active,
+  .tab-icon-action:active {
+    transform: scale(0.94);
+  }
+
+  .tab-star-active {
+    color: var(--accent-ink);
+  }
+
+  .tab-star-active:hover {
+    color: var(--accent-ink);
+  }
+
+  /* 收藏列表 */
+  .favorite-list {
+    @apply space-y-1;
+  }
+
+  .favorite-list > li + li {
+    border-top: 1px dashed color-mix(in srgb, var(--line-soft), transparent 35%);
+    padding-top: 0.125rem;
+  }
+
+  .favorite-list .tab-row {
+    padding: 0.3rem 0.5rem;
+  }
+
+  .favorite-time {
+    @apply flex-none text-xs;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
   }
 
   .badge {

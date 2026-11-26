@@ -1,14 +1,14 @@
+import { History, Star, type LucideIcon } from 'lucide-react';
 import type { MessageKey } from '@/i18n';
-import type { IconName } from './components/Icon';
 
 export type ViewMode = 'history' | 'favorites';
 
 export const VIEW_ORDER: ViewMode[] = ['history', 'favorites'];
 
-/** 侧栏图标（矢量，不用字体符号） */
-export const VIEW_ICONS: Record<ViewMode, IconName> = {
-  history: 'history',
-  favorites: 'star',
+/** 侧栏图标（lucide） */
+export const VIEW_ICONS: Record<ViewMode, LucideIcon> = {
+  history: History,
+  favorites: Star,
 };
 
 type ViewMessages = {
@@ -17,6 +17,8 @@ type ViewMessages = {
   subtitle: MessageKey;
   emptyTitle: MessageKey;
   emptyDescription: MessageKey;
+  badge: MessageKey;
+  badgeOne: MessageKey;
 };
 
 /** 视图文案的 i18n key 映射 */
@@ -27,6 +29,8 @@ export const VIEW_MESSAGES: Record<ViewMode, ViewMessages> = {
     subtitle: 'view.history.subtitle',
     emptyTitle: 'view.history.emptyTitle',
     emptyDescription: 'view.history.emptyDescription',
+    badge: 'history.badge',
+    badgeOne: 'history.badgeOne',
   },
   favorites: {
     label: 'view.favorites.label',
@@ -34,5 +38,7 @@ export const VIEW_MESSAGES: Record<ViewMode, ViewMessages> = {
     subtitle: 'view.favorites.subtitle',
     emptyTitle: 'view.favorites.emptyTitle',
     emptyDescription: 'view.favorites.emptyDescription',
+    badge: 'favorites.badge',
+    badgeOne: 'favorites.badgeOne',
   },
 };

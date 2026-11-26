@@ -1,9 +1,7 @@
-import type { HistorySession } from '@/db';
-
-export type DayGroup = {
+export type DayBucket<T> = {
   /** 排序键：当天 00:00 的时间戳 */
   key: number;
-  sessions: HistorySession[];
+  items: T[];
 };
 
 const startOfDay = (timestamp: number): number => {
@@ -13,24 +11,24 @@ const startOfDay = (timestamp: number): number => {
 };
 
 /**
- * 按「自然日」把会话分组，组内保持传入顺序（通常是新→旧）
+ * 按「自然日」分组，组内保持传入顺序（通常是新→旧）
  */
-export function groupSessionsByDay(sessions: HistorySession[]): DayGroup[] {
-  const groups = new Map<number, HistorySession[]>();
+export function groupByDay<T>(items: T[], getTime: (item: T) => number): DayBucket<T>[] {
+  const groups = new Map<number, T[]>();
 
-  for (const session of sessions) {
-    const key = startOfDay(session.closedAt);
+  for (const item of items) {
+    const key = startOfDay(getTime(item));
     const existing = groups.get(key);
     if (existing) {
-      existing.push(session);
+      existing.push(item);
     } else {
-      groups.set(key, [session]);
+      groups.set(key, [item]);
     }
   }
 
   return [...groups.entries()]
     .toSorted((a, b) => b[0] - a[0])
-    .map(([key, items]) => ({ key, sessions: items }));
+    .map(([key, groupItems]) => ({ key, items: groupItems }));
 }
 
 /** 分组标题：今天 / 昨天 / 具体日期 */
