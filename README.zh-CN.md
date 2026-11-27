@@ -75,6 +75,12 @@ WXT + React + Dexie + Tailwind 写的浏览器扩展：把打开的标签页记�
 - `alarms` —— 每日闲置标签页清理
 - `favicon` —— 历史列表里的站点图标（`_favicon`；仅 Chromium，Firefox 构建不声明这条权限，图标退化成小圆点）
 
+## 隐私
+
+标签历史只存在你自己的设备上，不上传、不需要账号、没有统计、没有服务器。设置走浏览器自带的同步服务，所以能跟着你换设备。
+
+历史页的界面字体会向 Google Fonts 请求一次——这是本扩展唯一的对外请求，不携带任何标签数据。完整说明（包括数据怎么删、每个权限为什么需要）：**[隐私政策](https://heibaige123.github.io/close-tab/privacy.html)**（正文源文件：[`docs/privacy.md`](docs/privacy.md)）。
+
 ## 国际化
 
 界面文案支持英文与简体中文。

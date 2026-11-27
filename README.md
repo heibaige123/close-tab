@@ -75,6 +75,16 @@ Stored in `browser.storage.sync` (with a `storage.local` mirror, so settings fol
 - `alarms` — the daily idle-tab job
 - `favicon` — site icons in the history list (`_favicon`, Chromium only; the Firefox build does not request it and falls back to a plain dot)
 
+## Privacy
+
+Your tab history is stored on your device and never uploaded: no account, no analytics, no server.
+Settings use the browser's own sync service so they follow you between devices.
+
+The history page loads its UI typeface from Google Fonts — the only outbound request the extension
+makes, and it carries no tab data. Full details, including the data-deletion story and why each
+permission exists: **[privacy policy](https://heibaige123.github.io/close-tab/privacy.html)**
+(source: [`docs/privacy.md`](docs/privacy.md)).
+
 ## Internationalization
 
 UI strings ship in English and Simplified Chinese.

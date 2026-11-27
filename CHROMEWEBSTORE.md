@@ -82,13 +82,13 @@ English
 
 <!-- 每一项都要能对上真实代码。Dashboard 逐项填写，不能写"needed for the extension to work"。 -->
 
-| Permission     | Type        | Justification                                                                                                                                                                                                                                                                |
-| -------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `storage`      | permissions | Stores your settings (collection scope, keep limit, blocked domains, language) and the history of sessions you collected. Settings use the browser's synced storage; the tab history stays in local storage on this device.                                                  |
-| `tabs`         | permissions | Reads the title and address of the tabs you choose to collect — that is exactly what a restored session shows. It also closes those tabs and reopens them on restore. Without this permission the browser hides tab addresses and the feature cannot work.                   |
-| `contextMenus` | permissions | Adds the right-click entries "Collect this tab", "Collect this window" and "Merge duplicate tabs" on pages and on the toolbar icon.                                                                                                                                          |
-| `alarms`       | permissions | Runs the optional daily job that collects tabs you have not visited for N days, and clears the toolbar count after a context-menu action. Only scheduled while that option is enabled.                                                                                       |
-| `favicon`      | permissions | Draws each site's own icon next to its title in the history list, so a list of links stays scannable. Icons come from the browser's local favicon cache; no network request is made by the extension. Chromium only — this permission is not requested in the Firefox build. |
+| Permission     | Type        | Justification                                                                                                                                                                                                                                              |
+| -------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `storage`      | permissions | Stores your settings (collection scope, keep limit, blocked domains, language) and the history of sessions you collected. Settings use the browser's synced storage; the tab history stays in local storage on this device.                                |
+| `tabs`         | permissions | Reads the title and address of the tabs you choose to collect — that is exactly what a restored session shows. It also closes those tabs and reopens them on restore. Without this permission the browser hides tab addresses and the feature cannot work. |
+| `contextMenus` | permissions | Adds the right-click entries "Collect this tab", "Collect this window" and "Merge duplicate tabs" on pages and on the toolbar icon.                                                                                                                        |
+| `alarms`       | permissions | Runs the optional daily job that collects tabs you have not visited for N days, and clears the toolbar count after a context-menu action. Only scheduled while that option is enabled.                                                                     |
+| `favicon`      | permissions | Draws each site's own icon next to its title in the history list, so a list of links stays scannable. Icons come from the browser's local favicon cache. Chromium only — this permission is not requested in the Firefox build.                            |
 
 No `host_permissions` are requested: the extension never reads or modifies page content.
 
@@ -101,8 +101,11 @@ No `host_permissions` are requested: the extension never reads or modifies page 
 <!-- CWS 把 "collect" 定义为"传输到设备之外"。本扩展没有任何网络请求，因此选 No。
      但必须在下方明确说明本地存储了什么，避免审核认为声明与行为不符。 -->
 
-The extension transmits nothing off the device. There is no analytics, no telemetry, no remote
-logging and no server component.
+No data about you is collected: there is no analytics, no telemetry, no remote logging, and no
+server operated by this extension. Your tab history is never uploaded.
+
+One third-party request does exist and is disclosed below and in the privacy policy: the history
+page loads its typeface from Google Fonts.
 
 What it stores **locally** and why:
 
@@ -112,6 +115,15 @@ What it stores **locally** and why:
 | Links you starred                                                  | IndexedDB on this device | The Favorites list                                | No                                                               |
 | Settings (scope, keep limit, blocked domains, idle days, language) | Browser synced storage   | So your preferences follow you between devices    | Synced by the browser vendor's own sync, never by this extension |
 
+**Third-party request (disclosed, not data collection):**
+
+| Request                                               | Destination                                 | What it reveals                                       | What it does not carry                                                                                |
+| ----------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Typeface stylesheet + font files for the history page | `fonts.googleapis.com`, `fonts.gstatic.com` | The IP address and user agent any web request carries | No tab data, no identifiers, no cookies set by the extension, no query parameters describing the user |
+
+- If that request fails (offline, blocked, or blocked by policy) the interface falls back to system
+  fonts and every feature keeps working.
+- The popup and the settings page load nothing remotely.
 - Clearing history or favorites in the extension deletes those records immediately.
 - Uninstalling removes all local data.
 - Blocked domains are honoured before anything is recorded: sites listed there are never saved.
@@ -124,26 +136,14 @@ What it stores **locally** and why:
 
 ## Privacy Policy
 
-**Privacy Policy URL** [REQUIRED — 待补]
+**Privacy Policy URL** [REQUIRED]
 
-<!-- 需要你自己把声明挂到一个公开可访问的地址（GitHub Pages / 仓库里的 PRIVACY.md 页面都可以）。
-     商店审核会比对这里的 URL 与数据使用表单；地址 404 会直接拒。 -->
+<https://heibaige123.github.io/close-tab/privacy.html>
 
-Draft policy text (ready to host as-is):
-
-> **Closed tabs — Privacy Policy**
->
-> Closed tabs stores the titles and addresses of tabs you choose to collect in your browser's local
-> database on your own device. It stores your preferences in your browser's synced settings storage
-> so they can follow you between devices through your browser vendor's sync service.
->
-> The extension does not operate a server. It does not collect, transmit, sell or share any data. It
-> contains no analytics or tracking of any kind. It does not read the content of the pages you visit.
->
-> Clearing history or favorites inside the extension deletes those records. Uninstalling the
-> extension removes all data it stored.
->
-> Questions: https://github.com/heibaige123/close-tab/issues
+<!-- 政策正文已入库：docs/privacy.md（唯一来源，别再往这里抄第二份）。
+     上线只差一步：GitHub 仓库 Settings → Pages → Source = "Deploy from a branch" →
+     Branch = main, Folder = /docs。开启后上面的地址即生效（首次部署约 1 分钟）。
+     提交前务必打开该 URL 确认不是 404 —— 商店会比对这里的地址与数据使用表单。 -->
 
 ## Distribution
 
@@ -186,8 +186,11 @@ https://github.com/heibaige123/close-tab
   bottom-right prompt. It pauses while a keyboard user is focused inside it. Reviewers may ask why
   "Clear history" has no confirmation dialog — the answer is the second-click confirmation plus the
   Undo window.
-- **No network access at all**: if a reviewer inspects traffic, they will find none. That is by
-  design and is also the reason the privacy disclosure is "no data collected".
+- **One third-party request**: the history page loads its typeface from Google Fonts. It is declared
+  in the privacy policy and in the data-use notes above. A reviewer inspecting traffic will see
+  exactly one outbound request pair (stylesheet + font files) and nothing else. Self-hosting the
+  typeface would remove it entirely; it is a known follow-up, not a hidden behaviour.
+- **No other network access**: no fetch calls, no XHR, no beacons, no analytics endpoint.
 - **Very large histories**: the history list is capped by the "Sessions to keep" setting
   (default 50, max 500); older sessions are pruned automatically.
 

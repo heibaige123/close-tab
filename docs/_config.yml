@@ -1,0 +1,6 @@
+# GitHub Pages：本目录（main 分支 /docs）作为发布源
+# 仓库 Settings → Pages → Source: Deploy from a branch → main / docs
+# 发布后地址：https://heibaige123.github.io/close-tab/privacy.html
+title: Closed tabs
+description: Privacy policy and release info for the Closed tabs browser extension
+theme: jekyll-theme-minimal
