@@ -22,7 +22,7 @@ WXT + React + Dexie + Tailwind 写的浏览器扩展：把打开的标签页记�
 
 设置页（`chrome://extensions` → 详细信息 → 扩展程序选项，或侧栏里的 ⚙）：
 
-![设置页](docs/screenshots/zh/options.jpg)
+![设置页](docs/screenshots/zh/options.png)
 
 ## 使用
 
@@ -156,7 +156,7 @@ git commit -m "fix(db): 清空历史时保留收藏的网址"
 
 `.github/workflows/ci.yml` 在每次 push / PR 跑 `pnpm check`、`pnpm test`、`pnpm build`、`pnpm zip`，并把打包好的扩展作为 artifact 上传。
 
-截图放在 `docs/screenshots/{en,zh}/`。
+截图放在 `docs/screenshots/{en,zh}/`。它们是自动生成的，不是手截的：`pnpm build && pnpm shots` 会起一个临时 Chromium profile、加载构建产物、灌入固定演示数据，输出 1280×800 的页面图与 640×576 的 popup 图。演示数据写在脚本里，不涉及任何真实浏览记录。
 
 ## 许可证
 

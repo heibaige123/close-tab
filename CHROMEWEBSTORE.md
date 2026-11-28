@@ -53,30 +53,28 @@ English
 
 ## Graphics & Assets
 
-| Asset                          | Dimensions          | Status          | Filename                              |
-| ------------------------------ | ------------------- | --------------- | ------------------------------------- |
-| Store Icon [REQUIRED]          | 128×128 PNG         | ✅ Ready        | `public/icon/128.png`                 |
-| Screenshot 1 [REQUIRED]        | 1280×800 or 640×400 | 🟡 Needs update | `docs/screenshots/en/closed-tabs.png` |
-| Screenshot 2 [RECOMMENDED]     | 1280×800 or 640×400 | 🟡 Needs update | `docs/screenshots/en/favorites.png`   |
-| Screenshot 3 [RECOMMENDED]     | 1280×800 or 640×400 | 🟡 Needs update | `docs/screenshots/en/options.jpg`     |
-| Screenshot 4                   | 1280×800 or 640×400 | ⬜ Not created  | —                                     |
-| Screenshot 5                   | 1280×800 or 640×400 | ⬜ Not created  | —                                     |
-| Small Promo Tile [RECOMMENDED] | 440×280             | ⬜ Not created  | —                                     |
-| Marquee Promo Tile             | 1400×560            | ⬜ Not created  | —                                     |
+| Asset                          | Dimensions | Status         | Filename                              |
+| ------------------------------ | ---------- | -------------- | ------------------------------------- |
+| Store Icon [REQUIRED]          | 128×128    | ✅ Ready       | `public/icon/128.png`                 |
+| Screenshot 1 [REQUIRED]        | 1280×800   | ✅ Ready       | `docs/screenshots/en/closed-tabs.png` |
+| Screenshot 2 [RECOMMENDED]     | 1280×800   | ✅ Ready       | `docs/screenshots/en/favorites.png`   |
+| Screenshot 3 [RECOMMENDED]     | 1280×800   | ✅ Ready       | `docs/screenshots/en/options.png`     |
+| Screenshot 4 [RECOMMENDED]     | 1280×800   | ⬜ Not created | — (suggest: the undo toast)           |
+| Screenshot 5                   | 1280×800   | ⬜ Not created | —                                     |
+| Chinese set (optional)         | 1280×800   | ✅ Ready       | `docs/screenshots/zh/`                |
+| Small Promo Tile [RECOMMENDED] | 440×280    | ⬜ Not created | —                                     |
+| Marquee Promo Tile             | 1400×560   | ⬜ Not created | —                                     |
 
 <!-- Status: ⬜ Not created | 🟡 Needs update | ✅ Ready -->
 
 ### Screenshot Notes
 
-- **Screenshot 1** — History page with two sessions, the filter bar visible, and one starred link.
-  Must show real session content, not an empty state.
-- **Screenshot 2** — Favorites page: the flat list of saved links.
-- **Screenshot 3** — Settings page: collection scope, blocked domains, idle-collect field.
-- **Popup screenshot** — currently stored as `docs/screenshots/en/popup.png` at 250px wide for the
-  README; it needs a 1280×800 or 640×400 canvas before it can be submitted.
-- All three existing captures predate the sticky filter bar, the icon-only session delete and the
-  quieter "Clear history". **Refresh them from the current build before submitting** — outdated
-  screenshots are a documented rejection reason.
+- Captured from the current build at exactly **1280×800** (pages) and **640×576** (popups, 320×288
+  at 2×), with a Chinese set in `docs/screenshots/zh/` for the second listing.
+- They show fixed demo data, not a person's browsing history. Site icons come from a real Chromium
+  favicon cache because the capture script visits each URL once first.
+- Regenerate after any UI change: `pnpm build && pnpm shots`. Outdated screenshots are a documented
+  rejection reason, so this should run before every submission.
 
 ## Permissions Justification
 

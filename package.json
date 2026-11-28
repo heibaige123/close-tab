@@ -40,7 +40,8 @@
     "check": "oxlint && oxfmt --check && tsc --noEmit",
     "postinstall": "wxt prepare",
     "prepare": "simple-git-hooks",
-    "fonts:subset": "python3 scripts/subset-font.py"
+    "fonts:subset": "python3 scripts/subset-font.py",
+    "shots": "node scripts/shoot-screenshots.mjs"
   },
   "dependencies": {
     "dexie": "^4.3.0",
