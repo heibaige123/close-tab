@@ -15,8 +15,8 @@ them later. This page explains exactly what that means for your data.
 - Your tab history never leaves your device. There is no account, no sign-in, and no server
   operated by this extension.
 - There is no analytics, no telemetry, no advertising, and no tracking of any kind.
-- One third-party request exists: the history page loads its typeface from Google Fonts. It carries
-  no data about you beyond the IP address any web request reveals.
+- The extension makes **no network requests at all**. The interface typeface is bundled inside the
+  package, not fetched from a font service.
 
 ## What the extension stores, and where
 
@@ -33,21 +33,15 @@ Your **settings** use the browser's own sync service (for example Chrome Sync or
 they can follow you to your other devices. That sync is operated by your browser vendor under their
 privacy policy — this extension only reads and writes the values.
 
-## Third-party requests
+## Network activity
 
-The history page loads its typeface (Zen Maru Gothic) from **Google Fonts**
-(`fonts.googleapis.com`, `fonts.gstatic.com`).
+**None.** The extension contains no `fetch`, no `XMLHttpRequest`, no beacons, no analytics endpoint
+and no remote stylesheet or font. You can verify this yourself: the built package has no outbound
+URLs, and DevTools shows an empty network panel on every page it renders.
 
-- That request reveals your IP address and browser user agent to Google, as any web request does.
-- No tab data, browsing history or identifiers are attached to it. There are no cookies set by this
-  extension and no query parameters describing you.
-- If the request fails — offline, blocked, or blocked by policy — the interface falls back to your
-  system fonts and everything keeps working.
-
-Google's handling of those requests is described in
-[Google's privacy policy](https://policies.google.com/privacy).
-
-The popup and the settings page do not load anything remotely.
+The interface typeface is a 68 KB subset of Noto Sans SC shipped inside the package (SIL Open Font
+License 1.1; the license file is included as `fonts/OFL.txt`). Because the font is local, the
+interface also renders identically offline.
 
 ## What the extension does not do
 
@@ -56,8 +50,7 @@ The popup and the settings page do not load anything remotely.
 - It does not modify any page.
 - It does not record anything from a domain you added to **Never collect** — those tabs are skipped
   before a session is created.
-- It does not send your data to the developer, to advertisers, or to any third party other than the
-  font request described above.
+- It does not send your data to the developer, to advertisers, or to any third party.
 - It does not sell data. It has no data to sell.
 
 ## Permissions and why they exist

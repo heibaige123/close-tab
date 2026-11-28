@@ -79,7 +79,7 @@ WXT + React + Dexie + Tailwind 写的浏览器扩展：把打开的标签页记�
 
 标签历史只存在你自己的设备上，不上传、不需要账号、没有统计、没有服务器。设置走浏览器自带的同步服务，所以能跟着你换设备。
 
-历史页的界面字体会向 Google Fonts 请求一次——这是本扩展唯一的对外请求，不携带任何标签数据。完整说明（包括数据怎么删、每个权限为什么需要）：**[隐私政策](https://heibaige123.github.io/close-tab/privacy.html)**（正文源文件：[`docs/privacy.md`](docs/privacy.md)）。
+本扩展**不发起任何网络请求**：界面字体是随包发布的思源黑体子集（68 KB，SIL OFL 1.1），离线渲染完全一致。完整说明（包括数据怎么删、每个权限为什么需要）：**[隐私政策](https://heibaige123.github.io/close-tab/privacy.html)**（正文源文件：[`docs/privacy.md`](docs/privacy.md)）。
 
 ## 国际化
 
@@ -106,6 +106,16 @@ pnpm test           # Vitest 单元测试
 ```
 
 目录：`entrypoints/{background,popup,closed-tabs,options}`；公共逻辑在 `utils/`（设置、标签页收纳、URL 工具）和 `db/`（Dexie）；文案在 `i18n/`。
+
+### 字体
+
+界面字体是自托管的思源黑体子集（`entrypoints/closed-tabs/themes/nuanyun/fonts/noto-sans-sc-subset.woff2`，68 KB，变量字重 100–900，SIL OFL 1.1）。子集里只包含 `i18n/messages/*.ts` 用到的字符；缺字自动回落到同骨架的系统中文黑体。
+
+改过界面文案后重新生成（需要装了 `fonttools` + `brotli` 的 Python）：
+
+```bash
+pnpm fonts:subset
+```
 
 ## 代码规范
 

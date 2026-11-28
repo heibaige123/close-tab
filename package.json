@@ -39,7 +39,8 @@
     "format:check": "oxfmt --check",
     "check": "oxlint && oxfmt --check && tsc --noEmit",
     "postinstall": "wxt prepare",
-    "prepare": "simple-git-hooks"
+    "prepare": "simple-git-hooks",
+    "fonts:subset": "python3 scripts/subset-font.py"
   },
   "dependencies": {
     "dexie": "^4.3.0",

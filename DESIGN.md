@@ -32,37 +32,37 @@ colors:
   scene-cloud-dot: 'rgb(255 255 255 / 0.28)'
 typography:
   display:
-    fontFamily: 'Zen Maru Gothic, M PLUS Rounded 1c, Yuanti SC, STYuanti, ui-rounded, sans-serif'
+    fontFamily: 'Noto Sans SC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, system-ui, sans-serif'
     fontSize: 'clamp(1.5rem, 3.5vw, 1.75rem)'
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: '0.03em'
   headline:
-    fontFamily: 'Zen Maru Gothic, M PLUS Rounded 1c, Yuanti SC, STYuanti, ui-rounded, sans-serif'
+    fontFamily: 'Noto Sans SC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, system-ui, sans-serif'
     fontSize: '0.98rem'
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: '-0.02em'
   body:
-    fontFamily: 'Zen Maru Gothic, Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif'
+    fontFamily: 'Noto Sans SC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, system-ui, sans-serif'
     fontSize: '0.9375rem'
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: '-0.008em'
   label:
-    fontFamily: 'Zen Maru Gothic, Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif'
+    fontFamily: 'Noto Sans SC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, system-ui, sans-serif'
     fontSize: '0.8rem'
     fontWeight: 600
     lineHeight: 1.35
     letterSpacing: '0.02em'
   caption:
-    fontFamily: 'Zen Maru Gothic, Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif'
+    fontFamily: 'Noto Sans SC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, system-ui, sans-serif'
     fontSize: '0.72rem'
     fontWeight: 400
     lineHeight: 1.35
     letterSpacing: '0.02em'
   metric:
-    fontFamily: 'Zen Maru Gothic, M PLUS Rounded 1c, ui-rounded, sans-serif'
+    fontFamily: 'Noto Sans SC, PingFang SC, Hiragino Sans GB, Microsoft YaHei, system-ui, sans-serif'
     fontSize: '1.375rem'
     fontWeight: 700
     lineHeight: 1
@@ -158,7 +158,7 @@ components:
 
 世界观落在两层材质上：**底是风景**（天空到草地的竖向渐变、远山剪影、两朵缓慢漂移的云、地面上的草叶），**上是纸岛**（半透明暖白面板 + 1px 暖砂描边 + 1px 白色内光 + 微到几乎看不见的硬偏移阴影）。风景永远从纸岛的边缘和缝隙里透出来——正是因为"背后有地方"，这批被关掉的东西才显得是被放在那儿，而不是被删掉。
 
-字体只有一种声音：圆头日文字（Zen Maru Gothic）。不做衬线/等宽的对比，不用第二个家族换语气；数字靠 `tabular-nums` 而不是换字体。字号普遍偏小（正文 0.82–0.94rem，提示 0.70–0.78rem）——这是刻意的：一屏里能看见更多标签，才是这个产品的用处。
+字体只有一种声音：思源黑体（Noto Sans SC）子集。不做衬线/等宽的对比，不用第二个家族换语气；数字靠 `tabular-nums` 而不是换字体。字体自带进包里（68 KB 变量子集，OFL），所以中文不再看系统脸色，也没有任何第三方请求。字号普遍偏小（正文 0.82–0.94rem，提示 0.70–0.78rem）——这是刻意的：一屏里能看见更多标签，才是这个产品的用处。
 
 **动作语法**：入场是 10px 上浮 + `rotate(-0.4deg)` 的轻微摆正（520ms / 480ms，`cubic-bezier(0.22, 1, 0.36, 1)`），会话卡片依次延迟 60 / 120 / 180ms 落下；云 14s / 16s 交替漂移，环境光 10s 呼吸。悬浮**不加位移动画**（`transform: none`），只让纸变厚一点、描边深一点——移动是纸片被风吹，不是按钮在跳。`:active` 才是唯一的缩放（0.98）。
 
@@ -227,11 +227,14 @@ components:
 
 ## Typography
 
-**Display Font:** Zen Maru Gothic（with M PLUS Rounded 1c, Yuanti SC, STYuanti, ui-rounded, sans-serif）
-**Body Font:** Zen Maru Gothic（with Noto Sans SC, PingFang SC, Hiragino Sans GB, sans-serif）
-**Label/Mono Font:** 无独立等宽字族 —— 数字统一用 `font-variant-numeric: tabular-nums` 达成等宽
+**Display / Body / Label / Metric Font:** 同一个字族 —— 思源黑体 Noto Sans SC（自托管子集 68 KB，变量轴 100–900），回落 `PingFang SC → Hiragino Sans GB → Microsoft YaHei → system-ui`。
+**Mono:** 无独立等宽字族 —— 数字统一用 `font-variant-numeric: tabular-nums` 达成等宽。
 
-**Character:** 一个字族、四种字重（400 / 500 / 600 / 700）走完全部界面。圆头笔画自带"手写笔记"的松软，让密集的小字不显得像仪表盘；中文回落到 PingFang / Noto Sans SC 时仍保持同一语气。唯一的例外是 favicon 与用户内容（标题、URL），它们不参与排版系统。
+**Character:** 一个字族、四种字重（400 / 500 / 600 / 700，外加标题的 650）走完全部界面。中性的现代黑体，笔画匀、字面方正、小字密度高时不糊——这是"一屏看见更多标签"这个产品主张的字形保障。唯一的例外是 favicon 与用户内容（标题、URL 里的原文），它们不参与排版系统。
+
+**为什么不是圆体（2026-11 决定）.** 原先用的是 Zen Maru Gothic —— 日文字体，简体覆盖只有 50%。实测界面的 202 个汉字里有 49 个（24%）缺字形，95 条中文文案里 69 条被拆成"一半圆体一半系统黑体"，同一个词里两种笔画。要保住圆角就得再引入一款简体圆体（资源圆体一类）并承担子集维护；用户选了更稳的一条：整体换成思源黑体，中英一致、覆盖 100%、体积更小。**这条决定优先于"圆润手作感"的措辞**——界面语气继续靠配色、圆角半径、留白和动效承担，不靠字体。
+
+**实现.** `entrypoints/closed-tabs/themes/nuanyun/fonts.css` 声明 `@font-face`，字体文件是同目录的 `fonts/noto-sans-sc-subset.woff2`；子集只含 `i18n/messages/*.ts` 里出现过的字符（约 326 个），改过文案就跑 `pnpm fonts:subset` 重新生成。许可 SIL OFL 1.1，`public/fonts/OFL.txt` 随产物一起发布。缺字时的回落是同骨架的系统黑体，肉眼几乎无感——这也是选自托管子集而不是完整 17 MB 字体的原因。
 
 ### Hierarchy
 
@@ -245,7 +248,7 @@ components:
 
 ### Named Rules
 
-**The Rounded Monoculture Rule（一个声音）.** 不引入第二个字族来表达层级；层级只靠字号、字重、颜色。需要强调数字时用 `tabular-nums`，不要换等宽字体。
+**The One-Voice Rule（一个声音）.** 不引入第二个字族来表达层级；层级只靠字号、字重、颜色。需要强调数字时用 `tabular-nums`，不要换等宽字体。字体文件只有一份自托管子集，缺字靠同骨架的系统黑体兜底，而不是再挂一个 webfont。
 
 **The Dense Type Rule（小字密排）.** 正文 0.82–0.94rem、辅助 0.70–0.78rem、行高 1.45–1.6。这是用户确认的现状与选择：同一屏能看见更多标签 > 单行更好读。整体抬一档字号属于产品决策，不属于视觉调整。
 

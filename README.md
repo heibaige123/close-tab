@@ -80,9 +80,10 @@ Stored in `browser.storage.sync` (with a `storage.local` mirror, so settings fol
 Your tab history is stored on your device and never uploaded: no account, no analytics, no server.
 Settings use the browser's own sync service so they follow you between devices.
 
-The history page loads its UI typeface from Google Fonts — the only outbound request the extension
-makes, and it carries no tab data. Full details, including the data-deletion story and why each
-permission exists: **[privacy policy](https://heibaige123.github.io/close-tab/privacy.html)**
+The extension makes **no network requests at all**. The UI typeface is a 68 KB subset of Noto Sans SC
+bundled inside the package (SIL OFL 1.1), so text renders identically offline. Full details,
+including the data-deletion story and why each permission exists:
+**[privacy policy](https://heibaige123.github.io/close-tab/privacy.html)**
 (source: [`docs/privacy.md`](docs/privacy.md)).
 
 ## Internationalization
@@ -110,6 +111,16 @@ pnpm test           # Vitest unit tests
 ```
 
 Layout: `entrypoints/{background,popup,closed-tabs,options}`, shared code in `utils/` (settings, tab collection, URL helpers) and `db/` (Dexie), UI text in `i18n/`.
+
+### Fonts
+
+The interface typeface is a self-hosted 68 KB subset of Noto Sans SC (`entrypoints/closed-tabs/themes/nuanyun/fonts/noto-sans-sc-subset.woff2`, variable weight 100–900, SIL OFL 1.1). It contains every character used in `i18n/messages/*.ts` and nothing else — missing glyphs fall back to the system CJK sans, which shares the same skeleton.
+
+After changing UI copy, regenerate it (needs Python with `fonttools` + `brotli`):
+
+```bash
+pnpm fonts:subset
+```
 
 ## Code style
 

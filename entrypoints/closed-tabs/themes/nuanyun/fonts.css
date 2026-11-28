@@ -1,1 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap");
+/* ── 字体 ──
+   思源黑体（Noto Sans SC）子集，变量字体 100–900。
+   只包含界面文案里出现过的字形（约 325 个字符 / 202 个汉字），未覆盖的字自动落到系统
+   中文黑体（PingFang SC / 微软雅黑），两者骨架同源，混排看不出来。
+   重新生成：pnpm fonts:subset（scripts/subset-font.py）
+   许可：SIL OFL 1.1，随构建产物发布（public/fonts/OFL.txt → fonts/OFL.txt） */
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("./fonts/noto-sans-sc-subset.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

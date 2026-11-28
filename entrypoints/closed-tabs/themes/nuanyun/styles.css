@@ -2,11 +2,12 @@
 [data-theme="nuanyun"] {
   color-scheme: light;
 
-  --font-rounded:
-    "Zen Maru Gothic", "M PLUS Rounded 1c", "Yuanti SC", "STYuanti", ui-rounded, sans-serif;
-  --font-ui: "Zen Maru Gothic", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
-  --font-display: var(--font-rounded);
-  --font-metric: var(--font-rounded);
+  /* 单一字族：自带子集在前，系统中文黑体在后（骨架同源，缺字时无明显跳变）。
+     Zen Maru Gothic 是日文字体，简体覆盖只有 50%，界面里 24% 的汉字会掉档，已弃用。 */
+  --font-ui:
+    "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: var(--font-ui);
+  --font-metric: var(--font-ui);
 
   --sky-top: #e4f2fa;
   --sky-mid: #f4fafd;
@@ -293,22 +294,6 @@
 }
 
 [data-theme="nuanyun"] .page-title,
-[data-theme="nuanyun"] h1,
-[data-theme="nuanyun"] h2,
-[data-theme="nuanyun"] h3,
-[data-theme="nuanyun"] .btn-primary,
-[data-theme="nuanyun"] .btn-danger,
-[data-theme="nuanyun"] .session-btn,
-[data-theme="nuanyun"] .tab-delete,
-[data-theme="nuanyun"] .nav-item,
-[data-theme="nuanyun"] .nav-item .text-label,
-[data-theme="nuanyun"] .badge,
-[data-theme="nuanyun"] .theme-option,
-[data-theme="nuanyun"] .session-tab-count-num,
-[data-theme="nuanyun"] .theme-footer-tip {
-  font-family: var(--font-rounded);
-}
-
 [data-theme="nuanyun"] h1.page-title {
   font-weight: 700;
   font-size: clamp(1.5rem, 3.5vw, 1.75rem);

@@ -104,8 +104,9 @@ No `host_permissions` are requested: the extension never reads or modifies page 
 No data about you is collected: there is no analytics, no telemetry, no remote logging, and no
 server operated by this extension. Your tab history is never uploaded.
 
-One third-party request does exist and is disclosed below and in the privacy policy: the history
-page loads its typeface from Google Fonts.
+The package makes no network requests at all — no remote fonts, no remote stylesheets, no fetch. The
+interface typeface is a 68 KB subset of Noto Sans SC bundled inside the extension (SIL OFL 1.1,
+license shipped as `fonts/OFL.txt`).
 
 What it stores **locally** and why:
 
@@ -115,15 +116,9 @@ What it stores **locally** and why:
 | Links you starred                                                  | IndexedDB on this device | The Favorites list                                | No                                                               |
 | Settings (scope, keep limit, blocked domains, idle days, language) | Browser synced storage   | So your preferences follow you between devices    | Synced by the browser vendor's own sync, never by this extension |
 
-**Third-party request (disclosed, not data collection):**
+**Network requests: none.** Nothing in the package reaches the network, which a reviewer can verify by
+opening DevTools on any of its pages. The typeface ships inside the package as a licensed subset.
 
-| Request                                               | Destination                                 | What it reveals                                       | What it does not carry                                                                                |
-| ----------------------------------------------------- | ------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Typeface stylesheet + font files for the history page | `fonts.googleapis.com`, `fonts.gstatic.com` | The IP address and user agent any web request carries | No tab data, no identifiers, no cookies set by the extension, no query parameters describing the user |
-
-- If that request fails (offline, blocked, or blocked by policy) the interface falls back to system
-  fonts and every feature keeps working.
-- The popup and the settings page load nothing remotely.
 - Clearing history or favorites in the extension deletes those records immediately.
 - Uninstalling removes all local data.
 - Blocked domains are honoured before anything is recorded: sites listed there are never saved.
@@ -186,11 +181,11 @@ https://github.com/heibaige123/close-tab
   bottom-right prompt. It pauses while a keyboard user is focused inside it. Reviewers may ask why
   "Clear history" has no confirmation dialog — the answer is the second-click confirmation plus the
   Undo window.
-- **One third-party request**: the history page loads its typeface from Google Fonts. It is declared
-  in the privacy policy and in the data-use notes above. A reviewer inspecting traffic will see
-  exactly one outbound request pair (stylesheet + font files) and nothing else. Self-hosting the
-  typeface would remove it entirely; it is a known follow-up, not a hidden behaviour.
-- **No other network access**: no fetch calls, no XHR, no beacons, no analytics endpoint.
+- **No network access at all**: no fetch, no XHR, no beacons, no remote font or stylesheet. The
+  bundled typeface is a licensed subset shipped inside the package, so the interface renders
+  identically offline. A reviewer inspecting traffic will find nothing.
+- **Bundled font licence**: `fonts/OFL.txt` (SIL Open Font License 1.1 for the Noto Sans SC subset)
+  is included in the package as the licence requires.
 - **Very large histories**: the history list is capped by the "Sessions to keep" setting
   (default 50, max 500); older sessions are pruned automatically.
 
