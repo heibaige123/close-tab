@@ -157,9 +157,7 @@ git commit -m "fix(db): keep saved links when history is cleared"
 
 Set `SKIP_SIMPLE_GIT_HOOKS=1` to bypass the hooks for one command.
 
-## CI
-
-`.github/workflows/ci.yml` runs `pnpm check`, `pnpm test`, `pnpm build` and `pnpm zip` on every push and pull request, and uploads the packaged extension as an artifact.
+## Screenshots
 
 Screenshots live in `docs/screenshots/{en,zh}/`. They are generated, not hand-taken: `pnpm build && pnpm shots` launches a throwaway Chromium profile, loads the built extension, seeds fixed demo data and captures 1280×800 pages plus 640×576 popups. Demo data lives in the script, so no personal browsing data is involved.
 
